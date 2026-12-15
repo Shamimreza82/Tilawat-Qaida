@@ -7,7 +7,7 @@
 | 2. Architecture | `APP_ARCHITECTURE.md`, `CONTENT_SCHEMA.md`, this plan | Done (2026-12-15) |
 | 3. UI implementation | Expo app: all 10 screens, reader, Arabic tappables, explanation player, SQLite state; pages 5–10 curated | Done (2026-12-15); device check pending |
 | 4. Audio & interaction | Real recordings dropped in; registry generated; on-device verification of switching and re-tapping | Waiting for recordings |
-| 5. Full digitization | Curate pages 11–54 (one PR per page or lesson); keep this checklist current | Not started |
+| 5. Full digitization | Curate pages 11–54 (one PR per page or lesson); keep this checklist current | In progress: lessons 3–7 (pages 11–31) curated 2026-12-15 |
 | 6. Testing | Navigation, TOC links, rendering, audio mapping, offline, background, low-end device | Not started |
 | 7. Production | Remove draft markers on verified pages, Android AAB via EAS, content/audio maintenance guide | Not started |
 
@@ -37,27 +37,27 @@
 | 8 | প্রথম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
 | 9 | দ্বিতীয় পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
 | 10 | দ্বিতীয় পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
-| 11 | তৃতীয় পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 12 | তৃতীয় পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 13 | তৃতীয় পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 14 | তৃতীয় পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 15 | তৃতীয় পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 16 | তৃতীয় পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 17 | চতুর্থ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 18 | চতুর্থ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 19 | চতুর্থ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 20 | চতুর্থ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 3 | scan-only |
-| 21 | চতুর্থ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 22 | পঞ্চম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 23 | পঞ্চম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 24 | পঞ্চম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 25 | পঞ্চম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 26 | ষষ্ঠ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 27 | ষষ্ঠ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 28 | সপ্তম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 29 | সপ্তম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 30 | সপ্তম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 31 | সপ্তম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
+| 11 | তৃতীয় পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 12 | তৃতীয় পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 13 | তৃতীয় পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 14 | তৃতীয় পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 15 | তৃতীয় পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 16 | তৃতীয় পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 17 | চতুর্থ পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 18 | চতুর্থ পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 19 | চতুর্থ পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 20 | চতুর্থ পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 3 | draft |
+| 21 | চতুর্থ পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 22 | পঞ্চম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 23 | পঞ্চম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 24 | পঞ্চম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 25 | পঞ্চম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 26 | ষষ্ঠ পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 27 | ষষ্ঠ পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 28 | সপ্তম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 29 | সপ্তম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 30 | সপ্তম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 31 | সপ্তম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
 | 32 | অষ্টম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
 | 33 | অষ্টম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
 | 34 | অষ্টম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |

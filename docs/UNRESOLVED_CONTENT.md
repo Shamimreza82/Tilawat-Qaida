@@ -20,6 +20,7 @@ small "যাচাই চলছে" (verification pending) marker.
 | Q-004 | all | The book uses three yeh glyphs (ي U+064A, ى U+0649, ی U+06CC) as printed. They are kept distinct in text; the recording list treats them as the same sound for single letters. Confirm. | Open | | |
 | Q-005 | all | Font: the DOCX uses fonts named "Qaida Naskh Literal" / "Qaida Verse". Their licence is unknown, so the app uses Noto Naskh Arabic (OFL), which covers all 67 Arabic codepoints the book uses, including the IndoPak marks. A Qari should still confirm on-device rendering of every page. | Font chosen; device check open | | |
 | Q-006 | 50–51 | The prayer-dua pages are not numbered as a lesson. Should they appear as their own entry in the contents (as now)? | Open | | |
+| Q-007 | 20 | Raised while curating (2026-12-15): in the word table the scan seems to read differently from the DOCX text in three cells: مقطع (scan looks like مفطع, one dot on the second letter), تبليك (scan looks like تمليك) and والؤ (scan seems to show a mim before the hamza-on-waw, والمؤ). The DOCX reviewer had already confirmed جخث and والؤ against an enlarged crop. The app keeps the DOCX text. | Open | | |
 
 ## B. Unresolved scan details recorded by the DOCX reviewer (per page)
 Coordinates are in source-scan pixels as written by the reviewer.

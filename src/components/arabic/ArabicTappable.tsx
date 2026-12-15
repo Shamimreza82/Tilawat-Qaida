@@ -65,6 +65,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
   },
   inline: {
+    flexShrink: 1,
     minHeight: MIN_TOUCH,
     minWidth: MIN_TOUCH,
     paddingHorizontal: 8,

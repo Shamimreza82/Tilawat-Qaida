@@ -73,6 +73,20 @@ export function heading(id: string, ...runs: Run[]): Section {
   return { id, kind: 'heading', runs };
 }
 
+/**
+ * A grid with its printed label above it (e.g. "মাখরাজ - ১" over a 3×4 drill block).
+ * Gives the heading `<id>-label` and the grid `<id>`.
+ */
+export function labelledGrid(
+  id: string,
+  label: string,
+  columns: number,
+  items: string[],
+  opts: Parameters<typeof grid>[3] = {},
+): Section[] {
+  return [heading(`${id}-label`, bn(label)), grid(id, columns, items, opts)];
+}
+
 export function para(id: string, text: string, style: 'bullet' | 'note' | 'plain' | 'numbered' = 'plain'): Section {
   return { id, kind: 'paragraph', runs: [bn(text)], style };
 }

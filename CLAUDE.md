@@ -116,4 +116,4 @@ Follow `docs/DEVELOPMENT_PLAN.md`:
 2. Run `content:build`, then `content:validate`.
 3. Update that page's row in the per-page checklist.
 
-Pages 5–10 are curated as of the initial scaffold.
+Pages 5–31 are curated (5–10 in the initial scaffold, 11–31 in Phase 5).

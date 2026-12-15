@@ -24,28 +24,78 @@ const useReader = () => useContext(ReaderContext);
 const isBreak = (r: Run) => 'bn' in r && r.bn === '\n';
 const arabicOnly = (runs: Run[]) => runs.length > 0 && runs.every((r) => 'ar' in r);
 
+const hasBengaliLetters = (r: Run) => 'bn' in r && /[ঀ-৿]/.test(r.bn);
+
+type RunItem = { run: Run; i: number } | { rtl: { run: Run; i: number }[] };
+
+/**
+ * Arabic inside a Bengali line must still read right-to-left. Consecutive Arabic runs ("ق ط ب ج د")
+ * become one right-to-left group; a whole line without Bengali words ("ء - اَ اِ اُ اْ", or a table
+ * cell "اَقْ ↑") is one right-to-left group, punctuation included.
+ */
+function groupRtl(runs: Run[]): RunItem[] {
+  const items: RunItem[] = [];
+  let line: { run: Run; i: number }[] = [];
+  const flushLine = () => {
+    if (line.length > 0 && line.some((x) => 'ar' in x.run) && !line.some((x) => hasBengaliLetters(x.run))) {
+      items.push({ rtl: line });
+    } else {
+      for (const x of line) {
+        const last = items[items.length - 1];
+        if ('ar' in x.run && last && 'rtl' in last && 'ar' in last.rtl[last.rtl.length - 1].run) last.rtl.push(x);
+        else if ('ar' in x.run) items.push({ rtl: [x] });
+        else items.push(x);
+      }
+    }
+    line = [];
+  };
+  runs.forEach((run, i) => {
+    if (isBreak(run)) {
+      flushLine();
+      items.push({ run, i });
+    } else line.push({ run, i });
+  });
+  flushLine();
+  return items;
+}
+
 export function Runs({ runs, size = 16, bold, align = 'left' }: { runs: Run[]; size?: number; bold?: boolean; align?: 'left' | 'center' }) {
   const { scale, onTap } = useReader();
   const bnSize = Math.round(size * scale);
   // Pure-Arabic content reads right-to-left.
   const rtl = arabicOnly(runs);
+  const render = (r: Run, i: number) => {
+    if (isBreak(r)) return <View key={i} style={styles.break} />;
+    if ('bn' in r)
+      return (
+        <Bn key={i} size={bnSize} bold={bold} align={align}>
+          {r.bn}
+        </Bn>
+      );
+    if (r.el) return <ArabicTappable key={r.el.id} el={r.el} size={Math.round(arabicSize.md * scale)} variant="inline" onTap={onTap} />;
+    return (
+      <Ar key={i} size={Math.round(arabicSize.md * scale)} bold={bold}>
+        {r.ar}
+      </Ar>
+    );
+  };
   return (
     <View style={[styles.runs, rtl && styles.runsRtl, align === 'center' && styles.center]}>
-      {runs.map((r, i) => {
-        if (isBreak(r)) return <View key={i} style={styles.break} />;
-        if ('bn' in r)
-          return (
-            <Bn key={i} size={bnSize} bold={bold} align={align}>
-              {r.bn}
-            </Bn>
-          );
-        if (r.el) return <ArabicTappable key={r.el.id} el={r.el} size={Math.round(arabicSize.md * scale)} variant="inline" onTap={onTap} />;
-        return (
-          <Ar key={i} size={Math.round(arabicSize.md * scale)} bold={bold}>
-            {r.ar}
-          </Ar>
-        );
-      })}
+      {rtl
+        ? runs.map(render)
+        : groupRtl(runs).map((item) =>
+            'rtl' in item ? (
+              item.rtl.length === 1 ? (
+                render(item.rtl[0].run, item.rtl[0].i)
+              ) : (
+                <View key={`g${item.rtl[0].i}`} style={styles.rtlGroup}>
+                  {item.rtl.map((x) => render(x.run, x.i))}
+                </View>
+              )
+            ) : (
+              render(item.run, item.i)
+            ),
+          )}
     </View>
   );
 }
@@ -255,6 +305,7 @@ const hair = StyleSheet.hairlineWidth;
 const styles = StyleSheet.create({
   runs: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   runsRtl: { flexDirection: 'row-reverse', justifyContent: 'center' },
+  rtlGroup: { flexDirection: 'row-reverse', flexWrap: 'wrap', alignItems: 'center', flexShrink: 1 },
   center: { justifyContent: 'center' },
   break: { width: '100%', height: 2 },
 
@@ -291,7 +342,8 @@ const styles = StyleSheet.create({
 
   verse: { alignItems: 'center', gap: space.xs },
   verseLine: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' },
-  verseSeg: { flexDirection: 'row-reverse', alignItems: 'center' },
+  // flexShrink + maxWidth let a long segment (a whole printed line) wrap instead of running off-screen.
+  verseSeg: { flexDirection: 'row-reverse', alignItems: 'center', flexShrink: 1, maxWidth: '100%' },
 
   bannerWrap: { alignItems: 'center' },
   banner: {

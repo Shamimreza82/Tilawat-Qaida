@@ -8,6 +8,27 @@ import p007 from '../pages/p007';
 import p008 from '../pages/p008';
 import p009 from '../pages/p009';
 import p010 from '../pages/p010';
+import p011 from '../pages/p011';
+import p012 from '../pages/p012';
+import p013 from '../pages/p013';
+import p014 from '../pages/p014';
+import p015 from '../pages/p015';
+import p016 from '../pages/p016';
+import p017 from '../pages/p017';
+import p018 from '../pages/p018';
+import p019 from '../pages/p019';
+import p020 from '../pages/p020';
+import p021 from '../pages/p021';
+import p022 from '../pages/p022';
+import p023 from '../pages/p023';
+import p024 from '../pages/p024';
+import p025 from '../pages/p025';
+import p026 from '../pages/p026';
+import p027 from '../pages/p027';
+import p028 from '../pages/p028';
+import p029 from '../pages/p029';
+import p030 from '../pages/p030';
+import p031 from '../pages/p031';
 
 export const CURATED_PAGES: Record<number, BookPage> = {
   5: p005,
@@ -16,4 +37,25 @@ export const CURATED_PAGES: Record<number, BookPage> = {
   8: p008,
   9: p009,
   10: p010,
+  11: p011,
+  12: p012,
+  13: p013,
+  14: p014,
+  15: p015,
+  16: p016,
+  17: p017,
+  18: p018,
+  19: p019,
+  20: p020,
+  21: p021,
+  22: p022,
+  23: p023,
+  24: p024,
+  25: p025,
+  26: p026,
+  27: p027,
+  28: p028,
+  29: p029,
+  30: p030,
+  31: p031,
 };
