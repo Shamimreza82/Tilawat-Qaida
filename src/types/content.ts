@@ -70,7 +70,8 @@ export interface TableSection extends SectionBase {
   kind: 'table';
   /** Column headers, in visual left-to-right order. */
   header?: Run[][];
-  rows: { id: string; cells: Run[][] }[];
+  /** `widths` on a row overrides the table's widths for that row (a cell printed across two columns). */
+  rows: { id: string; cells: Run[][]; widths?: number[] }[];
   /** Relative column widths, left-to-right. */
   widths?: number[];
 }
@@ -80,6 +81,11 @@ export interface VerseSection extends SectionBase {
   /** Each line is split at the printed separators (○ ◆ •) into tappable segments. */
   lines: Element[][];
   separator?: string;
+  /**
+   * `marks[line][j]` is the printed mark after segment `j` ('' for none), e.g. • ○ or an ayah sign "۝٥ؕ".
+   * Absent when every gap shows `separator` and lines end without a mark.
+   */
+  marks?: string[][];
 }
 
 export interface ExerciseSection extends SectionBase {

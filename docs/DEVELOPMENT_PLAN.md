@@ -7,7 +7,7 @@
 | 2. Architecture | `APP_ARCHITECTURE.md`, `CONTENT_SCHEMA.md`, this plan | Done (2026-12-15) |
 | 3. UI implementation | Expo app: all 10 screens, reader, Arabic tappables, explanation player, SQLite state; pages 5–10 curated | Done (2026-12-15); device check pending |
 | 4. Audio & interaction | Real recordings dropped in; registry generated; on-device verification of switching and re-tapping | Waiting for recordings |
-| 5. Full digitization | Curate pages 11–54 (one PR per page or lesson); keep this checklist current | In progress: lessons 3–7 (pages 11–31) curated 2026-12-15 |
+| 5. Full digitization | Curate pages 11–54 (one PR per page or lesson); keep this checklist current | All pages 11–54 curated (draft) 2026-12-15; awaiting Qari proofreading and recordings |
 | 6. Testing | Navigation, TOC links, rendering, audio mapping, offline, background, low-end device | Not started |
 | 7. Production | Remove draft markers on verified pages, Android AAB via EAS, content/audio maintenance guide | Not started |
 
@@ -58,29 +58,29 @@
 | 29 | সপ্তম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
 | 30 | সপ্তম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
 | 31 | সপ্তম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
-| 32 | অষ্টম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 33 | অষ্টম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 34 | অষ্টম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 35 | অষ্টম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 36 | অষ্টম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 37 | অষ্টম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 38 | নবম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 39 | নবম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 40 | নবম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 41 | নবম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 42 | দশম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 43 | দশম পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | scan-only |
-| 44 | একাদশ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 45 | একাদশ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 46 | একাদশ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 47 | একাদশ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 48 | একাদশ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 49 | একাদশ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 50 | সালাতের দু‘আসমূহ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | scan-only |
-| 51 | সালাতের দু‘আসমূহ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 52 | দ্বাদশ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 53 | দ্বাদশ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | scan-only |
-| 54 | দ্বাদশ পাঠ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 3 | scan-only |
+| 32 | অষ্টম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 33 | অষ্টম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 34 | অষ্টম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 35 | অষ্টম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 36 | অষ্টম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 37 | অষ্টম পাঠ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 38 | নবম পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 39 | নবম পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 40 | নবম পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 41 | নবম পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 42 | দশম পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 43 | দশম পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 0 | draft |
+| 44 | একাদশ পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 45 | একাদশ পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 46 | একাদশ পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 47 | একাদশ পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 48 | একাদশ পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 49 | একাদশ পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 50 | সালাতের দু‘আসমূহ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 1 | draft |
+| 51 | সালাতের দু‘আসমূহ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 52 | দ্বাদশ পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 53 | দ্বাদশ পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 2 | draft |
+| 54 | দ্বাদশ পাঠ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | 3 | draft |
 
 ## Phase 3 build order
 1. Scaffold Expo (TypeScript, Expo Router) → fonts, theme, SQLite schema.

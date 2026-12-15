@@ -29,6 +29,29 @@ import p028 from '../pages/p028';
 import p029 from '../pages/p029';
 import p030 from '../pages/p030';
 import p031 from '../pages/p031';
+import p032 from '../pages/p032';
+import p033 from '../pages/p033';
+import p034 from '../pages/p034';
+import p035 from '../pages/p035';
+import p036 from '../pages/p036';
+import p037 from '../pages/p037';
+import p038 from '../pages/p038';
+import p039 from '../pages/p039';
+import p040 from '../pages/p040';
+import p041 from '../pages/p041';
+import p042 from '../pages/p042';
+import p043 from '../pages/p043';
+import p044 from '../pages/p044';
+import p045 from '../pages/p045';
+import p046 from '../pages/p046';
+import p047 from '../pages/p047';
+import p048 from '../pages/p048';
+import p049 from '../pages/p049';
+import p050 from '../pages/p050';
+import p051 from '../pages/p051';
+import p052 from '../pages/p052';
+import p053 from '../pages/p053';
+import p054 from '../pages/p054';
 
 export const CURATED_PAGES: Record<number, BookPage> = {
   5: p005,
@@ -58,4 +81,27 @@ export const CURATED_PAGES: Record<number, BookPage> = {
   29: p029,
   30: p030,
   31: p031,
+  32: p032,
+  33: p033,
+  34: p034,
+  35: p035,
+  36: p036,
+  37: p037,
+  38: p038,
+  39: p039,
+  40: p040,
+  41: p041,
+  42: p042,
+  43: p043,
+  44: p044,
+  45: p045,
+  46: p046,
+  47: p047,
+  48: p048,
+  49: p049,
+  50: p050,
+  51: p051,
+  52: p052,
+  53: p053,
+  54: p054,
 };

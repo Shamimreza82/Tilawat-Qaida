@@ -2,7 +2,7 @@
  * Small helpers used by content/pages/pNNN.ts. They only give printed text a structure and
  * stable IDs; they never change the text itself (apart from NFC normalisation).
  */
-import type { ArabicKind, BannerSection, Element, GridSection, Run, Section, VerseSection } from '@/types/content';
+import type { ArabicKind, BannerSection, Element, GridSection, Run, Section, TableSection, VerseSection } from '@/types/content';
 
 import { audioIdFor, classifyAr, nfc, splitArabic } from './audioId';
 
@@ -46,10 +46,88 @@ export function arRuns(el: ReturnType<typeof scope>, text: string): Run[] {
   });
 }
 
-/** Quranic / dua lines; each printed line is split at its separators (○ ◆ •) into tappable segments. */
-export function verse(id: string, lines: string[], separator = '○'): VerseSection {
+/**
+ * A printed mark between segments: ○ ◆ • ▪ ■, or an ayah-end sign with its number and any pause sign
+ * or ruku sign (ع) printed on it ("۝٥ؕ", "۝٧ع"). Marks are shown, never tapped.
+ */
+const MARK_PIECE = /(\s*(?:[○◆•▪■]|۝[٠-٩]*[ؕۖۗۘۙۚۛ]*(?:ع(?=\s|$))?)\s*)/;
+const isMarkPiece = (part: string) => /^\s*(?:[○◆•▪■]|۝[٠-٩]*[ؕۖۗۘۙۚۛ]*(?:ع)?)\s*$/.test(part) && part.trim() !== '';
+
+/**
+ * Quranic / dua lines, split at their printed marks (○ ◆ • ▪ ۝) into tappable segments.
+ * `marks[line][j]` is the mark printed after segment j ('' if none); it is stored only when it differs
+ * from the plain pattern (`separator` between segments, nothing at the end of a line).
+ * With `flow`, the printed lines are one running text: a phrase that continues onto the next printed
+ * line stays one segment, and the section is a single wrapped line on screen.
+ */
+export function verse(id: string, lines: string[], separator = '○', opts: { flow?: boolean } = {}): VerseSection {
   const el = scope(id);
-  return { id, kind: 'verse', lines: lines.map((l) => splitArabic(l).map((seg) => el(seg))), separator };
+  const src = opts.flow ? [lines.map((l) => nfc(l).trim()).join(' ')] : lines.map(nfc);
+  const out: Element[][] = [];
+  const marks: string[][] = [];
+  let plain = true;
+  for (const line of src) {
+    const segs: Element[] = [];
+    const after: string[] = [];
+    for (const part of line.split(MARK_PIECE)) {
+      if (isMarkPiece(part)) {
+        if (segs.length > 0 && after[after.length - 1] === '') after[after.length - 1] = part.trim();
+        continue;
+      }
+      const pieces = splitArabic(part);
+      pieces.forEach((seg, k) => {
+        segs.push(el(seg));
+        // Isolated letters split out of one printed run are separated like the rest of the section.
+        after.push(k < pieces.length - 1 ? separator : '');
+      });
+    }
+    after.forEach((m, j) => {
+      if (m !== (j < after.length - 1 ? separator : '')) plain = false;
+    });
+    out.push(segs);
+    marks.push(after);
+  }
+  const s: VerseSection = { id, kind: 'verse', lines: out, separator };
+  if (!plain) s.marks = marks;
+  return s;
+}
+
+/**
+ * Words printed with a trailing stop sign ("نَوْمُ ○"). The word is tappable (its recording is the word
+ * alone, as in the book-wide recording list) and the sign is shown beside it, as printed. `items` are in
+ * reading order; each table row holds `columns` cells.
+ */
+export function stopTable(id: string, columns: number, items: string[], mark = '○'): TableSection {
+  const el = scope(id);
+  const cells: Run[][] = items.map((t) => {
+    const s = nfc(t).trim();
+    const word = s.endsWith(mark) ? s.slice(0, -mark.length).trim() : s;
+    const e = el(word);
+    const run: Run = { ar: e.ar, el: e };
+    return word === s ? [run] : [run, { ar: mark }];
+  });
+  const rows: TableSection['rows'] = [];
+  for (let i = 0; i < cells.length; i += columns) {
+    const row = cells.slice(i, i + columns);
+    while (row.length < columns) row.push([]);
+    // Tables are laid out left to right; reading order is right to left.
+    rows.push({ id: `${id}.r${rows.length + 1}`, cells: row.reverse() });
+  }
+  return { id, kind: 'table', widths: Array.from({ length: columns }, () => 1), rows };
+}
+
+/**
+ * A surah's header row as printed: ayah count | name | ruku count (right to left). The name is tappable;
+ * the counts are shown only. Tables are laid out left to right, so the cells are reversed.
+ */
+export function surahHeader(id: string, ayat: string, name: string, ruku: string): TableSection {
+  const e = scope(id)(name);
+  return {
+    id,
+    kind: 'table',
+    widths: [1, 2, 1],
+    rows: [{ id: `${id}.r1`, cells: [[arText(ruku)], [{ ar: e.ar, el: e }], [arText(ayat)]] }],
+  };
 }
 
 export function banner(id: string, bnText?: string, arTextValue?: string): BannerSection {

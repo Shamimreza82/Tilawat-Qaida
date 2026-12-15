@@ -40,12 +40,23 @@ function groupRtl(runs: Run[]): RunItem[] {
     if (line.length > 0 && line.some((x) => 'ar' in x.run) && !line.some((x) => hasBengaliLetters(x.run))) {
       items.push({ rtl: line });
     } else {
-      for (const x of line) {
+      let open = false; // the last item is a right-to-left group that may still grow
+      line.forEach((x, k) => {
         const last = items[items.length - 1];
-        if ('ar' in x.run && last && 'rtl' in last && 'ar' in last.rtl[last.rtl.length - 1].run) last.rtl.push(x);
-        else if ('ar' in x.run) items.push({ rtl: [x] });
-        else items.push(x);
-      }
+        const group = open && last && 'rtl' in last ? last : null;
+        const next = line[k + 1];
+        if ('ar' in x.run) {
+          if (group) group.rtl.push(x);
+          else items.push({ rtl: [x] });
+          open = true;
+        } else if (group && !hasBengaliLetters(x.run) && next && 'ar' in next.run) {
+          // Punctuation between Arabic runs ("ي ر م ل و ن = يَرْمَلُونَ") reads with them.
+          group.rtl.push(x);
+        } else {
+          items.push(x);
+          open = false;
+        }
+      });
     }
     line = [];
   };
@@ -199,8 +210,8 @@ function GroupsView({ s }: { s: GroupRowsSection }) {
 
 function TableView({ s }: { s: TableSection }) {
   const widths = s.widths ?? (s.rows[0]?.cells.map(() => 1) || []);
-  const renderCell = (cell: Run[], key: number, header = false) => (
-    <View key={key} style={[styles.tableCell, { flex: widths[key] ?? 1 }, header && styles.tableHead]}>
+  const renderCell = (cell: Run[], key: number, header = false, rowWidths = widths) => (
+    <View key={key} style={[styles.tableCell, { flex: rowWidths[key] ?? 1 }, header && styles.tableHead]}>
       <Runs runs={cell} size={header ? 15 : 13.5} bold={header} align={arabicOnly(cell) || header ? 'center' : 'left'} />
     </View>
   );
@@ -212,7 +223,7 @@ function TableView({ s }: { s: TableSection }) {
           key={row.id}
           style={[styles.tableRow, r % 2 === 1 && { backgroundColor: colors.cardAlt }, r === s.rows.length - 1 && styles.lastRow]}
         >
-          {row.cells.map((c, i) => renderCell(c, i))}
+          {row.cells.map((c, i) => renderCell(c, i, false, row.widths ?? widths))}
         </View>
       ))}
     </View>
@@ -229,16 +240,20 @@ function VerseView({ s }: { s: VerseSection }) {
     <View style={styles.verse}>
       {s.lines.map((line, i) => (
         <View key={i} style={styles.verseLine}>
-          {line.map((el, j) => (
-            <View key={el.id} style={styles.verseSeg}>
-              {j > 0 ? (
-                <Ar size={size * 0.6} color={colors.gold}>
-                  {s.separator ?? '○'}
-                </Ar>
-              ) : null}
-              <ArabicTappable el={el} size={size} variant="inline" onTap={onTap} />
-            </View>
-          ))}
+          {line.map((el, j) => {
+            // The printed mark after this segment (row-reverse: it sits to the segment's left).
+            const mark = s.marks ? s.marks[i]?.[j] : j < line.length - 1 ? (s.separator ?? '○') : '';
+            return (
+              <View key={el.id} style={styles.verseSeg}>
+                <ArabicTappable el={el} size={size} variant="inline" onTap={onTap} />
+                {mark ? (
+                  <Ar size={size * (mark.startsWith('۝') ? 0.8 : 0.6)} color={colors.gold}>
+                    {mark}
+                  </Ar>
+                ) : null}
+              </View>
+            );
+          })}
         </View>
       ))}
     </View>
