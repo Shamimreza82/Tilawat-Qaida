@@ -1,0 +1,23 @@
+{
+  "_note": "Lesson map of the printed book. Titles are copied verbatim from the book's own headings; nothing is paraphrased. startPage/endPage are printed page numbers. A page shared by two lessons (25, 37, 43) belongs to the lesson that starts at the top of it in pageOwner; the later lesson's startPage still points to that page.",
+  "firstPage": 5,
+  "lastPage": 54,
+  "missingFrontPages": [1, 2, 3, 4],
+  "lessons": [
+    { "id": "intro", "number": null, "label": "আরবী ২৯ হরফ", "titleAr": "حروف الهجاء المفردة", "topics": ["আরবী ২৯ হরফ"], "startPage": 5, "endPage": 5 },
+    { "id": "lesson-01", "number": 1, "label": "প্রথম পাঠ", "titleAr": null, "topics": ["আরবী ২৯ হরফকে লেখার মাধ্যমে শিখার সুবিধার্থে ৮ ভাগে ভাগ করা হয়েছে", "হরফের নামের পার্থক্য", "মোটা হরফ ৭টি", "অনুশীলনী", "মাখরাজ"], "startPage": 6, "endPage": 8 },
+    { "id": "lesson-02", "number": 2, "label": "দ্বিতীয় পাঠ", "titleAr": "الحركات", "topics": ["হরকত", "যবর দিয়ে ২৮ হরফের উচ্চারণ", "যের দিয়ে ২৮ হরফের উচ্চারণ", "পেশ দিয়ে ২৮ হরফের উচ্চারণ"], "startPage": 9, "endPage": 10 },
+    { "id": "lesson-03", "number": 3, "label": "তৃতীয় পাঠ", "titleAr": null, "topics": ["মাখরাজের নিয়মে আরবী ২৯ হরফের উচ্চারণ", "উচ্চারণের পার্থক্য"], "startPage": 11, "endPage": 16 },
+    { "id": "lesson-04", "number": 4, "label": "চতুর্থ পাঠ", "titleAr": "حروف الهجاء المركبة", "topics": ["মুরাক্কাব (যুক্তাক্ষর)", "নকশার মাধ্যমে মুরাক্কাব", "যুক্তাক্ষর", "পাঠ অনুশীলনী", "প্রথম মডেল টেস্ট"], "startPage": 17, "endPage": 21 },
+    { "id": "lesson-05", "number": 5, "label": "পঞ্চম পাঠ", "titleAr": null, "topics": ["মাদের হরফ, মাদের হরকত ও লীনের হরফের বিবরণ", "মাদের হরকতের পরিচয়", "লীনের হরফের বিবরণ", "পাঠ অনুশীলনী"], "startPage": 22, "endPage": 25 },
+    { "id": "lesson-06", "number": 6, "label": "ষষ্ঠ পাঠ", "titleAr": "السّكوْن", "topics": ["জযমের বিবরণ", "জযমের ডানে হরকত ছাড়া হরফ পড়া যায় না", "ক্বলক্বলার বিবরণ", "পাঠ অনুশীলনী"], "startPage": 25, "endPage": 27 },
+    { "id": "lesson-07", "number": 7, "label": "সপ্তম পাঠ", "titleAr": "الشّدة", "topics": ["তাশদীদ", "ওয়াজিব গুন্নাহ", "اَللّٰهُ (আল্লাহ) শব্দ পড়ার নিয়ম", "পাঠ অনুশীলনী", "২য় মডেল টেস্ট"], "startPage": 28, "endPage": 31 },
+    { "id": "lesson-08", "number": 8, "label": "অষ্টম পাঠ", "titleAr": "المدّ", "topics": ["মাদের বিবরণ", "পাঠ অনুশীলনী"], "startPage": 32, "endPage": 37 },
+    { "id": "lesson-09", "number": 9, "label": "নবম পাঠ", "titleAr": null, "topics": ["নুন সাকিন ও তানভীনের বিবরণ", "নুন সাকিন এবং তানভীন ৪ প্রকারে পড়তে হয়", "পাঠ অনুশীলনী"], "startPage": 37, "endPage": 41 },
+    { "id": "lesson-10", "number": 10, "label": "দশম পাঠ", "titleAr": null, "topics": ["মীম সাকিনের বিবরণ"], "startPage": 42, "endPage": 43 },
+    { "id": "lesson-11", "number": 11, "label": "একাদশ পাঠ", "titleAr": null, "topics": ["ر পড়ার নিয়ম", "পাঠ অনুশীলনী"], "startPage": 43, "endPage": 49 },
+    { "id": "salat-duas", "number": null, "label": "সালাতের দু‘আসমূহ", "titleAr": null, "topics": ["তাকবীরে তাহরীমাহ্", "তাশাহ্হুদ", "দরূদে ইবরাহীম", "দু‘আ মা‘ছুরাহ্", "দু‘আ কুনুত"], "startPage": 50, "endPage": 51 },
+    { "id": "lesson-12", "number": 12, "label": "দ্বাদশ পাঠ", "titleAr": null, "topics": ["১১টি সূরা"], "startPage": 52, "endPage": 54 }
+  ],
+  "pageOwner": { "25": "lesson-05", "37": "lesson-08", "43": "lesson-10" }
+}

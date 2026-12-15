@@ -1,0 +1,1066 @@
+[
+ {
+  "commentId": 0,
+  "pdfPage": 1,
+  "printedPage": 5,
+  "confirmedCorrections": [
+   "Block 0: بِســــــــمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ → بِسْــــــــمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. The source has a visible small sukun above sin in the stretched bismillah; restore the missing mark without normalizing other glyphs.",
+   "Block 2: رَبِّ اشْرَحْ لِيْ صَدْرِيْ ○ وَيَسِّرْ لِيْ أَمْرِيْ ○ وَاحْلُلْ عُقْدَةً مِّنْ لِّسَانِيْ ○ يَفْقَهُوْا قَوْلِيْ → رَبِّ اشْرَحْ لِيْ صَدْرِيْ ○ وَيَسِّرْ لِيْ اَمْرِيْ ○ وَاحْلُلْ عُقْدَةً مِّنْ لِّسَانِيْ ○ يَفْقَهُوْا قَوْلِيْ. The source writes plain alif plus fatha in amri; the draft added a hamza above alif that is not printed."
+  ],
+  "unresolved": [
+   "Block 2, source coordinates [76, 166, 567, 36]: The three very pale separators are represented by ○. Their exact ring ornament is not recoverable from the 722px scan. Source final-ya letterforms are often dotless while the Unicode transcription retains ي; this is a font/style question, not an authorized change of the letter.",
+   "Block 30, source coordinates [103, 811, 60, 53]: The bottom-left alphabet specimen is a wide bari-ye form. Existing U+06D2 is retained; exact historical source font glyph cannot establish a different Unicode identity.",
+   "Block 33, source coordinates [469, 816, 31, 47]: The source isolated heh is a compact crossed/teardrop glyph. Retain Arabic heh U+0647; replacing it with U+06C1 solely to imitate a font silhouette would be uncertain."
+  ],
+  "notes": [
+   "DRAFT: Arabic and Bengali text is editable in positioned text boxes. Compare every letter, vowel, Qur’anic mark and instruction with the supplied PDF before teaching or printing. Fonts and layout are approximations; this is not a certified or publication-ready edition. Decorative page borders remain images."
+  ]
+ },
+ {
+  "commentId": 1,
+  "pdfPage": 2,
+  "printedPage": 6,
+  "confirmedCorrections": [
+   "Block 55: বিঃ দ্রঃ আরবী ২৯ হরফ শেখার পর উপরোক্ত ৮টি হরফের (৪ জোড়া) নামের পার্থক্য সঠিকভাবে জেনে",
+   "নেয়া প্রয়োজন । → বিঃ দ্রঃ আরবী ২৯ হরফ শেখার পর উপরোক্ত ৮টি হরফের (৪ জোড়া) নামের পার্থক্য সহীহভাবে জেনে",
+   "নেয়া প্রয়োজন ।. The enlarged source footer explicitly reads সহীহভাবে, not সঠিকভাবে."
+  ],
+  "unresolved": [
+   "Block 49, source coordinates [582, 676, 32, 37]: Same source isolated-heh font variant as page 1; retain U+0647 rather than substituting a different letter solely for silhouette."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 2,
+  "pdfPage": 3,
+  "printedPage": 7,
+  "confirmedCorrections": [],
+  "unresolved": [
+   "Block 79, source coordinates [224, 784, 279, 98]: The lower calligraphy interleaves magenta/black strokes and ornamental marks; the word sequence can be followed, but individual ornamental strokes and every small vowel cannot be certified from the embedded scan. Retain editable text and flag this specific panel for a higher-resolution source comparison.",
+   "Block 41, source coordinates [80, 578, 220, 41]: The tiny vowel sign in the final instruction word is not sharp enough to distinguish তৈরী from তৈরি with complete confidence; existing তৈরি is retained."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 3,
+  "pdfPage": 4,
+  "printedPage": 8,
+  "confirmedCorrections": [
+   "Block 57: নাকের বাঁশী হতে গুন্নাহ উচ্চারিত হয় → নাকের বাঁশি হতে গুন্নাহ উচ্চারিত হয়. The source has the short-i vowel sign in বাঁশি; the draft used long-i বাঁশী."
+  ],
+  "unresolved": [
+   "Block 55, source coordinates [548, 815, 91, 34]: The source uses dotless final-ya and curved sukun shapes. Vowel sequence is visible and retained; a source-compatible font should handle the glyph style, not an unsupported codepoint replacement."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 4,
+  "pdfPage": 5,
+  "printedPage": 9,
+  "confirmedCorrections": [
+   "Block 3: الحَرَكَات (ـَـِـُ) → الحركات (ـَ ـِ ـُ). The source heading الحركات is unvowelled. Remove the added fatha marks and separate the three displayed harakat specimens so they do not merge on one tatweel.",
+   "Block 59: বানান করার সময় তিনটি কাজ করতে হয়",
+   "১. হরফ এবং হরকতের পরিচয় দেয়া",
+   "২. তাজভীদের কায়দাসহ বলা",
+   "৩. সহীহ-শুদ্ধ উচ্চারণ করা → বানান করার সময় তিনটি কাজ করতে হয়",
+   "১. হরফ এবং হরকতের পরিচয় দেয়া",
+   "২. তাজভীদের কায়েদাহ বলা",
+   "৩. সহীহ-শুদ্ধ উচ্চারণ করা. The source line reads কায়েদাহ বলা; কায়দাসহ was a misreading of the small footer text.",
+   "Block 60: নমুনা",
+   "* হামজায় যবর",
+   "* হরকতের উচ্চারণ তাড়া তাড়ি করতে হয়",
+   "* “আ” → নমুনা",
+   "* হামজায়ে যবর",
+   "* হরকতের উচ্চারণ তাড়া তাড়ি করতে হয়",
+   "* “আ”. The source has a final e-vowel sign in হামজায়ে, omitted in the draft."
+  ],
+  "unresolved": [
+   "Block 59, source coordinates [111, 838, 129, 18]: The source word is small and soft at the middle consonant; existing তাজভীদের is retained. The following কায়েদাহ is visibly supported and corrected."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 5,
+  "pdfPage": 6,
+  "printedPage": 10,
+  "confirmedCorrections": [],
+  "unresolved": [],
+  "notes": [
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ]
+ },
+ {
+  "commentId": 6,
+  "pdfPage": 7,
+  "printedPage": 11,
+  "confirmedCorrections": [],
+  "unresolved": [
+   "Block 4, source coordinates [72, 257, 283, 290]: All 12 heh vowel combinations were checked; source isolates have a teardrop shape and joined forms are Naskh-like. Retain U+0647 and select a closer font rather than changing to Urdu heh without source character evidence."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 7,
+  "pdfPage": 8,
+  "printedPage": 12,
+  "confirmedCorrections": [],
+  "unresolved": [],
+  "notes": [
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ]
+ },
+ {
+  "commentId": 8,
+  "pdfPage": 9,
+  "printedPage": 13,
+  "confirmedCorrections": [
+   "Block 20: يِـيُ → يِـیُ. Source x364–646,y218–344 uses a dotless final yeh while initial yeh retains two dots; U+06CC preserves the South Asian final yeh glyph, without changing its vowel.",
+   "Block 21: يِـيَ → يِـیَ. Source x364–646,y218–344 uses a dotless final yeh while initial yeh retains two dots; U+06CC preserves the South Asian final yeh glyph, without changing its vowel.",
+   "Block 22: يِـيِ → يِـیِ. Source x364–646,y218–344 uses a dotless final yeh while initial yeh retains two dots; U+06CC preserves the South Asian final yeh glyph, without changing its vowel.",
+   "Block 23: يُـيِ → يُـیِ. Source x364–646,y218–344 uses a dotless final yeh while initial yeh retains two dots; U+06CC preserves the South Asian final yeh glyph, without changing its vowel.",
+   "Block 24: يُـيَ → يُـیَ. Source x364–646,y218–344 uses a dotless final yeh while initial yeh retains two dots; U+06CC preserves the South Asian final yeh glyph, without changing its vowel.",
+   "Block 25: يُـيُ → يُـیُ. Source x364–646,y218–344 uses a dotless final yeh while initial yeh retains two dots; U+06CC preserves the South Asian final yeh glyph, without changing its vowel.",
+   "Block 72: رِرُ → رِ رُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 73: رِرَ → رِ رَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 74: رِرِ → رِ رِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 75: رُرِ → رُ رِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 76: رُرَ → رُ رَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 77: رُرُ → رُ رُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged."
+  ],
+  "unresolved": [
+   "Final-yeh choice is glyph driven: source page9 x364–646,y218–344 is visibly dotless at the final yeh. U+06CC is used for source glyph fidelity, not an assertion that the printed lesson changes letter identity."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 9,
+  "pdfPage": 10,
+  "printedPage": 14,
+  "confirmedCorrections": [
+   "Block 20: دِدُ → دِ دُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 21: دِدَ → دِ دَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 22: دِدِ → دِ دِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 23: دُدِ → دُ دِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 24: دُدَ → دُ دَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 25: دُدُ → دُ دُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 72: زِزُ → زِ زُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 73: زِزَ → زِ زَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 74: زِزِ → زِ زِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 75: زُزِ → زُ زِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 76: زُزَ → زُ زَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 77: زُزُ → زُ زُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 10,
+  "pdfPage": 11,
+  "printedPage": 15,
+  "confirmedCorrections": [
+   "Block 20: ذِذُ → ذِ ذُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 21: ذِذَ → ذِ ذَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 22: ذِذِ → ذِ ذِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 23: ذُذِ → ذُ ذِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 24: ذُذَ → ذُ ذَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 25: ذُذُ → ذُ ذُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 33: وِوُ → وِ وُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 34: وِوَ → وِ وَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 35: وِوِ → وِ وِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 36: وُوِ → وُ وِ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 37: وُوَ → وُ وَ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "Block 38: وُوُ → وُ وُ. Restore the visible gap between the two nonjoining drill letters; letter identity and both vowel marks are unchanged.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 11,
+  "pdfPage": 12,
+  "printedPage": 16,
+  "confirmedCorrections": [
+   "Block 10: ঝিরঝিরি ও নরম আওয়াজে → ঝিরঝির ও নরম আওয়াজে. The source descriptor lacks the extra final Bengali ি present in the draft; checked in enlarged left-table crop.",
+   "Block 16: সিরসিরি ও পাতলা আওয়াজে → সিরসির ও পাতলা আওয়াজে. The source descriptor lacks the extra final Bengali ি present in the draft; checked in enlarged left-table crop.",
+   "Block 18: সিরসিরি ও মোটা আওয়াজে → সিরসির ও মোটা আওয়াজে. The source descriptor lacks the extra final Bengali ি present in the draft; checked in enlarged left-table crop.",
+   "Block 72: ءُ يُ → ءُ یُ. The source yeh is dotless in these stand-alone comparison examples; use South Asian dotless-final yeh U+06CC with the existing vowel.",
+   "Block 73: ءِ يِ → ءِ یِ. The source yeh is dotless in these stand-alone comparison examples; use South Asian dotless-final yeh U+06CC with the existing vowel.",
+   "Block 74: ءَ يَ → ءَ یَ. The source yeh is dotless in these stand-alone comparison examples; use South Asian dotless-final yeh U+06CC with the existing vowel.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 12,
+  "pdfPage": 13,
+  "printedPage": 17,
+  "confirmedCorrections": [
+   "Block 17: গোল হ → গোল ه. Source cell x73–125,y394–448 uses an Arabic round-ha glyph after গোল, not the Bengali letter হ.",
+   "Block 43: ২ হরফ → ১ হরফ. Source x230–282,y561–591 explicitly says ১ হরফ beneath kaaf-alif, not ২ হরফ.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 13,
+  "pdfPage": 14,
+  "printedPage": 18,
+  "confirmedCorrections": [],
+  "unresolved": [
+   "The page14 lesson teaches a dotless yeh glyph; existing U+0649 encoding was retained rather than silently normalizing all content. Its glyph matches the scan, but semantically a South Asian yeh U+06CC may be preferable consistently throughout the book."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 14,
+  "pdfPage": 15,
+  "printedPage": 19,
+  "confirmedCorrections": [
+   "Block 6: ছ্বদের মাথা → ছদের মাথা. Enlarged source label x568–641,y311–332 reads ছদের মাথা; draft had an extra conjunct ব.",
+   "Block 7: ত্ব → ত্বা. Source x568–595,y337–357 includes the final Bengali া on the label.",
+   "Block 17: (উল্টা দাঁতের ব্যবহারে ১ দাঁতের মতই হয়) → (উল্টা দাঁতের ব্যবহার ১ দাঁতের মতই হয়). Source parenthetical x483–641,y559–579 says ব্যবহার, without the extra final ে.",
+   "Block 18: كـحـخـجـعـغـلـهـم → حـخـجـعـغـلـكـهـم. Source lower nine-letter row x229–507,y700–777 starts with ha/kha/jeem and has kaaf between lam and heh. The black diagonal over the first pink ha is a separate pedagogical tooth stroke, not an extra kaaf.",
+   "Block 2: ٮـڡـسـصـطـ → ٮـ. Five teaching heads separated into precisely placed editable components for source connector mapping; all other heads are appended as native text blocks.",
+   "Block 10: كـعـلـهـم → حـ. Second schematic uses a pink ha head and a separate black inverted-tooth diagonal. Remaining ain/lam/heh/meem heads are appended as individual native text components."
+  ],
+  "unresolved": [
+   "Top/second teaching heads are bespoke partial letters with intentionally shared strokes. Their editable Unicode head glyphs plus separate lines preserve legible teaching content but font contours/joins require visual verification. Source resolution723×960 prevents certifying subpixel stroke widths."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 15,
+  "pdfPage": 16,
+  "printedPage": 20,
+  "confirmedCorrections": [
+   "Block 6: بن → بنن. Source first-row right cell x552–646,y117–177 visibly has baa plus two noons, with two distinct noon dots.",
+   "Block 9: بخت → جخث. Source stacked cluster x265–355,y177–237 has initial jeem (dot below), medial kha (dot above), and final thaa (three dots); draft baa/kha/taa differs.",
+   "Block 37: شيء → شيئ. Source x74–168,y477–537 has a final hamza seated on a dotless yeh bowl after the medial dotted yeh, not a free-standing hamza.",
+   "Block 39: واللؤ → والؤ. Source x265–355,y477–537 has waw/alif/one lam/hamza-on-waw; the draft inserted a second lam.",
+   "Block 53: উপরে নিচে দুটি হরফ এক সাথে থাকলে উপরের হরফটিই পড়তে হবে। যেমন : → উপরে নিচে দু’টি হরফ এক সাথে থাকলে উপরের হরফটিই পড়তে হবে। যেমন :. Source footer x74–542,y859–889 shows the apostrophe in দু’টি."
+  ],
+  "unresolved": [
+   "Source phrase after اشهد ان at x130–200,y811–851 has an unusual low-resolution ligature whose shape could resemble لله or a stylized لا. Retained draft لا provisionally, following root reinspection; exact phrase cannot be certified from this scan. Must check clearer original before release.",
+   "Pedagogical chain at x77–276,y602–651 includes tightly shared kaaf/lam/baa strokes; retained ططعفقكلبنهيـا as draft. No clear visual evidence warranted changing its closely joined consonants.",
+   "Green examples x74–647,y537–590 use vertically stacked forms. Native letter strings are preserved (بج،يح،نخ،تح،تج), but final chosen font must reproduce or approximate source stacking without losing dots."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 16,
+  "pdfPage": 17,
+  "printedPage": 21,
+  "confirmedCorrections": [
+   "Block 8: لَنَفِدَ → لَنُفِدَ. Enlarged source cell clearly shows a looped damma above nun, not the previously transcribed fatha; preserve printed pedagogical form.",
+   "Block 9: سَحَرَةٌ → سَحَرَةُ. The source has a single looped damma above ta marbuta, not dammatan.",
+   "Block 11: فَجَمَعَ → فَجُمِعَ. Source has damma above jim and kasra below mim, not two fathas.",
+   "Block 14: شَجَرَةٌ → شَجَرَةُ. The source has one damma above ta marbuta; no doubled tanwin mark is visible.",
+   "Block 16: وَفَتَحَ → وَفُتِحَتِ. Restored final ta and kasra; source fa has damma, first ta has kasra, ha fatha, final ta kasra.",
+   "Block 21: وَعَلَيْكَ → وَعَمِلَكَ. The source clearly differs from وعليك: no ya/sukun sequence. Enlarged medial cusp is most consistent with mim and a kasra beneath it; see specific unresolved note."
+  ],
+  "unresolved": [
+   "Block 21, source coordinates [358, 218, 69, 51]: Medial base-letter cusp is blurred at source resolution; mim is the stronger visual reading, supported by a second reviewer, but cannot be certified against a clearer scan. Previous وعليك clearly mismatched.",
+   "Block ?, source coordinates [138, 719, 470, 26]: The small source Bengali vowel under স in the repeated word সুরা/সূরা is blurred. Existing সুরা retained rather than guessing a long-vowel spelling."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 17,
+  "pdfPage": 18,
+  "printedPage": 22,
+  "confirmedCorrections": [],
+  "unresolved": [],
+  "notes": [
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ]
+ },
+ {
+  "commentId": 18,
+  "pdfPage": 19,
+  "printedPage": 23,
+  "confirmedCorrections": [
+   "Block 32: খাড়া যবর ( ٰ ), খাড়া যের ( ٖ ), উল্টা পেশকে ( ٗ ) মাদের হরকত বলে। → খাড়া যবর ( ـٰ ), খাড়া যের ( ـٖ ), উল্টা পেশকে ( ـٗ ) মাদের হরকত বলে।. Restored visible horizontal carrier bars under/over the three demonstrated vowel marks; combining marks alone omitted these source strokes.",
+   "Block 47: رٰ → دٰ. Enlarged source third row, second cell from left is dal with dagger alif; previous ra has the wrong base-letter shape."
+  ],
+  "unresolved": [
+   "Block ?, source coordinates [81, 722, 558, 142]: Letter/mark identities reviewed, but dagger-alif/vertical-kasra/inverted-damma stroke positioning is font-dependent. The 722px scan and Unicode rendering cannot establish exact stroke placement; source uses South Asian instructional shapes."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 19,
+  "pdfPage": 20,
+  "printedPage": 24,
+  "confirmedCorrections": [
+   "Block 2: ➤ লীনের হরফ ২টি। যথা- যবরের বাম পাশে জযম ওয়ালা ওয়াও লীনের হরফ ( ـَوْ ),",
+   "যবরের বাম পাশে জযম ওয়ালা ইয়া লীনের হরফ ( ـَىْ ),",
+   "লীনের হরফ হলে ডান দিকের উচ্চারণের সঙ্গে নরম করে তাড়াতাড়ি পড়তে হয়। → ➤ লীনের হরফ ২টি। যথা- যবরের বাম পাশে জযম ওয়ালা ওয়াও লীনের হরফ ( ـَوْ ), যবরের বাম পাশে জযম",
+   "ওয়ালা ইয়া লীনের হরফ ( ـَىْ ), লীনের হরফ হলে ডান দিকের উচ্চারণের সঙ্গে নরম করে তাড়াতাড়ি পড়তে হয়।. Preserved all words and marks while restoring the two source lines; earlier transcription forced three lines in the same shallow box.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 20,
+  "pdfPage": 21,
+  "printedPage": 25,
+  "confirmedCorrections": [
+   "Block 1: قَالَ لِقَوْمِ → قَالَ يٰقَوْمِ. Source second word begins ya with dagger alif, not lam with kasra; visible two lower dots and vertical madd mark.",
+   "Block 7: خَلْتِكَ → خٰلٰتِكَ. Source shows dagger alifs over kha and lam, kasra under ta. Previous transcription substituted fatha/sukun and omitted the long-vowel marks.",
+   "Block 35: السُّكُوْنُ ( ـْ ) → السّكوْن ( ـْ ). Source heading visibly has shadda over sin and one bent-head sukun over waw; removed unsupported copied short vowels and final damma. See exact-placement caveat."
+  ],
+  "unresolved": [
+   "Block 35, source coordinates [360, 499, 290, 52]: The only small upper mark left of the tall kaf appears to be the source bent-head sukun on waw. Its exact attachment should be rechecked if a sharper scan becomes available; extra assumed vowels were removed."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 21,
+  "pdfPage": 22,
+  "printedPage": 26,
+  "confirmedCorrections": [],
+  "unresolved": [],
+  "notes": [
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ]
+ },
+ {
+  "commentId": 22,
+  "pdfPage": 23,
+  "printedPage": 27,
+  "confirmedCorrections": [
+   "Block 0: কলকলার বিবরণ → ক্বলক্বলার বিবরণ. Source Bengali qalqalah term visibly has ba-phala beneath both ka letters; restored ক্ব rather than plain ক.",
+   "Block 1: কলকলাহ অর্থ পাল্টা আওয়াজ বা প্রতিধ্বনি। → ক্বলক্বলাহ অর্থ পাল্টা আওয়াজ বা প্রতিধ্বনি।. Source Bengali qalqalah term visibly has ba-phala beneath both ka letters; restored ক্ব rather than plain ক.",
+   "Block 2: কলকলার হরফ ৫টি -   ق ط ب ج د → ক্বলক্বলার হরফ ৫টি -   ق ط ب ج د. Source Bengali qalqalah term visibly has ba-phala beneath both ka letters; restored ক্ব rather than plain ক.",
+   "Block 3: এই ৫ হরফে জযম হলে কলকলাহ করে পড়তে হয়। যেমন- → এই ৫ হরফে জযম হলে ক্বলক্বলাহ করে পড়তে হয়। যেমন-. Source Bengali qalqalah term visibly has ba-phala beneath both ka letters; restored ক্ব rather than plain ক.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 23,
+  "pdfPage": 24,
+  "printedPage": 28,
+  "confirmedCorrections": [
+   "Block 2: الشَّدَّةُ ( ـّ ) → الشّدة ( ـّ ). Source heading shows shadda over shin only; no short vowels, dal shadda, or final damma are visible in the enlarged scan.",
+   "Block 16: اُرَّ → اُرُّ. Source second drill row varies the final shadda vowel: damma for initial-damma cells and kasra for initial-kasra cells; earlier text incorrectly used fatha everywhere.",
+   "Block 17: اِرَّ → اِرِّ. Source second drill row varies the final shadda vowel: damma for initial-damma cells and kasra for initial-kasra cells; earlier text incorrectly used fatha everywhere.",
+   "Block 19: اُذَّ → اُذُّ. Source second drill row varies the final shadda vowel: damma for initial-damma cells and kasra for initial-kasra cells; earlier text incorrectly used fatha everywhere.",
+   "Block 20: اِذَّ → اِذِّ. Source second drill row varies the final shadda vowel: damma for initial-damma cells and kasra for initial-kasra cells; earlier text incorrectly used fatha everywhere.",
+   "Block 22: اُخَّ → اُخُّ. Source second drill row varies the final shadda vowel: damma for initial-damma cells and kasra for initial-kasra cells; earlier text incorrectly used fatha everywhere.",
+   "Block 23: اِخَّ → اِخِّ. Source second drill row varies the final shadda vowel: damma for initial-damma cells and kasra for initial-kasra cells; earlier text incorrectly used fatha everywhere.",
+   "Block 34: اُظَّ → اُظِّ. Source fourth drill row consistently has kasra under the final consonant plus shadda above; removed the incorrect final fatha.",
+   "Block 35: اِظَّ → اِظِّ. Source fourth drill row consistently has kasra under the final consonant plus shadda above; removed the incorrect final fatha.",
+   "Block 36: اَظَّ → اَظِّ. Source fourth drill row consistently has kasra under the final consonant plus shadda above; removed the incorrect final fatha.",
+   "Block 37: اُضَّ → اُضِّ. Source fourth drill row consistently has kasra under the final consonant plus shadda above; removed the incorrect final fatha.",
+   "Block 38: اِضَّ → اِضِّ. Source fourth drill row consistently has kasra under the final consonant plus shadda above; removed the incorrect final fatha.",
+   "Block 39: اَضَّ → اَضِّ. Source fourth drill row consistently has kasra under the final consonant plus shadda above; removed the incorrect final fatha.",
+   "Block 40: اُصَّ → اُصِّ. Source fourth drill row consistently has kasra under the final consonant plus shadda above; removed the incorrect final fatha.",
+   "Block 41: اِصَّ → اِصِّ. Source fourth drill row consistently has kasra under the final consonant plus shadda above; removed the incorrect final fatha.",
+   "Block 42: اَصَّ → اَصِّ. Source fourth drill row consistently has kasra under the final consonant plus shadda above; removed the incorrect final fatha.",
+   "Block 55: سَبِّحْ → سَبَّحَ. The scan has fatha over doubled ba and fatha over ha; previous imperative-like kasra/sukun is not printed.",
+   "Block 59: الَّذِىْ → اَلَّذِىْ. Source has an initial alif fatha before the lam shadda; restored the missing mark.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 24,
+  "pdfPage": 25,
+  "printedPage": 29,
+  "confirmedCorrections": [
+   "Block 10: إِلَّاالَّذِيْنَ → اِلَّاالَّذِيْنَ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 13: أَحَطْتُّ → اَحَطْتُّ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 15: إِذْ ظَّلَمْتُمْ → اِذْ ظَّلَمْتُمْ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 16: إِذْ ذَّهَبَ → اِذْ ذَّهَبَ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 29: أَنَّ → اَنَّ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 35: وَأَمَّا مَنْ → وَاَمَّا مَنْ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 40: قُلْ إِنِّيْ → قُلْ اِنِّيْ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 43: إِنَّ جَهَنَّمَ → اِنَّ جَهَنَّمَ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 44: ثُمَّ إِنَّهُمْ → ثُمَّ اِنَّهُمْ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 14: يَلْهَثْ ذٰلِكَ → يَلْهَثْ ذّٰلِكَ. The source has a visible shadda on dhal together with the standing alif.",
+   "Block 30: كُنَّسِ → كُنَّسْ. The final sin has the source small jazm mark above it, not a kasra below.",
+   "Block 31: خُنَّسِ → خُنَّسْ. The final sin has the source small jazm mark above it, not a kasra below.",
+   "Block 36: وَتَمَّتْ → وَتَبَّتْ. The source middle letter is ba (one dot below), not mim; retain the visible shadda/fatha and final jazm.",
+   "Block 23: ➤ ওয়াজিব গুন্নাহর হরফ ২টি   نّ  مّ → ➤ ওয়াজিব গুন্নাহর হরফ ২টি. Moved the unchanged Arabic examples نّ مّ into new independent block45 for source-size and color fidelity; no content removed."
+  ],
+  "unresolved": [
+   "Page25 x429–517,y174–232: source وَالَّيْلِ shows only one medial lam stem; the source-visible spelling is preserved, without adding another lam from a canonical spelling. Final-yā source glyphs are dotless; normal ي retained as instructed, with font-shape difference remaining."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 25,
+  "pdfPage": 26,
+  "printedPage": 30,
+  "confirmedCorrections": [
+   "Block 0: اللّٰهُ (আল্লাহ) শব্দ পড়ার নিয়ম → اَللّٰهُ (আল্লাহ) শব্দ পড়ার নিয়ম. Source initial alif bears a visible fatha in the isolated Allah label.",
+   "Block 1: اللّٰهُ (আল্লাহ) শব্দ ২ প্রকারে পড়তে হয় → اَللّٰهُ (আল্লাহ) শব্দ ২ প্রকারে পড়তে হয়. Source initial alif bears a visible fatha in the isolated Allah label.",
+   "Block 8: اللّٰهُ أَكْبَرُ → اَللّٰهُ اَكْبَرُ. Source has initial fatha on Allah and a plain alif, with fatha, in اكبر.",
+   "Block 11: إِنَّا لِلّٰهِ → اِنَّا لِلّٰهِ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 14: أَعُوْذُ بِاللّٰهِ → اَعُوْذُ بِاللّٰهِ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 16: فَإِنَّ الْجَنَّةَ • فَمَهِّلِ الْكٰفِرِيْنَ • هُمُ الْبَيِّنَةُ • وَالنّٰزِعٰتِ • وَالنّٰشِطٰتِ • → فَاِنَّ الْجَنَّةَ ◆ فَمَهِّلِ الْكٰفِرِيْنَ ◆ هُمُ الْبَيِّنَةُ ◆ وَالنّٰزِعٰتِ ◆ وَالنّٰشِطٰتِ ◆. Source plain alif in فَاِنَّ; source exercise separators are small diamonds.",
+   "Block 17: وَالسّٰبِحٰتِ • فَالسّٰبِقٰتِ • فَالْمُدَبِّرٰتِ • لِحُبِّ الْخَيْرِ • وَالتِّيْنِ وَالزَّيْتُوْنِ • → وَالسّٰبِحٰتِ ◆ فَالسّٰبِقٰتِ ◆ فَالْمُدَبِّرٰتِ ◆ لِحُبِّ الْخَيْرِ ◆ وَالتِّيْنِ وَالزَّيْتُوْنِ ◆. Match source diamond separators; Arabic letters and marks otherwise retained after review.",
+   "Block 18: وَتُحِبُّوْنَ الْمَالَ • لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ • إِلَّا الَّذِيْنَ آمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ • → وَتُحِبُّوْنَ الْمَالَ ◆ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ◆ اِلَّا الَّذِيْنَ اٰمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ ◆. Source has plain alif in اِلا and standing alif rather than madda in اٰمنوا; restore diamond separators.",
+   "Block 19: وَكَانَ اللّٰهُ • وَبِنِعْمَةِ اللّٰهِ • بِنَصْرِ اللّٰهِ • إِنَّا لِلّٰهِ • إِنَّ أَجَلَ اللّٰهِ • وَلَذِكْرُ اللّٰهِ • فَضْلِ اللّٰهِ • → وَكَانَ اللّٰهُ ◆ وَبِنِعْمَةِ اللّٰهِ ◆ بِنَصْرِ اللّٰهِ ◆ اِنَّا لِلّٰهِ ◆ اِنَّ اَجَلَ اللّٰهِ ◆ وَلَذِكْرُ اللّٰهِ ◆ فَضْلُ اللّٰهِ ◆. Remove absent hamza heads; source final lam of فَضْلُ has damma, not kasra; match diamond separators.",
+   "Block 20: بِالْخُنَّسِ الْجَوَارِ الْكُنَّسِ • لَفِيْ عِلِّيِّيْنَ • يَشْهَدُهُ الْمُقَرَّبُوْنَ • ثُمَّ شَقَقْنَا الْأَرْضَ • → بِالْخُنَّسِ الْجَوَارِ الْكُنَّسِ ◆ لَفِيْ عِلِّيِّيْنَ ◆ يَشْهَدُهُ الْمُقَرَّبُوْنَ ◆ ثُمَّ شَقَقْنَا الْاَرْضَ ◆. Source plain alif in الارض; match diamond separators, preserving the source double-yā form in عليين.",
+   "Block 21: لَا يَتَكَلَّمُوْنَ • فَأَخَذَهُ اللّٰهُ نَكَالَ الْآخِرَةِ وَالْأُوْلٰى • ثُمَّ السَّبِيْلَ يَسَّرَهُ • → لَا يَتَكَلَّمُوْنَ ◆ فَاَخَذَهُ اللّٰهُ نَكَالَ الْاٰخِرَةِ وَالْاُوْلٰى ◆ ثُمَّ السَّبِيْلَ يَسَّرَهُ ◆. Source uses plain vowelled alifs and standing alif in الاٰخرة; match diamond separators.",
+   "Block 22: رَبِّ السَّمٰوٰتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الرَّحْمٰنِ • أَوْ يَذَّكَّرُ • يَوْمَ يَقُوْمُ الرُّوْحُ • → رَبِّ السَّمٰوٰتِ وَالْاَرْضِ وَمَا بَيْنَهُمَا الرَّحْمٰنِ ◆ اَوْ يَذَّكَّرُ ◆ يَوْمَ يَقُوْمُ الرُّوْحُ ◆. Remove absent hamza heads in الارض and او; match diamond separators."
+  ],
+  "unresolved": [
+   "Page26 x497–630 y621–652: وَتُحِبُّوْنَ الْمَالَ has a very small mark over the long waw; retained existing sukun because a small mark is visible, but its exact outline is limited by the 723px source. Final-yā dotless source style remains font-dependent."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 26,
+  "pdfPage": 27,
+  "printedPage": 31,
+  "confirmedCorrections": [
+   "Block 10: ■ কলকলাহ অর্থ কি? → ■ ক্বলক্বলাহ অর্থ কি?. Source has the visible ক্ব conjunct at both occurrences in ক্বলক্বলাহ; the draft omitted ব.",
+   "Block 11: ■ কলকলাহর হরফ কয়টি ও কি কি? → ■ ক্বলক্বলাহর হরফ কয়টি ও কি কি?. Source has the visible ক্ব conjunct at both occurrences in ক্বলক্বলাহ; the draft omitted ব.",
+   "Block 12: ■ কলকলাহ কখন করতে হয়? → ■ ক্বলক্বলাহ কখন করতে হয়?. Source has the visible ক্ব conjunct at both occurrences in ক্বলক্বলাহ; the draft omitted ব.",
+   "Block 32: মাদ ও লীনের পরিচয়, কলকলাহ, ওয়াজিব গুন্নাহ, আল্লাহ শব্দ → মাদ ও লীনের পরিচয়, ক্বলক্বলাহ, ওয়াজিব গুন্নাহ, আল্লাহ শব্দ. Source has the visible ক্ব conjunct at both occurrences in ক্বলক্বলাহ; the draft omitted ব.",
+   "Block 22: ■ জযম ও তাশদীদের পাঠ অনুশীলনীর দু’টি বানান করে পড় → ■ জযম ও তাশদীদের পাঠ অনুশীলন দু’টি বানান করে পড়. Source reads অনুশীলন দু’টি; the draft added the possessive ending ীর.",
+   "Block 41: ঘুমাবার পূর্বে, ঘুম থেকে উঠে, মসজিদে প্রবেশ ও মসজিদ হতে বের হওয়ার সময় → ঘুমাবার পূর্বে, ঘুম থেকে উঠে, মাসজিদে প্রবেশ ও মাসজিদ হতে বের হবার সময়. Source spells মাসজিদে / মাসজিদ and reads হবার, not মসজিদ / হওয়ার."
+  ],
+  "unresolved": [
+   "Page27 model-test row3 x140–388 y734–752: source সুরা/সূরা vowel-tail distinction remains too small for certainty; existing সূরা retained. Row4 title আয়াতুল কুরআন is visibly paired with the character/Quran-recitation line in the source, so the apparent topical mismatch was preserved."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 27,
+  "pdfPage": 28,
+  "printedPage": 32,
+  "confirmedCorrections": [
+   "Block 2: الْمَدُّ → المدّ. Source banner prints only shadda, without the draft added alif/lam/mim/dal vowels.",
+   "Block 6: مَدٌّ طَبِيْعِيْ → مدّ طبيعي. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 8: مَدُّ بَدَلْ → مدّ بدل. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 10: مَدُّ لِيْنْ → مدّ لين. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 13: مَدُّ عَارِضِيْ → مدّ عارضي. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 15: مَدُّ مُنْفَصِلْ → مدّ منفصل. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 18: مَدُّ لَازِمْ حَرْفِيْ مُخَفَّفْ → مدّ لازم حرفي مخفّف. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 20: مَدُّ لَازِمْ حَرْفِيْ مُثَقَّلْ → مدّ لازم حرفي مثقّل. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 22: مَدُّ لَازِمْ كَلِمِيْ مُخَفَّفْ → مدّ لازم كلمي مخفّف. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 24: مَدُّ لَازِمْ كَلِمِيْ مُثَقَّلْ → مدّ لازم كلمي مثقّل. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 26: مَدُّ مُتَّصِلْ → مدّ متّصل. The enlarged source terminology row has only the displayed shadda marks; remove invented fatha/kasra/damma/sukun marks.",
+   "Block 5: ১. মাদ্দে তবাঈ → ১. মাদ্দে ত্ববাঈ. Source has the visible ত্ব conjunct in ত্ববাঈ; restore the omitted ব.",
+   "Block 27: ◉ মাদ্দে তবাঈ : → ◉ মাদ্দে ত্ববাঈ :. Source has the visible ত্ব conjunct in ত্ববাঈ; restore the omitted ব.",
+   "Block 28: মাদের হরফ হলে ডান দিকের উচ্চারকে ১ আলিফ টেনে পড়তে হয়। খাড়া যবর, খাড়া যের,",
+   "উল্টা পেশ হলেও ১ আলিফ টেনে পড়তে হয়। একে মাদ্দে তবাঈ বলে। যেমন- → মাদের হরফ হলে ডান দিকের উচ্চারকে ১ আলিফ টেনে পড়তে হয়। খাড়া যবর, খাড়া যের,",
+   "উল্টা পেশ হলেও ১ আলিফ টেনে পড়তে হয়। একে মাদ্দে ত্ববাঈ বলে। যেমন-. Source has the visible ত্ব conjunct in ত্ববাঈ; restore the omitted ব.",
+   "Block 21: ৩. মাদ্দে লাযিম কালামী মুখাফফাফ → ৩. মাদ্দে লাযিম কালমী মুখাফফাফ. The source label reads কালমী, without the extra আ vowel after ল.",
+   "Block 23: ৪. মাদ্দে লাযিম কালামী মুছাক্কাল → ৪. মাদ্দে লাযিম কালমী মুছাক্কাল. The source label reads কালমী, without the extra আ vowel after ল.",
+   "Block 32: وَكُتُبِهِ → وَكُتُبِهٖ. The source final ha carries standing kasra, not ordinary kasra.",
+   "Block 33: وَمَاكَانُوْا → وَمَاكَانُوْ. The source stops at waw, with its small sukun; the draft added an alif not visible in this cell.",
+   "Block 40: تِلَاوَتِهِ → تِلَاوَتِهٖ. The source final ha carries standing kasra, not ordinary kasra.",
+   "Block 41: وَرَسُوْلِهِ → وَرَسُوْلِهٖ. The source final ha carries standing kasra, not ordinary kasra.",
+   "Block 44: وَبَالَ أَمْرِهَا → وَبَالَ اَمْرِهَا. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter."
+  ],
+  "unresolved": [
+   "Final ya in terminology words طبيعي/عارضي/حرفي/كلمي is visibly dotless in the source font; kept normal ي rather than converting the linguistic letter to alif maqsura. Source-faithful final-yā font shape still needs render verification."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 28,
+  "pdfPage": 29,
+  "printedPage": 33,
+  "confirmedCorrections": [
+   "Block 1: হামযায় ১ আলিফ টেনে যে মাদ পড়া হয় তাকে মাদ্দে বদল বলে। যেমন- → হামজায় ১ আলিফ টেনে যে মাদ পড়া হয় তাকে মাদ্দে বদল বলে। যেমন-. Enlarged source Bengali reads হামজায়, with জ.",
+   "Block 2: إِيْمَانًا → اِيْمَانًا. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 3: أُوْمِنَ → اُوْمِنَ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 4: آمَنَ → اٰمَنَ. Source initial alif has standing alif above, not a madda sign.",
+   "Block 5: ءَ ءِ ءُ → ءٰ ءٖ ءٗ. The three isolated hamzas demonstrate standing fatha, standing kasra and inverted damma; ordinary short vowels in the draft were incorrect.",
+   "Block 6: آيَةُ الْكُبْرٰى → اٰيَةُ الْكُبْرٰى. Source initial alif bears standing alif rather than madda.",
+   "Block 7: أُوْتُوا الْكِتٰبَ → اُوْتُوا الْكِتٰبَ. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 8: وَالْأُوْلٰى → وَالْاُوْلٰى. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter.",
+   "Block 9: وَلَا الْآخِرَةَ → وَلَلْاٰخِرَةُ. Source visibly has repeated lam, standing alif on the following alif, and final damma; draft ولا الآخرةَ misread all three features.",
+   "Block 12: قُرَيْشٍ ○ → قُرَيْشِ ○. Source final shin has one kasra stroke, not kasratayn.",
+   "Block 15: خَوْفٍ ○ → خَوْفِ ○. Source final fa has one kasra stroke, not kasratayn.",
+   "Block 16: نَوْمٌ ○ → نَوْمُ ○. Source final mim has one damma, not dammatayn.",
+   "Block 27: الْقَارِعَةُ ○ → اَلْقَارِعَةُ ○. Restore clearly visible initial alif fatha.",
+   "Block 33: أَفْوَاجًا ○ → اَفْوَاجًا ○. Enlarged source prints plain alif with the indicated vowel, without a hamza head; remove the added hamza letter."
+  ],
+  "unresolved": [
+   "Page29 source-outline stop circles are thin hollow circles; textual ○ remains a glyph approximation and may need vector placement. Final-yā dotless style remains font-dependent."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 29,
+  "pdfPage": 30,
+  "printedPage": 34,
+  "confirmedCorrections": [
+   "Block 6: الْجَبَّارُ ○ → اَلْجَبَّارُ ○. Restore source initial alif fatha.",
+   "Block 15: মাদের হরফ বা মাদের হরকতের উপর চিকন চিহ্ন বামে হামযাহ থাকলে ৩ আলিফ টেনে পড়াকে মাদ্দে",
+   "মুনফাসিল বলে। যেমন- → মাদের হরফ বা মাদের হরকতের উপর চিকন চিহ্ন বামে হামজাহ থাকলে ৩ আলিফ টেনে পড়াকে মাদ্দে",
+   "মুনফাসিল বলে। যেমন-. Enlarged source Bengali reads হামজাহ with জ.",
+   "Block 16: يَآأَبَتِ → يٰٓاَبَتِ. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 17: إِنِّيْ أَخَافُ → اِنِّيْٓ اَخَافُ. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 18: قَالُوْا آمَنَّا → قَالُوْٓا اٰمَنَّا. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 19: مَآ أَغْنٰى → مَآ اَغْنٰى. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 20: فِيْ أَمْرِنَا → فِيْٓ اَمْرِنَا. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 21: الَّذِيْ أَطْعَمَهُمْ → اَلَّذِيْٓ اَطْعَمَهُمْ. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 22: كَمَآ أَرْسَلْنَا → كَمَآ اَرْسَلْنَا. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 23: إِلٰى أَبِيْكُمْ → اِلٰٓى اَبِيْكُمْ. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 24: إِنَّمَا أَمْرُهُ → اِنَّمَآ اَمْرُهٗ. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel. Final ha has inverted damma.",
+   "Block 25: فِيْ أَذَانِهِمْ → فِيْٓ اٰذَانِهِمْ. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 26: وَمَآ أَمَرَنَا → وَمَآ اَمْرُنَا. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel. Source reads اَمْرُنَا with jazm on mim and damma on ra, not اَمَرَنَا.",
+   "Block 27: إِلَّا إِبْلِيْسَ → اِلَّآ اِبْلِيْسَ. Match source thin madd signs and plain/standing-vowel alifs; retain each visible vowel.",
+   "Block 28: হরফে মুকাত্তিআত",
+   "(হরফগুলো ২৯ সূরার শুরুতে আছে) → হরফে মুক্বাত্তিআত",
+   "(হরফগুলো ২৯ সূরার শুরুতে আছে). Source Bengali title contains a visible ক্ব conjunct omitted from draft.",
+   "Block 32: الٓمٓصٓ → الٓمّٓصٓ. Source has a visible shadda on mim below the heavy madd mark.",
+   "Block 33: الٓمٓ → الٓمّٓ. Source has a visible shadda on mim below the heavy madd mark.",
+   "Block 34: طٰسٓمٓ → طٰسٓمّٓ. Source has a visible shadda on mim below the heavy madd mark.",
+   "Block 43: حٰمٓ ۞ عٓسٓقٓ → حٰمٓ ۚ ○ عٓسٓقٓ. The source separator is a small ج stop mark above a thin hollow circle, not the decorative rub-el-hizb symbol ۞."
+  ],
+  "unresolved": [
+   "Page30 x106–185 y397–447: يٰٓاَبَتِ uses a very small standing stroke below its thin madd, restored as dagger alif plus madd on ya. Exact placement and thin/thick madd shape depend on the final font. Page30 x167–348 y621–644 title/subtitle remain low-resolution; ك্ব conjunct corrected, but Bengali subtitle vowel-tail shapes need final render comparison."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 30,
+  "pdfPage": 31,
+  "printedPage": 35,
+  "confirmedCorrections": [
+   "Block 15: ◉ মাদ্দে লাযিম কালামী মুখাফফাফ : → ◉ মাদ্দে লাযিম কালমী মুখাফফাফ :. The source prints কালমী, without the additional আ vowel after ল.",
+   "Block 16: কালিমায় মাদের হরকতের উপর মোটা ٓ চিহ্ন বামে জযম থাকলে ৪ আলিফ",
+   "টেনে পড়াকে মাদ্দে লাযিম কালামী মুখাফফাফ বলে। যেমন- → কালিমায় মাদের হরকতের উপর মোটা ٓ চিহ্ন বামে জযম থাকলে ৪ আলিফ",
+   "টেনে পড়াকে মাদ্দে লাযিম কালমী মুখাফফাফ বলে। যেমন-. The source prints কালমী, without the additional আ vowel after ল.",
+   "Block 19: ◉ মাদ্দে লাযিম কালামী মুছাক্কাল : → ◉ মাদ্দে লাযিম কালমী মুছাক্কাল :. The source prints কালমী, without the additional আ vowel after ল.",
+   "Block 20: কালিমায় মাদের হরফ ও মাদের হরকতের উপর মোটা ٓ চিহ্ন বামে তাশদীদ থাকলে ৪ আলিফ টেনে",
+   "পড়াকে মাদ্দে লাযিম কালামী মুছাক্কাল বলে। যেমন- → কালিমায় মাদের হরফ ও মাদের হরকতের উপর মোটা ٓ চিহ্ন বামে তাশদীদ থাকলে ৪ আলিফ টেনে",
+   "পড়াকে মাদ্দে লাযিম কালমী মুছাক্কাল বলে। যেমন-. The source prints কালমী, without the additional আ vowel after ল.",
+   "Block 11: طٰسٓمٓ → طٰسٓمّٓ. Source mim has shadda under the heavy madd; restore the omitted mark.",
+   "Block 13: الٓمٓصٓ → الٓمّٓصٓ. Source mim has shadda under the heavy madd; restore the omitted mark.",
+   "Block 14: الٓمٓ → الٓمّٓ. Source mim has shadda under the heavy madd; restore the omitted mark.",
+   "Block 17: آلْـٰٔنَ → آٰلْـٰٔنَ. Source initial alif has both a standing stroke and heavy madd; preserve the distinct hamza/standing-vowel form after lam.",
+   "Block 24: حَآجَّةٌ → حَآجَّةُ. Source final ta marbuta has single damma, not dammatayn.",
+   "Block 27: الْحَآقَّةُ → اَلْحَآقَّةُ. Restore visible initial alif fatha.",
+   "Block 30: أَتُحَآجُّوْنِّيْ → اَتُحَآجُّوْٓنِّيْ. Source first alif has fatha without hamza; restore the second heavy madd over waw before the doubled nun.",
+   "Block 31: تَأْمُرُوْنِّيْ → تَاْمُرُوْٓنِّيْ. Source plain alif bears jazm with no hamza head; restore heavy madd over waw before doubled nun.",
+   "Block 32: وَلَا تَحٰضُّوْنَ → وَلَا تَحٰٓضُّوْنَ. Source has a heavy madd over the standing-vowel portion before the doubled dad; restore the missing sign."
+  ],
+  "unresolved": [
+   "Page31 x534–626,y448–512: the compact آٰلْـٰٔنَ construction was transcribed from visible standing strokes, hamza and heavy madd; precise mark anchoring cannot be certified from 723px source and must be checked in the chosen Quranic font. Source thick crescent madd differs stylistically from generic U+0653 wave."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 31,
+  "pdfPage": 32,
+  "printedPage": 36,
+  "confirmedCorrections": [
+   "Block 1: মাদের হরফ বা মাদের হরকতের উপর মোটা ٓ চিহ্ন বামে হামযাহ থাকলে ৪ আলিফ টেনে পড়াকে",
+   "মাদ্দে মুত্তাসিল বলে। যেমন- → মাদের হরফ বা মাদের হরকতের উপর মোটা ٓ চিহ্ন বামে হামজাহ থাকলে ৪ আলিফ টেনে পড়াকে",
+   "মাদ্দে মুত্তাসিল বলে। যেমন-. Source Bengali uses জ in হামজাহ.",
+   "Block 2: أَوْلِيَآءُ → اَوْلِيَآءَ. Match source madd/standing-vowel marks and plain alif forms. Final hamza has fatha, not damma.",
+   "Block 3: أُولٰئِكَ → اُولٰٓئِكَ. Match source madd/standing-vowel marks and plain alif forms.",
+   "Block 6: مَلٰئِكَةُ → مَلٰٓئِكَةُ. Match source madd/standing-vowel marks and plain alif forms.",
+   "Block 8: سُوْءٌ → سُوْٓءُ. At enlarged source crop x360–503,y212–276, sin and final hamza each have one damma; waw has the small jazm plus heavy madd. Remove invented dammatayn and restore madd.",
+   "Block 9: سِيْئَتْ → سِيْٓئَتْ. Match source madd/standing-vowel marks and plain alif forms.",
+   "Block 10: جَزَآؤُهُ → جَزَآؤُهٗ. Match source madd/standing-vowel marks and plain alif forms. Final ha has inverted damma.",
+   "Block 12: شَعَآئِرَ → شَعَآئِرِ. Match source madd/standing-vowel marks and plain alif forms. Final ra has kasra, not fatha.",
+   "Block 13: أَشِدَّآءُ → اَشِدَّآءُ. Match source madd/standing-vowel marks and plain alif forms.",
+   "Block 16: إِسْرَآئِيْلَ → اِسْرَآئِيْلَ. Match source madd/standing-vowel marks and plain alif forms.",
+   "Block 19: وَلَا تَجْهَرْ بِصَلَاتِكَ • وَرُهْبَانَهُمْ • إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ ○ → وَلَا تَجْهَرْ بِصَلَاتِكَ • وَرُهْبَانَهُمْ • اِنَّكَ لَا تُخْلِفُ الْمِيْعَادِ ○. Source alif in اِنَّكَ has no hamza head; final dal of الْمِيْعَادِ has kasra.",
+   "Block 20: وَوَجَدُوْا مَا عَمِلُوْا حَاضِرًا ○ وَلَا يَظْلِمُ رَبُّكَ أَحَدًا • فَأَمَّا • → وَوَجَدُوْا مَا عَمِلُوْا حَاضِرًا ○ وَلَا يَظْلِمُ رَبُّكَ اَحَدًا ○ فَاَمَّا •. Source has a hollow stop circle after اَحَدًا and plain alifs in اَحَدًا / فَاَمَّا.",
+   "Block 21: ذٰلِكَ الْكِتٰبُ • وَإِذْ قُلْنَا لِلْمَلٰئِكَةِ اسْجُدُوْا • لِآدَمَ فَسَجَدُوْا → ذٰلِكَ الْكِتٰبُ • وَاِذْ قُلْنَا لِلْمَلٰٓئِكَةِ اسْجُدُوْا • لِاٰدَمَ فَسَجَدُوْآ. Restore source heavy madd in لِلْمَلٰٓئِكَةِ, standing alif in لِاٰدَمَ and thin madd on the line-final alif; remove added hamza head.",
+   "Block 22: إِلَّا إِبْلِيْسَ • قٓ • وَالْقُرْآنِ الْمَجِيْدِ ○ وَالصّٰفّٰتِ • نٓ وَالْقَلَمِ → اِلَّآ اِبْلِيْسَ ○ قٓ • وَالْقُرْاٰنِ الْمَجِيْدِ ○ وَالصّٰٓفّٰتِ • نٓ وَالْقَلَمِ. Restore source hollow circle after Iblis, thin madd after اِلا, standing alif in الْقُرْاٰنِ and heavy madd in وَالصّٰٓفّٰتِ; remove absent hamza heads.",
+   "Block 23: أُنْزِلَ وَمَا يَسْطُرُوْنَ ○ فَلَآ أُقْسِمُ طٰسٓمٓ • وَرَآءَ ذٰلِكَ • → اُنْزِلَ وَمَا يَسْطُرُوْنَ ○ فَلَآ اُقْسِمُ طٰسٓمّٓ • وَرَآءَ ذٰلِكَ •. Match plain initial alifs, thin madd in فَلَآ and source shadda on mim in طٰسٓمّٓ.",
+   "Block 24: فَبِأَيِّ آلَآءِ رَبِّكُمَا تُكَذِّبٰنِ ○ كٓهٰيٰعٓصٓ • أَيُّهَا الضَّآلُّوْنَ → فَبِاَيِّ اٰلَآءِ رَبِّكُمَا تُكَذِّبٰنِ ○ كٓهٰيٰعٓصٓ • اَيُّهَا الضَّآلُّوْنَ •. Source prints plain alifs in بِاَيِّ and اَيُّهَا, a standing initial vowel in اٰلَآءِ, and a terminal colored dot after الضالون.",
+   "Block 25: فَأُولٰئِكَ هُمُ الْعَادُوْنَ ○ نَجْعَلْ لَهُ عَيْنَيْنِ ○ وَلَلْآخِرَةُ • → فَاُولٰٓئِكَ هُمُ الْعٰدُوْنَ ○ نَجْعَلْ لَّهٗ عَيْنَيْنِ ○ وَلَلْاٰخِرَةُ •. Restore source madd in اُولٰٓئِكَ, shadda on the lam and inverted damma on ha in لَّهٗ, and standing alif in وَلَلْاٰخِرَةُ. Source الْعٰدُوْنَ has standing alif on ayn, not a full alif plus fatha."
+  ],
+  "unresolved": [
+   "Page32 heavy-crescent vs thin-wave madd shapes share U+0653 in Unicode and require font/style verification. Final-yā dotless source style remains font-dependent. The 723px source limits exact reproduction of tiny stop-circle and madd contours; letters and individually distinguishable vowel marks were checked in all blocks."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 32,
+  "pdfPage": 33,
+  "printedPage": 37,
+  "confirmedCorrections": [
+   "Block 5: جُنْ ـ جٌ → جُنْ - جٌ. Source uses a short separator, not an Arabic elongation stroke.",
+   "Block 6: جِنْ ـ جٍ → جِنْ - جٍ. Source uses a short separator, not an Arabic elongation stroke.",
+   "Block 7: جَنْ ـ جًا → جَنْ - جًا. Source uses a short separator, not an Arabic elongation stroke.",
+   "Block 8: بُنْ ـ بٌ → بُنْ - بٌ. Source uses a short separator, not an Arabic elongation stroke.",
+   "Block 9: بِنْ ـ بٍ → بِنْ - بٍ. Source uses a short separator, not an Arabic elongation stroke.",
+   "Block 10: بَنْ ـ بًا → بَنْ - بًا. Source uses a short separator, not an Arabic elongation stroke.",
+   "Block 102: طَيْرًا • شَيْءٍ • عَيْنٌ • شَرَابًا • حَاسِدٍ • حَافِظٌ • مَالًا • دَافِقٍ • سَلَامٌ • سُبَاتًا • شَاهِدٍ • قَوْلٌ • مَهْدًا • مُطَاعٍ → طَيْرًا • شَيْءٍ • عَيْنٌ • شَرَابًا • حَاسِدٍ • حَافِظٌ • مَالًا • دَافِقٍ • سَلٰمٌ • سُبَاتًا • شَاهِدٍ • قَوْلٌ • مَهْدًا • مُطَاعٍ. Source has a standing alif over lam, not a full baseline alif (x311–341,y789–808).",
+   "Block 103: شُهُودٌ • وِفَاقًا • يَوْمٍ • مُحِيطٌ • عَطَاءً • غُثَاءً • قَاسٍ • قُعُودٌ • قَيِّمَةٌ • عَشِيَّةً • تُرَابًا ثَجَّاجًا • غَسَّاقًا → شُهُودٌ • وِفَاقًا • يَوْمٍ • مُحِيطٌ • عَطَآءً • غُثَاءً • قَاسٍ • قُعُودٌ • قَيِّمَةٌ • عَشِيَّةً • تُرَابًا ثَجَّاجًا • غَسَّاقًا. Visible madd over the alif in the source.",
+   "Block 103: شُهُودٌ • وِفَاقًا • يَوْمٍ • مُحِيطٌ • عَطَآءً • غُثَاءً • قَاسٍ • قُعُودٌ • قَيِّمَةٌ • عَشِيَّةً • تُرَابًا ثَجَّاجًا • غَسَّاقًا → شُهُودٌ • وِفَاقًا • يَوْمٍ • مُحِيطٌ • عَطَآءً • غُثَآءً • قَاسٍ • قُعُودٌ • قَيِّمَةٌ • عَشِيَّةً • تُرَابًا ثَجَّاجًا • غَسَّاقًا. Visible madd over the alif in the source.",
+   "Block 104: فَعَّالٌ • آنِيَةٍ • كِذَّابًا • وَهَّاجًا • مُمَدَّدَةٍ • مُكَرَّمَةٍ • مُطَهَّرَةٍ • مَوْضُوعَةٍ → فَعَّالٌ • اٰنِيَةٍ • كِذَّابًا • وَهَّاجًا • مُمَدَّدَةٍ • مُكَرَّمَةٍ • مُطَهَّرَةٍ • مَوْضُوعَةٍ. Source uses a standing alif over initial alif rather than the madda glyph.",
+   "Block 104: فَعَّالٌ • اٰنِيَةٍ • كِذَّابًا • وَهَّاجًا • مُمَدَّدَةٍ • مُكَرَّمَةٍ • مُطَهَّرَةٍ • مَوْضُوعَةٍ → فَعَّالٌ • اٰنِيَةٍ • كِذّٰبًا • وَهَّاجًا • مُمَدَّدَةٍ • مُكَرَّمَةٍ • مُطَهَّرَةٍ • مَوْضُوعَةٍ. Source has standing alif after dhal, not a full baseline alif.",
+   "Block 104: فَعَّالٌ • اٰنِيَةٍ • كِذّٰبًا • وَهَّاجًا • مُمَدَّدَةٍ • مُكَرَّمَةٍ • مُطَهَّرَةٍ • مَوْضُوعَةٍ → فَعَّالٌ • اٰنِيَةٍ • كِذّٰبًا • وَهَّاجًا • مُسَنَّدَةٍ • مُكَرَّمَةٍ • مُطَهَّرَةٍ • مَوْضُوعَةٍ. Enlargement at (337,852,400,890) clearly shows sin and dotted nun; previous word was misread.",
+   "Block 1: ❖ ১ আলিফ মাদ কয় প্রকার ও কি কি? উদাহরণসহ বল।",
+   "❖ ৩ আলিফ মাদ কয় প্রকার ও কি কি? উদাহরণসহ বল।",
+   "❖ ৪ আলিফ মাদ কয় প্রকার ও কি কি? উদাহরণসহ বল।",
+   "❖ মাদে এওয়াজ কাকে বলে? উদাহরণসহ বল।",
+   "❖ পাঠ অনুশীলনী থেকে ১, ৩ ও ৪ আলিফ মাদগুলো বের কর। → ❖ ১ আলিফ মাদ কয় প্রকার ও কি কি? উদাহরণসহ বল।",
+   "❖ ৩ আলিফ মাদ কয় প্রকার ও কি কি? উদাহরণসহ বল।",
+   "❖ ৪ আলিফ মাদ কয় প্রকার ও কি কি? উদাহরণসহ বল।",
+   "❖ মাদ্দে এওয়াজ কাকে বলে? উদাহরণসহ বল।",
+   "❖ পাঠ অনুশীলনী থেকে ১, ৩ ও ৪ আলিফ মাদগুলো বের কর।. Final enlarged comparison shows the doubled দ্দ in মাদ্দে at x134–170,y150–166.",
+   "Block 103: شُهُودٌ • وِفَاقًا • يَوْمٍ • مُحِيطٌ • عَطَآءً • غُثَآءً • قَاسٍ • قُعُودٌ • قَيِّمَةٌ • عَشِيَّةً • تُرَابًا ثَجَّاجًا • غَسَّاقًا → شُهُودٌ • وِفَاقًا • يَوْمٍ • مُحِيطٌ • عَطَآءً • غُثَآءً • قَاسٍ • قُعُودٌ • قَيِّمَةٌ • عَشِيَّةً • تَوَّابًا ثَجَّاجًا • غَسَّاقًا. Final 12× crop x164–248,y816–850 clearly shows تَ + وَّ + ابًا: the earlier transcription misread waw/shadda as ra.",
+   "Block 104: فَعَّالٌ • اٰنِيَةٍ • كِذّٰبًا • وَهَّاجًا • مُسَنَّدَةٍ • مُكَرَّمَةٍ • مُطَهَّرَةٍ • مَوْضُوعَةٍ → فَعَّالٌ • اٰنِيَةٍ • كِذّٰبًا • وَهَّاجًا • مُسَنَّدَةٍ • مُكَرَّمَةٍ • مُطَهَّرَةٍ • مَوْضُوعَةٌ. Visible dammatan above final ta marbuta in bottom-left practice word, not kasratan below."
+  ],
+  "unresolved": [
+   "Block 104, source coordinates not specified: {'block_index': 104, 'coordinates': [455, 855, 493, 884], 'detail': 'Very small dot/stroke detail in اٰنِيَةٍ remains limited by the 723×960 scan. Standing-alif form is visible; exact original mark contour cannot be reproduced from pixels.'}"
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 33,
+  "pdfPage": 34,
+  "printedPage": 38,
+  "confirmedCorrections": [
+   "Block 11: ضَلٰلٍ بَعِيدٍ → ضَلٰلٍۢ بَعِيدٍ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 12: حَدِيثٍ بَعْدَهُ → حَدِيثٍۢ بَعْدَهٗ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 13: خَبِيرًا بَصِيرًا → خَبِيرًۢا بَصِيرًا. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 14: مِنْ بَعْدِ → مِنْۢ بَعْدِ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 15: سَمِيعًا بَصِيرًا → سَمِيعًۢا بَصِيرًا. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 16: بِذَنْبِهِمْ → بِذَنْۢبِهِمْ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 17: إِذِ انْبَعَثَ → اِذِ انْۢبَعَثَ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 18: لَيُنْبَذَنَّ → لَيُنْۢبَذَنَّ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 19: وَاقِعٌ بِهِمْ → وَاقِعٌۢ بِهِمْ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 20: مِنْ بَأْسٍ → مِنْۢ بَاْسٍ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 21: مَكَانٍ بَعِيدٍ → مَكَانٍۢ بَعِيدٍ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 22: رَجْعٌ بَعِيدٌ → رَجْعٌۢ بَعِيدٌ. Source iqlab table displays small high meem; retain printed vowels and restore the high pronoun vowel/plain-alif forms where visible.",
+   "Block 24: فَمَنْ يَنْكُثْ → فَمَنْ يَّنْكُثْ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 25: مَنْ يَشَاءُ → مَنْ يَّشَآءُ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 26: لَهَبٍ وَتَبَّ → لَهَبٍ وَّتَبَّ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 27: حَبْلٌ مِنْ مَسَدٍ → حَبْلٌ مِّنْ مَّسَدٍ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 28: مَنْ يَفْعَلْ → مَنْ يَّفْعَلْ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 29: إِلَى شَيْءٍ نُكُرٍ → اِلٰى شَيْءٍ نُّكُرٍ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 30: جَنَّاتٍ وَعُيُونٍ → جَنّٰتٍ وَّعُيُونٍ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 31: سَنَةٍ يَتِيهُونَ → سَنَةً يَّتِيهُونَ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 32: نُورًا نَهْدِي → نُورًا نَّهْدِي. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 33: مِنْ نِعْمَةٍ → مِنْ نِّعْمَةٍ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 34: قَوْمٍ يَعْلَمُونَ → قَوْمٌ يَّعْلَمُونَ. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription.",
+   "Block 35: صِرَاطًا مُسْتَقِيمًا → صِرَاطًا مُّسْتَقِيمًا. Visible idgham shadda restored. Source also shows the indicated madd/standing alif, and سنةً / قومٌ case marks differ from the first transcription."
+  ],
+  "unresolved": [
+   "Block 20, source coordinates not specified: {'block_index': 20, 'coordinates': [266, 583, 298, 620], 'detail': 'The source prints بَاْسٍ with no separately discernible hamza on alif at this scan resolution. Plain alif retained as seen; inspect a sharper source before adding a hamza.'}",
+   "Block 14, source coordinates not specified: {'block_index': 14, 'coordinates': [555, 475, 615, 520], 'detail': 'Small high meem and sukun on nun are extremely close. Both visible signs retained; exact source placement needs font-level adjustment.'}"
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 34,
+  "pdfPage": 35,
+  "printedPage": 39,
+  "confirmedCorrections": [
+   "Block 0: নিচের ৪টি শব্দে ইদগামে বা-গুন্নাহ হয় না (ইযহারে মুতলাক্ব) → নিচের ৪টি শব্দে ইদগামে বাগুন্নাহ হয় না (ইযহারে মুতলাক্ব). Heading uses the joined Bangla spelling without a hyphen.",
+   "Block 5: ইযহারে মুতলাক্ব : একই শব্দে নুন সাকিনের বামে বা-গুন্নাহর হরফ থাকলে গুন্নাহ ছাড়া পড়া-কে",
+   "ইযহারে মুতলাক্ব বলে। → ইযহারে মুতলাক্ব : একই শব্দে নুন সাকিনের বামে বাগুন্নাহর হরফ থাকলে গুন্নাহ ছাড়া পড়া-কে",
+   "ইযহারে মুতলাক্ব বলে।. Source paragraph uses joined বাগুন্নাহর.",
+   "Block 5: ইযহারে মুতলাক্ব : একই শব্দে নুন সাকিনের বামে বাগুন্নাহর হরফ থাকলে গুন্নাহ ছাড়া পড়া-কে",
+   "ইযহারে মুতলাক্ব বলে। → ইযহারে মুতলাক্ব : একই শব্দে নুন সাকিনের বামে বাগুন্নাহর হরফ থাকলে গুন্নাহ ছাড়া পড়াকে",
+   "ইযহারে মুতলাক্ব বলে।. Source prints পড়াকে without the inserted hyphen.",
+   "Block 7: إِنْ لَكُمْ → اِنْ لَّكُمْ. Source shows assimilation shadda; also restored source dammatan in رَحْمَةٌ, standing alif, high pronoun damma and plain initial alif.",
+   "Block 8: رَحْمَةً لِلْعَالَمِينَ → رَحْمَةٌ لِّلْعٰلَمِينَ. Source shows assimilation shadda; also restored source dammatan in رَحْمَةٌ, standing alif, high pronoun damma and plain initial alif.",
+   "Block 9: غَفُورًا رَحِيمًا → غَفُورًا رَّحِيمًا. Source shows assimilation shadda; also restored source dammatan in رَحْمَةٌ, standing alif, high pronoun damma and plain initial alif.",
+   "Block 10: مِنْ رَبِّكَ → مِنْ رَّبِّكَ. Source shows assimilation shadda; also restored source dammatan in رَحْمَةٌ, standing alif, high pronoun damma and plain initial alif.",
+   "Block 11: مِنْ رَحْمَةٍ → مِنْ رَّحْمَةٍ. Source shows assimilation shadda; also restored source dammatan in رَحْمَةٌ, standing alif, high pronoun damma and plain initial alif.",
+   "Block 12: عَزِيزٌ رَحِيمٌ → عَزِيزٌ رَّحِيمٌ. Source shows assimilation shadda; also restored source dammatan in رَحْمَةٌ, standing alif, high pronoun damma and plain initial alif.",
+   "Block 13: يَكُنْ لَهُ → يَكُنْ لَّهٗ. Source shows assimilation shadda; also restored source dammatan in رَحْمَةٌ, standing alif, high pronoun damma and plain initial alif.",
+   "Block 14: رِزْقًا لَكُمْ → رِزْقًا لَّكُمْ. Source shows assimilation shadda; also restored source dammatan in رَحْمَةٌ, standing alif, high pronoun damma and plain initial alif.",
+   "Block 21: مِنْ أَجْلِ → مِنْ اَجْلِ. Matched visible plain alif/madd/standing-alif spelling in the source rather than normalizing to modern Arabic.",
+   "Block 22: أَجْرٌ غَيْرُ → اَجْرٌ غَيْرُ. Matched visible plain alif/madd/standing-alif spelling in the source rather than normalizing to modern Arabic.",
+   "Block 25: مَاءً غَدَقًا → مَآءً غَدَقًا. Matched visible plain alif/madd/standing-alif spelling in the source rather than normalizing to modern Arabic.",
+   "Block 30: وَجَنَّاتٍ أَلْفَافًا → وَجَنّٰتٍ اَلْفَافًا. Matched visible plain alif/madd/standing-alif spelling in the source rather than normalizing to modern Arabic.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 35,
+  "pdfPage": 36,
+  "printedPage": 40,
+  "confirmedCorrections": [
+   "Block 1: أُنْثَى → اُنْثٰى. Restored the source plain-alif spelling and visible standing alif; no extra hamza was supplied.",
+   "Block 3: أَنْتَ → اَنْتَ. Restored the source plain-alif spelling and visible standing alif; no extra hamza was supplied.",
+   "Block 5: أُنْزِلَ → اُنْزِلَ. Restored the source plain-alif spelling and visible standing alif; no extra hamza was supplied.",
+   "Block 11: نُوحٌ سَأَلَهُمْ → نُوحٌ سَاَلَهُمْ. Restored the source plain-alif spelling and visible standing alif; no extra hamza was supplied.",
+   "Block 19: جَنَّاتٍ تَجْرِي → جَنّٰتٍ تَجْرِي. Restored the source plain-alif spelling and visible standing alif; no extra hamza was supplied.",
+   "Block 24: قِسْمَةٌ ضِيزَى → قِسْمَةٌ ضِيزٰى. Restored the source plain-alif spelling and visible standing alif; no extra hamza was supplied."
+  ],
+  "unresolved": [
+   "Block 11, source coordinates not specified: {'block_index': 11, 'coordinates': [307, 431, 417, 476], 'detail': 'The scan shows نُوحٌ سَاَلَهُمْ; hamza details over the internal alif are not separately discernible. Do not silently replace from a remembered/canonical wording.'}",
+   "Block 0, source coordinates not specified: {'block_index': 0, 'coordinates': [250, 177, 372, 203], 'detail': 'The scan is too small to certify the final vowel shape in হাকীকীও; existing long-vowel spelling retained, with no conjectural normalization.'}"
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 36,
+  "pdfPage": 37,
+  "printedPage": 41,
+  "confirmedCorrections": [
+   "Block 1: مِنْ بَيْنِ الصُّلْبِ وَالتَّرَائِبِ • جَزَاءً بِمَا كَانُوا → مِنْۢ بَيْنِ الصُّلْبِ وَالتَّرَآئِبِ • جَزَآءًۢ بِمَا كَانُوا. Full source line checked: restored printed iqlab meem, idgham shadda, madd, standing alif and pronoun length marks. Line 5 reads مَثَلًا, not مِثْلًا. Plain alifs follow the scan.",
+   "Block 2: يَكْسِبُونَ • إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ • يَغْفِرُ → يَكْسِبُونَ • اِنَّهٗ عَلِيمٌۢ بِذَاتِ الصُّدُورِ • يَغْفِرُ. Full source line checked: restored printed iqlab meem, idgham shadda, madd, standing alif and pronoun length marks. Line 5 reads مَثَلًا, not مِثْلًا. Plain alifs follow the scan.",
+   "Block 3: لِمَنْ يَشَاءُ وَيُعَذِّبُ مَنْ يَشَاءُ • نُورًا نَهْدِي بِهِ → لِمَنْ يَّشَآءُ وَيُعَذِّبُ مَنْ يَّشَآءُ • نُورًا نَّهْدِي بِهٖ. Full source line checked: restored printed iqlab meem, idgham shadda, madd, standing alif and pronoun length marks. Line 5 reads مَثَلًا, not مِثْلًا. Plain alifs follow the scan.",
+   "Block 4: مَنْ نَشَاءُ • وَقَالَ نُوحٌ رَبِّ لَا تَذَرْ عَلَى الْأَرْضِ → مَنْ نَّشَآءُ • وَقَالَ نُوحٌ رَّبِّ لَا تَذَرْ عَلَى الْاَرْضِ. Full source line checked: restored printed iqlab meem, idgham shadda, madd, standing alif and pronoun length marks. Line 5 reads مَثَلًا, not مِثْلًا. Plain alifs follow the scan.",
+   "Block 5: مِثْلًا لِبَنِي إِسْرَائِيلَ • وَأَرْسَلَ عَلَيْهِمْ طَيْرًا → مَثَلًا لِّبَنِيٓ اِسْرَآءِيلَ • وَاَرْسَلَ عَلَيْهِمْ طَيْرًا. Full source line checked: restored printed iqlab meem, idgham shadda, madd, standing alif and pronoun length marks. Line 5 reads مَثَلًا, not مِثْلًا. Plain alifs follow the scan.",
+   "Block 6: أَبَابِيلَ • ذَلِكَ لِمَنْ خَشِيَ رَبَّهُ • قَدْ أَفْلَحَ مَنْ زَكَّاهَا عَذَابًا → اَبَابِيلَ • ذٰلِكَ لِمَنْ خَشِيَ رَبَّهٗ • قَدْ اَفْلَحَ مَنْ زَكّٰهَا عَذَابًا. Full source line checked: restored printed iqlab meem, idgham shadda, madd, standing alif and pronoun length marks. Line 5 reads مَثَلًا, not مِثْلًا. Plain alifs follow the scan.",
+   "Block 7: شَدِيدًا • مِنْ وَرَائِهِ • تِلْكَ عَشَرَةٌ كَامِلَةٌ → شَدِيدًا • مِنْ وَّرَآئِهٖ • تِلْكَ عَشَرَةٌ كَامِلَةٌ. Full source line checked: restored printed iqlab meem, idgham shadda, madd, standing alif and pronoun length marks. Line 5 reads مَثَلًا, not مِثْلًا. Plain alifs follow the scan."
+  ],
+  "unresolved": [
+   "Block 6, source coordinates not specified: {'block_index': 6, 'coordinates': [72, 547, 650, 619], 'detail': 'Source itself has no separator between زَكّٰهَا and عَذَابًا. Kept that layout/text exactly rather than inserting an inferred verse boundary.'}"
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 37,
+  "pdfPage": 38,
+  "printedPage": 42,
+  "confirmedCorrections": [
+   "Block 14: يَعْتَصِمْ بِاللَّهِ → يَعْتَصِمْ بِاللّٰهِ. Standing alif in the source Allah ligature is visible.",
+   "Block 18: عَلَيْهِمْ مُؤْصَدَةٌ → عَلَيْهِمْ مُّؤْصَدَةٌ. Source displays shadda on the assimilated mim; restored standing alif/madd and plain initial alif where visible.",
+   "Block 19: وَآمَنَهُمْ مِنْ خَوْفٍ → وَاٰمَنَهُمْ مِّنْ خَوْفٍ. Source displays shadda on the assimilated mim; restored standing alif/madd and plain initial alif where visible.",
+   "Block 20: لَهُمْ مَا يَشَاءُ → لَهُمْ مَّا يَشَآءُ. Source displays shadda on the assimilated mim; restored standing alif/madd and plain initial alif where visible.",
+   "Block 21: وَهُمْ مُهْتَدُونَ → وَهُمْ مُّهْتَدُونَ. Source displays shadda on the assimilated mim; restored standing alif/madd and plain initial alif where visible.",
+   "Block 22: إِلَيْكُمْ مُرْسَلُونَ → اِلَيْكُمْ مُّرْسَلُونَ. Source displays shadda on the assimilated mim; restored standing alif/madd and plain initial alif where visible.",
+   "Block 23: عَلَيْهِمْ مَطَرًا → عَلَيْهِمْ مَّطَرًا. Source displays shadda on the assimilated mim; restored standing alif/madd and plain initial alif where visible.",
+   "Block 4: ১. ইখফায়ে শাফাভীর হরফ     ১টি → ১. ইখফায়ে শাফাভীর হরফ. Moved the source numeral into its own native table column.",
+   "Block 6: ২. ইদগামে শাফাভীর হরফ     ১টি → ২. ইদগামে শাফাভীর হরফ. Moved the source numeral into its own native table column.",
+   "Block 8: ৩. ইযহারে শাফাভীর হরফ     ২৬টি → ৩. ইযহারে শাফাভীর হরফ. Moved the source numeral into its own native table column.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 38,
+  "pdfPage": 39,
+  "printedPage": 43,
+  "confirmedCorrections": [
+   "Block 3: أَلَمْ يَجْعَلْ → اَلَمْ يَجْعَلْ. Matched visible source letters/marks. In the final row, the scan clearly reads حُشِرَتْ, not خَشِيتُ; Allah/Rahman use standing alif.",
+   "Block 4: أَلَمْ تَرَ كَيْفَ → اَلَمْ تَرَ كَيْفَ. Matched visible source letters/marks. In the final row, the scan clearly reads حُشِرَتْ, not خَشِيتُ; Allah/Rahman use standing alif.",
+   "Block 5: الْحَمْدُ → اَلْحَمْدُ. Matched visible source letters/marks. In the final row, the scan clearly reads حُشِرَتْ, not خَشِيتُ; Allah/Rahman use standing alif.",
+   "Block 6: اللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ → اَللّٰهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ. Matched visible source letters/marks. In the final row, the scan clearly reads حُشِرَتْ, not خَشِيتُ; Allah/Rahman use standing alif.",
+   "Block 14: الرَّحْمَٰنُ → اَلرَّحْمٰنُ. Matched visible source letters/marks. In the final row, the scan clearly reads حُشِرَتْ, not خَشِيتُ; Allah/Rahman use standing alif.",
+   "Block 15: خَشِيتُ → حُشِرَتْ. Matched visible source letters/marks. In the final row, the scan clearly reads حُشِرَتْ, not خَشِيتُ; Allah/Rahman use standing alif.",
+   "No additional ambiguous reading was recorded in this comparison. This is not a certification of zero errors."
+  ],
+  "unresolved": [],
+  "notes": []
+ },
+ {
+  "commentId": 39,
+  "pdfPage": 40,
+  "printedPage": 44,
+  "confirmedCorrections": [
+   "Block 3: أَرْسَلَ → اَرْسَلَ. Source prints plain alif with vowel; restored visible standing alif in ارْتَضٰى.",
+   "Block 7: أَمِ ارْتَابُوا → اَمِ ارْتَابُوا. Source prints plain alif with vowel; restored visible standing alif in ارْتَضٰى.",
+   "Block 9: إِنِ ارْتَبْتُمْ → اِنِ ارْتَبْتُمْ. Source prints plain alif with vowel; restored visible standing alif in ارْتَضٰى.",
+   "Block 10: مَنِ ارْتَضَى → مَنِ ارْتَضٰى. Source prints plain alif with vowel; restored visible standing alif in ارْتَضٰى.",
+   "Block 24: أَمْرِنَا → اَمْرِنَا. Source prints plain alif with vowel; restored visible standing alif in ارْتَضٰى.",
+   "Block 30: أُمِرْتُ → اُمِرْتُ. Source prints plain alif with vowel; restored visible standing alif in ارْتَضٰى.",
+   "Block 6: ৩. ر সাকিন তার ডানে খালি আলিফ তার ডানে যের (আরযী যের) থাকলে সে ر পুর করে",
+   "পড়তে হয়। যেমন- → ৩. ر সাকিন তার ডানে খালি আলিফ তার ডানে যের (আরজী যের) থাকলে সে ر পুর করে",
+   "পড়তে হয়। যেমন-. Enlarged source line uses জ in আরজী যের."
+  ],
+  "unresolved": [
+   "Block 11, source coordinates not specified: {'block_index': 11, 'coordinates': [74, 331, 648, 374], 'detail': 'Bangla transliteration মুস্তা’লিয়াহ includes a tiny apostrophe-like mark in the scan. Existing spelling retained; exact punctuation shape cannot be certified at this resolution.'}"
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 40,
+  "pdfPage": 41,
+  "printedPage": 45,
+  "confirmedCorrections": [
+   "Block 11: ইমালাহ অর্থ ঝুকানো, কুরআনুল কারীম তিলাওয়াতের সময় কোন যবরযুক্ত হরফের উচ্চারণকে",
+   "যেরের দিকে ঝুকিয়ে দেয়া, যাতে উচ্চারণের সময় আওয়াজ যবর এবং যেরের মাঝামাঝি অবস্থায়",
+   "আদায় হয়। এভাবে আদায় করাকে ইমালাহ বলে।",
+   "ইমাম হাফস রহমাতুল্লাহি আলাইহি এর কিরাত অনুসারে সমস্ত কুরআনুল কারীমের মধ্যে শুধুমাত্র",
+   "১২ তম পারায় সূরা হূদের ৪১ নম্বর আয়াতে مَجْرٰهَا শব্দটির মধ্যে ر এর উচ্চারণের ক্ষেত্রে",
+   "ইমালাহ আদায় করতে হয়। → ইমালাহ অর্থ ঝুকানো, কুরআনুল কারীম তিলাওয়াতের সময় কোন যবরযুক্ত হরফের উচ্চারণকে",
+   "যেরের দিকে ঝুকিয়ে দেয়া, যাতে উচ্চারণের সময় আওয়াজ যবর এবং যেরের মাঝামাঝি অবস্থায়",
+   "আদায় হয়। এভাবে আদায় করাকে ইমালাহ বলে।",
+   "ইমাম হাফস রাহমাতুল্লাহি আলাইহি এর কিরাত অনুসারে সমস্ত কুরআনুল কারীমের মধ্যে শুধুমাত্র",
+   "১২ তম পারায় সূরা হূদের ৪১ নম্বর আয়াতে مَجْرٰهَا শব্দটির মধ্যে ر এর উচ্চারণের ক্ষেত্রে",
+   "ইমালাহ আদায় করতে হয়।. Source enlargement at x159–312,y411–432 shows an additional আ-কার after র.",
+   "Block 11: ইমালাহ অর্থ ঝুকানো, কুরআনুল কারীম তিলাওয়াতের সময় কোন যবরযুক্ত হরফের উচ্চারণকে",
+   "যেরের দিকে ঝুকিয়ে দেয়া, যাতে উচ্চারণের সময় আওয়াজ যবর এবং যেরের মাঝামাঝি অবস্থায়",
+   "আদায় হয়। এভাবে আদায় করাকে ইমালাহ বলে।",
+   "ইমাম হাফস রাহমাতুল্লাহি আলাইহি এর কিরাত অনুসারে সমস্ত কুরআনুল কারীমের মধ্যে শুধুমাত্র",
+   "১২ তম পারায় সূরা হূদের ৪১ নম্বর আয়াতে مَجْرٰهَا শব্দটির মধ্যে ر এর উচ্চারণের ক্ষেত্রে",
+   "ইমালাহ আদায় করতে হয়। → ইমালাহ অর্থ ঝুকানো, কুরআনুল কারীম তিলাওয়াতের সময় কোন যবরযুক্ত হরফের উচ্চারণকে",
+   "যেরের দিকে ঝুকিয়ে দেয়া, যাতে উচ্চারণের সময় আওয়াজ যবর এবং যেরের মাঝামাঝি অবস্থায়",
+   "আদায় হয়। এভাবে আদায় করাকে ইমালাহ বলে।",
+   "ইমাম হাফস রাহমাতুল্লাহি আলাইহি এর কিরাত অনুসারে সমস্ত কুরআনুল কারীমের মধ্যে শুধুমাত্র",
+   "১২ তম পারায় সূরা হূদের ৪১ নম্বর আয়াতে مَجْرٖهَا শব্দটির মধ্যে ر এর উচ্চারণের ক্ষেত্রে",
+   "ইমালাহ আদায় করতে হয়।. The imalah example has a vertical mark below ra (subscript alif U+0656), not above it.",
+   "Block 13: بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ○ → بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ○. Source exercise checked letter by letter: restored standing alifs, high pronoun damma, idgham shadda, plain alif and the missing final circle in line 3.",
+   "Block 14: رَبِّ زِدْنِي عِلْمًا ○ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ○ → رَبِّ زِدْنِي عِلْمًا ○ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِينَ ○. Source exercise checked letter by letter: restored standing alifs, high pronoun damma, idgham shadda, plain alif and the missing final circle in line 3.",
+   "Block 15: عَنْهُ مَالُهُ وَمَا كَسَبَ ○ مِنْ حَبْلِ الْوَرِيدِ ○ → عَنْهُ مَالُهٗ وَمَا كَسَبَ ○ مِنْ حَبْلِ الْوَرِيدِ ○. Source exercise checked letter by letter: restored standing alifs, high pronoun damma, idgham shadda, plain alif and the missing final circle in line 3.",
+   "Block 16: أَجْرٌ غَيْرُ مَمْنُونٍ ○ يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا → اَجْرٌ غَيْرُ مَمْنُونٍ ○ يَوْمَئِذٍ يَّصْدُرُ النَّاسُ اَشْتَاتًا ○. Source exercise checked letter by letter: restored standing alifs, high pronoun damma, idgham shadda, plain alif and the missing final circle in line 3.",
+   "Block 17: فَأَنْذَرْتُكُمْ نَارًا تَلَظَّى ○ وَهُوَ الْغَفُورُ الْوَدُودُ ○ → فَاَنْذَرْتُكُمْ نَارًا تَلَظّٰى ○ وَهُوَ الْغَفُورُ الْوَدُودُ ○. Source exercise checked letter by letter: restored standing alifs, high pronoun damma, idgham shadda, plain alif and the missing final circle in line 3."
+  ],
+  "unresolved": [
+   "Block 11, source coordinates not specified: {'block_index': 11, 'coordinates': [349, 435, 411, 464], 'detail': 'The imalah ra bears a visible vertical below-mark. Unicode subscript alif U+0656 is the closest editable representation; exact source calligraphic placement should be inspected in final render.'}"
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 41,
+  "pdfPage": 42,
+  "printedPage": 46,
+  "confirmedCorrections": [
+   "Block 2: أَنْ لَّنْ يَّقْدِرَ عَلَيْهِ أَحَدٌ ○ وَلَمْ يَكُنْ لَّهٗ كُفُوًا أَحَدٌ ○ → اَنْ لَّنْ يَّقْدِرَ عَلَيْهِ اَحَدٌ ○ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ○. Scan p42, block 2, y=234: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 3: مِنْ مَّنِيٍّ يُّمْنٰى ◆ إِنَّمَا أَمْرُهٗ إِذَا أَرَادَ شَيْئًا ◆ → مِنْ مَّنِيٍّ يُّمْنٰى ◆ اِنَّمَا اَمْرُهٗ اِذَا اَرَادَ شَيْئًا ◆. Scan p42, block 3, y=302: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 5: قَالُوْا إِنَّا أُرْسِلْنَا إِلٰى ◆ إِذَا زُلْزِلَتِ الْأَرْضُ ◆ → قَالُوْا اِنَّا اُرْسِلْنَا اِلٰى ◆ اِذَا زُلْزِلَتِ الْاَرْضُ ◆. Scan p42, block 5, y=438: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 9: يٰمُوْسٰى ◆ رِزْقًا لَّكُمْ ◆ وَفِرْعَوْنَ ذِي الْأَوْتَادِ ◆ → يٰمُوْسٰى ◆ رِزْقًا لَّكُمْ ◆ وَفِرْعَوْنَ ذِي الْاَوْتَادِ ◆. Scan p42, block 9, y=780: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 0: فَصَلِّ لِرَبِّكَ وَانْحَرْ ○ مَا عَبَدْتُّمْ ◆ وَقَالَتْ طَائِفَةٌ ◆ → فَصَلِّ لِرَبِّكَ وَانْحَرْ ○ مَا عَبَدْتُّمْ ◆ وَقَالَتْ طَّآئِفَةٌ ◆. Scan p42, block 0, y=98: Source has assimilation shadda on ط and a visible madd over the following alif in طائفة.",
+   "Block 3: مِنْ مَّنِيٍّ يُّمْنٰى ◆ اِنَّمَا اَمْرُهٗ اِذَا اَرَادَ شَيْئًا ◆ → مِنْ مَّنِيٍّ يُّمْنٰى ◆ اِنَّمَآ اَمْرُهٗٓ اِذَآ اَرَادَ شَيْئًا ◆. Scan p42, block 3, y=302: Restore the three visible madd strokes over the endings of إنما، أمره، إذا.",
+   "Block 5: قَالُوْا اِنَّا اُرْسِلْنَا اِلٰى ◆ اِذَا زُلْزِلَتِ الْاَرْضُ ◆ → قَالُوْآ اِنَّآ اُرْسِلْنَآ اِلٰى ◆ اِذَا زُلْزِلَتِ الْاَرْضُ ◆. Scan p42, block 5, y=438: Restore three visible madd strokes before the following vowel-bearing alifs.",
+   "Block 7: وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُّدَّكِرٍ ◆ → وَلَقَدْ يَسَّرْنَا الْقُرْاٰنَ لِلذِّكْرِ فَهَلْ مِنْ مُّدَّكِرٍ ◆. Scan p42, block 7, y=620: Printed Quran word uses alif with upright small alif, not the draft wavy madda above alif."
+  ],
+  "unresolved": [
+   "Source is a 722/723×960 raster. Every block was visually checked in enlarged crops, but the exact contours of very small sukun/short-vowel marks cannot be certified from these pixels; font glyph shapes differ from the scan.",
+   "Block3 y302:370: tiny marks around يُمْنٰى and final ه of أمره remain dependent on source raster; restored only clearly visible madd strokes."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 42,
+  "pdfPage": 43,
+  "printedPage": 47,
+  "confirmedCorrections": [
+   "Block 2: قُوَّةٍ ضَعْفًا ▪ تِلْكَ إِذًا قِسْمَةٌ ضِيْزٰى ○ صَعِيْدًا طَيِّبًا ▪ → قُوَّةٍ ضَعْفًا ▪ تِلْكَ اِذًا قِسْمَةٌ ضِيْزٰى ○ صَعِيْدًا طَيِّبًا ▪. Scan p43, block 2, y=219.0: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 6: مَلْجَأً يَّوْمَئِذٍ ▪ مِنْ وَّرَائِهِمْ ▪ مَغْفِرَةً وَّأَجْرًا ▪ → مَلْجَاً يَّوْمَئِذٍ ▪ مِنْ وَّرَائِهِمْ ▪ مَغْفِرَةً وَّاَجْرًا ▪. Scan p43, block 6, y=517.0: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 7: أَمْ لَهُمْ سُلَّمٌ يَّسْتَمِعُوْنَ ▪ مِنْ وَّلِيٍّ ▪ مِنْ مِّثْلِهٖ ▪ → اَمْ لَهُمْ سُلَّمٌ يَّسْتَمِعُوْنَ ▪ مِنْ وَّلِيٍّ ▪ مِنْ مِّثْلِهٖ ▪. Scan p43, block 7, y=591.5: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 8: جَنّٰتٍ وَّعُيُوْنٍ ○ هٰذَا نَذِيْرٌ مِّنَ النُّذُرِ الْأُوْلٰى ▪ → جَنّٰتٍ وَّعُيُوْنٍ ○ هٰذَا نَذِيْرٌ مِّنَ النُّذُرِ الْاُوْلٰى ▪. Scan p43, block 8, y=666.0: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 10: إِلٰى شَيْءٍ نُّكُرٍ ○ فَمَنْ نَّكَثَ ▪ كَثِيْرًا تَأْخُذُوْنَهَا ▪ → اِلٰى شَيْءٍ نُّكُرٍ ○ فَمَنْ نَّكَثَ ▪ كَثِيْرًا تَاْخُذُوْنَهَا ▪. Scan p43, block 10, y=815.0: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 1: وَنَخِيْلٌ صِنْوَانٌ ▪ مِنْ مَّاءٍ صَدِيْدٍ ○ ذُرِّيَّةً ضِعٰفًا ▪ → وَنَخِيْلٌ صِنْوَانٌ ▪ مِنْ مَّآءٍ صَدِيْدٍ ○ ذُرِّيَّةً ضِعٰفًا ▪. Scan p43, block 1, y=144.5: Restore the visible madd over alif in ماء.",
+   "Block 2: قُوَّةٍ ضَعْفًا ▪ تِلْكَ اِذًا قِسْمَةٌ ضِيْزٰى ○ صَعِيْدًا طَيِّبًا ▪ → قُوَّةٍ ضَعْفًا ▪ تِلْكَ اِذًا قِسْمَةٌ ضِيْزًا ○ صَعِيْدًا طَيِّبًا ▪. Scan p43, block 2, y=219.0: Enlarged x260:400,y221:290 shows final upright alif and fathatan, not final alif maqsurah. Preserve this printed reading.",
+   "Block 4: فَاكِهَةٍ زَوْجَهَا ▪ رُكَّعًا سُجَّدًا ▪ يَبْتَغُوْنَ فَضْلًا ▪ → فَاكِهَةٍ زَوْجُهَا ▪ رُكَّعًا سُجَّدًا ▪ يَبْتَغُوْنَ فَضْلًا ▪. Scan p43, block 4, y=368.0: The mark on ج is damma, visible in enlarged row; draft had fatha.",
+   "Block 5: مَنْ يَّشَاءُ ▪ سَنَةٍ يَّتِيْهُوْنَ ▪ صِرَاطًا مُّسْتَقِيْمًا ▪ → مَنْ يَّشَآءُ ▪ سَنَةً يَّتِيْهُوْنَ ▪ صِرَاطًا مُّسْتَقِيْمًا ▪. Scan p43, block 5, y=442.5: Restore madd in يشاء and change kasratan to the clearly printed fathatan over ة in سنة.",
+   "Block 6: مَلْجَاً يَّوْمَئِذٍ ▪ مِنْ وَّرَائِهِمْ ▪ مَغْفِرَةً وَّاَجْرًا ▪ → مَلْجَاً يَّوْمَئِذٍ ▪ مِنْ وَّرَآئِهِمْ ▪ مَغْفِرَةً وَّاَجْرًا ▪. Scan p43, block 6, y=517.0: Restore visible madd over alif in ورائهم."
+  ],
+  "unresolved": [
+   "Source is a 722/723×960 raster. Every block was visually checked in enlarged crops, but the exact contours of very small sukun/short-vowel marks cannot be certified from these pixels; font glyph shapes differ from the scan.",
+   "Block6 x482:635,y519:590: final hamza/short-vowel arrangement in ملجأ is only a few pixels; bare-alif spelling retained as visible but exact diacritic contour remains uncertain."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 43,
+  "pdfPage": 44,
+  "printedPage": 48,
+  "confirmedCorrections": [
+   "Block 4: لَقَدْ خَلَقْنَا الْإِنْسَانَ فِيْ أَحْسَنِ تَقْوِيْمٍ ○ وَلَقَدْ → لَقَدْ خَلَقْنَا الْاِنْسَانَ فِيْ اَحْسَنِ تَقْوِيْمٍ ○ وَلَقَدْ. Scan p44, block 4, y=370.0: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 8: إِنَّا أَعْطَيْنٰكَ الْكَوْثَرَ ○ وَفِرْعَوْنَ ذِي الْأَوْتَادِ ○ → اِنَّا اَعْطَيْنٰكَ الْكَوْثَرَ ○ وَفِرْعَوْنَ ذِي الْاَوْتَادِ ○. Scan p44, block 8, y=668.0: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 0: مِنْ بَيْنِ الصُّلْبِ وَالتَّرَائِبِ ○ فَعَّالٌ لِّمَا يُرِيْدُ ○ → مِنْ بَيْنِ الصُّلْبِ وَالتَّرَآئِبِ ○ فَعَّالٌ لِّمَا يُرِيْدُ ○. Scan p44, block 0, y=72.0: Restore visible madd strokes / upright alif form from the enlarged scan.",
+   "Block 2: لَهُمْ مَّا يَشَاءُوْنَ فِيْهَا وَلَدَيْنَا مَزِيْدٌ ○ بِالْخُنَّسِ → لَهُمْ مَّا يَشَآءُوْنَ فِيْهَا وَلَدَيْنَا مَزِيْدٌ ○ بِالْخُنَّسِ. Scan p44, block 2, y=221.0: Restore visible madd strokes / upright alif form from the enlarged scan.",
+   "Block 4: لَقَدْ خَلَقْنَا الْاِنْسَانَ فِيْ اَحْسَنِ تَقْوِيْمٍ ○ وَلَقَدْ → لَقَدْ خَلَقْنَا الْاِنْسَانَ فِيْٓ اَحْسَنِ تَقْوِيْمٍ ○ وَلَقَدْ. Scan p44, block 4, y=370.0: Restore visible madd strokes / upright alif form from the enlarged scan.",
+   "Block 5: يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُّدَّكِرٍ ○ يَوْمَ → يَسَّرْنَا الْقُرْاٰنَ لِلذِّكْرِ فَهَلْ مِنْ مُّدَّكِرٍ ○ يَوْمَ. Scan p44, block 5, y=444.5: Restore visible madd strokes / upright alif form from the enlarged scan.",
+   "Block 8: اِنَّا اَعْطَيْنٰكَ الْكَوْثَرَ ○ وَفِرْعَوْنَ ذِي الْاَوْتَادِ ○ → اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ ○ وَفِرْعَوْنَ ذِي الْاَوْتَادِ ○. Scan p44, block 8, y=668.0: Restore visible madd strokes / upright alif form from the enlarged scan.",
+   "Block 9: جَاءَتِ الطَّامَّةُ الْكُبْرٰى ○ هُدًى لِّلْمُتَّقِيْنَ ○ → جَآءَتِ الطَّآمَّةُ الْكُبْرٰى ○ هُدًى لِّلْمُتَّقِيْنَ ○. Scan p44, block 9, y=742.5: Restore visible madd strokes / upright alif form from the enlarged scan.",
+   "Block 10: سَيُهْزَمُ الْجَمْعُ وَيُوَلُّوْنَ الدُّبُرَ ○ كَثِيْرًا وَّنِسَاءً ○ → سَيُهْزَمُ الْجَمْعُ وَيُوَلُّوْنَ الدُّبُرَ ○ كَثِيْرًا وَّنِسَآءً ○. Scan p44, block 10, y=817.0: Restore visible madd strokes / upright alif form from the enlarged scan."
+  ],
+  "unresolved": [
+   "Source is a 722/723×960 raster. Every block was visually checked in enlarged crops, but the exact contours of very small sukun/short-vowel marks cannot be certified from these pixels; font glyph shapes differ from the scan.",
+   "Block7, لنَسْفَعًا at x300:458,y597:662: tiny superscript sign above final ع/ا is visible but too small to encode confidently; it has not been guessed."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 44,
+  "pdfPage": 45,
+  "printedPage": 49,
+  "confirmedCorrections": [
+   "Block 0: بَسْطَةً فِي الْعِلْمِ وَالْجِسْمِ ◆ إِلَى اللَّهِ ◆ لٰكِنَّا هُوَ اللَّهُ ◆ → بَسْطَةً فِي الْعِلْمِ وَالْجِسْمِ ◆ اِلَى اللَّهِ ◆ لٰكِنَّا هُوَ اللَّهُ ◆. Scan p45, block 0, y=73: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 1: أَفَإِنْ مَّاتَ ◆ بِسْمِ اللَّهِ مَجْرٰهَا ◆ إِنَّ إِلَيْنَا إِيَابَهُمْ ○ → اَفَاِنْ مَّاتَ ◆ بِسْمِ اللَّهِ مَجْرٰهَا ◆ اِنَّ اِلَيْنَا اِيَابَهُمْ ○. Scan p45, block 1, y=141: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 2: فَلَا تَخْشَوْهُمْ وَاخْشَوْنِيْ ◆ وَلِأُتِمَّ نِعْمَتِيْ عَلَيْكُمْ → فَلَا تَخْشَوْهُمْ وَاخْشَوْنِيْ ◆ وَلِاُتِمَّ نِعْمَتِيْ عَلَيْكُمْ. Scan p45, block 2, y=209: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 3: وَلَعَلَّكُمْ تَهْتَدُوْنَ ○ وَيَنْقَلِبُ إِلٰى أَهْلِهٖ مَسْرُوْرًا ○ → وَلَعَلَّكُمْ تَهْتَدُوْنَ ○ وَيَنْقَلِبُ اِلٰى اَهْلِهٖ مَسْرُوْرًا ○. Scan p45, block 3, y=277: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 4: إِنَّ رَبَّهُمْ بِهِمْ يَوْمَئِذٍ لَّخَبِيْرٌ ○ قَالَ لَا تَخَفْ ◆ → اِنَّ رَبَّهُمْ بِهِمْ يَوْمَئِذٍ لَّخَبِيْرٌ ○ قَالَ لَا تَخَفْ ◆. Scan p45, block 4, y=345: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 5: يَوْمَ نَبْطِشُ الْبَطْشَةَ الْكُبْرٰى ◆ مِلَّةَ أَبِيْكُمْ إِبْرَاهِيْمَ ○ → يَوْمَ نَبْطِشُ الْبَطْشَةَ الْكُبْرٰى ◆ مِلَّةَ اَبِيْكُمْ اِبْرَاهِيْمَ ○. Scan p45, block 5, y=413: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 6: فَإِنَّمَا يَسَّرْنٰهُ بِلِسَانِكَ لَعَلَّهُمْ يَتَذَكَّرُوْنَ ○ وَقُلْ → فَاِنَّمَا يَسَّرْنٰهُ بِلِسَانِكَ لَعَلَّهُمْ يَتَذَكَّرُوْنَ ○ وَقُلْ. Scan p45, block 6, y=481: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 7: رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِيْ صَغِيْرًا ○ وَابْتَغُوْا إِلَيْهِ → رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِيْ صَغِيْرًا ○ وَابْتَغُوْا اِلَيْهِ. Scan p45, block 7, y=549: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 8: الْوَسِيْلَةَ ◆ قَالَ فَمَا بَالُ الْقُرُوْنِ الْأُوْلٰى ○ وَإِنْ كُنْتُمْ فِيْ → الْوَسِيْلَةَ ◆ قَالَ فَمَا بَالُ الْقُرُوْنِ الْاُوْلٰى ○ وَاِنْ كُنْتُمْ فِيْ. Scan p45, block 8, y=617: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 9: رَيْبٍ مِّمَّا نَزَّلْنَا عَلٰى عَبْدِنَا فَأْتُوْا بِسُوْرَةٍ مِّنْ مِّثْلِهٖ وَادْعُوْا → رَيْبٍ مِّمَّا نَزَّلْنَا عَلٰى عَبْدِنَا فَاْتُوْا بِسُوْرَةٍ مِّنْ مِّثْلِهٖ وَادْعُوْا. Scan p45, block 9, y=685: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 10: شُهَدَاءَكُمْ مِّنْ دُوْنِ اللَّهِ إِنْ كُنْتُمْ صٰدِقِيْنَ ○ رَبَّنَا آتِنَا فِي → شُهَدَاءَكُمْ مِّنْ دُوْنِ اللَّهِ اِنْ كُنْتُمْ صٰدِقِيْنَ ○ رَبَّنَا آتِنَا فِي. Scan p45, block 10, y=753: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 0: بَسْطَةً فِي الْعِلْمِ وَالْجِسْمِ ◆ اِلَى اللَّهِ ◆ لٰكِنَّا هُوَ اللَّهُ ◆ → بَسْطَةً فِي الْعِلْمِ وَالْجِسْمِ ◆ اِلَى اللّٰهِ ◆ لٰكِنَّا هُوَ اللّٰهُ ◆. Scan p45, block 0, y=73: Restore the printed upright small alif in the name of Allah.",
+   "Block 1: اَفَاِنْ مَّاتَ ◆ بِسْمِ اللَّهِ مَجْرٰهَا ◆ اِنَّ اِلَيْنَا اِيَابَهُمْ ○ → اَفَاِنْ مَّاتَ ◆ بِسْمِ اللّٰهِ مَجْرٰهَا ◆ اِنَّ اِلَيْنَا اِيَابَهُمْ ○. Scan p45, block 1, y=141: Restore the printed upright small alif in the name of Allah.",
+   "Block 10: شُهَدَاءَكُمْ مِّنْ دُوْنِ اللَّهِ اِنْ كُنْتُمْ صٰدِقِيْنَ ○ رَبَّنَا آتِنَا فِي → شُهَدَاءَكُمْ مِّنْ دُوْنِ اللّٰهِ اِنْ كُنْتُمْ صٰدِقِيْنَ ○ رَبَّنَا آتِنَا فِي. Scan p45, block 10, y=753: Restore the printed upright small alif in the name of Allah.",
+   "Block 0: بَسْطَةً فِي الْعِلْمِ وَالْجِسْمِ ◆ اِلَى اللّٰهِ ◆ لٰكِنَّا هُوَ اللّٰهُ ◆ → بَسْطَةً فِي الْعِلْمِ وَالْجِسْمِ ◆ اِلَى اللّٰهِ ◆ لٰكِنَّا۟ هُوَ اللّٰهُ ◆. Scan p45, block 0, y=73: Source marks the final alif of لكنّا with a small hollow zero; it is printed magenta.",
+   "Block 1: اَفَاِنْ مَّاتَ ◆ بِسْمِ اللّٰهِ مَجْرٰهَا ◆ اِنَّ اِلَيْنَا اِيَابَهُمْ ○ → اَفَا۟ئِنْ مَّاتَ ◆ بِسْمِ اللّٰهِ مَجْرٖهَا ◆ اِنَّ اِلَيْنَآ اِيَابَهُمْ ○. Scan p45, block 1, y=141: Source has an extra silent alif with hollow zero before seated hamza in أفائن; imala mark is BELOW ra in مجرها; restore visible madd after إلينا.",
+   "Block 3: وَلَعَلَّكُمْ تَهْتَدُوْنَ ○ وَيَنْقَلِبُ اِلٰى اَهْلِهٖ مَسْرُوْرًا ○ → وَلَعَلَّكُمْ تَهْتَدُوْنَ ○ وَيَنْقَلِبُ اِلٰىٓ اَهْلِهٖ مَسْرُوْرًا ○. Scan p45, block 3, y=277: Restore the printed madd over final alif maqsurah before أهله.",
+   "Block 7: رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِيْ صَغِيْرًا ○ وَابْتَغُوْا اِلَيْهِ → رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِيْ صَغِيْرًا ○ وَابْتَغُوْآ اِلَيْهِ. Scan p45, block 7, y=549: Restore visible madd over the ending of وابتغوا.",
+   "Block 10: شُهَدَاءَكُمْ مِّنْ دُوْنِ اللّٰهِ اِنْ كُنْتُمْ صٰدِقِيْنَ ○ رَبَّنَا آتِنَا فِي → شُهَدَآءَكُمْ مِّنْ دُوْنِ اللّٰهِ اِنْ كُنْتُمْ صٰدِقِيْنَ ○ رَبَّنَآ اٰتِنَا فِي. Scan p45, block 10, y=753: Restore visible madd strokes and source upright-alif spelling of آتنا.",
+   "Block 11: الدُّنْيَا حَسَنَةً وَّفِي الْآخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ ○ → الدُّنْيَا حَسَنَةً وَّفِي الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ ○. Scan p45, block 11, y=821: Source long alif uses an upright small alif, not the draft madda form.",
+   "Block 9: رَيْبٍ مِّمَّا نَزَّلْنَا عَلٰى عَبْدِنَا فَاْتُوْا بِسُوْرَةٍ مِّنْ مِّثْلِهٖ وَادْعُوْا → رَيْبٍ مِّمَّا نَزَّلْنَا عَلٰى عَبْدِنَا فَاْتُوْا بِسُوْرَةٍ مِّنْ مِّثْلِهٖ ص وَادْعُوْا. Restore small magenta source ص after مثله at approximately x211,y708 as editable superscript run."
+  ],
+  "unresolved": [
+   "Source is a 722/723×960 raster. Every block was visually checked in enlarged crops, but the exact contours of very small sukun/short-vowel marks cannot be certified from these pixels; font glyph shapes differ from the scan.",
+   "Block0, إلى الله at x429:514,y86:126: very small hollow mark above the final alif/maqsura should be rechecked from a higher-resolution original."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 45,
+  "pdfPage": 46,
+  "printedPage": 50,
+  "confirmedCorrections": [
+   "Block 4: اللّٰهُ أَكْبَرُ ○ → اللّٰهُ اَكْبَرُ ○. Scan p46, block 4, y=174: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 9: اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ ○ → اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا اِلٰهَ غَيْرُكَ ○. Scan p46, block 9, y=327: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 25: سُبْحَانَ رَبِّيَ الْأَعْلٰى ○ → سُبْحَانَ رَبِّيَ الْاَعْلٰى ○. Scan p46, block 25, y=724: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 4: اللّٰهُ اَكْبَرُ ○ → اَللّٰهُ اَكْبَرُ ○. Scan p46, block 4, y=174: Source explicitly has fatha over the initial alif of Allah at the start of the takbir.",
+   "Block 9: اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا اِلٰهَ غَيْرُكَ ○ → اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ ○. Scan p46, block 9, y=327: Restore visible madd over لا before إله."
+  ],
+  "unresolved": [
+   "Source is a 722/723×960 raster. Every block was visually checked in enlarged crops, but the exact contours of very small sukun/short-vowel marks cannot be certified from these pixels; font glyph shapes differ from the scan."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 46,
+  "pdfPage": 47,
+  "printedPage": 51,
+  "confirmedCorrections": [
+   "Block 1: التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوٰةُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ → التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوٰةُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ. Scan p47, block 1, y=99: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 2: وَبَرَكَاتُهٗ السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ أَشْهَدُ أَنْ لَّا إِلٰهَ → وَبَرَكَاتُهٗ السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّا اِلٰهَ. Scan p47, block 2, y=155: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 3: إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ → اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ. Scan p47, block 3, y=211: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 5: اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى إِبْرَاهِيْمَ → اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ. Scan p47, block 5, y=306: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 6: وَعَلٰى آلِ إِبْرَاهِيْمَ إِنَّكَ حَمِيْدٌ مَّجِيْدٌ اللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى → وَعَلٰى آلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ اللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى. Scan p47, block 6, y=361: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 7: آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى إِبْرَاهِيْمَ وَعَلٰى آلِ إِبْرَاهِيْمَ إِنَّكَ حَمِيْدٌ مَّجِيْدٌ → آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى آلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ. Scan p47, block 7, y=418: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 9: اللّٰهُمَّ إِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا وَلَا يَغْفِرُ الذُّنُوْبَ إِلَّا أَنْتَ → اللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّا اَنْتَ. Scan p47, block 9, y=512: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 10: فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ إِنَّكَ أَنْتَ الْغَفُوْرُ الرَّحِيْمُ → فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ. Scan p47, block 10, y=568: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 12: اللّٰهُمَّ إِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ → اللّٰهُمَّ اِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ. Scan p47, block 12, y=659: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 14: مَنْ يَّفْجُرُكَ اللّٰهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّيْ وَنَسْجُدُ وَإِلَيْكَ نَسْعٰى → مَنْ يَّفْجُرُكَ اللّٰهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّيْ وَنَسْجُدُ وَاِلَيْكَ نَسْعٰى. Scan p47, block 14, y=772: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 15: وَنَحْفِدُ وَنَرْجُوْ رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ → وَنَحْفِدُ وَنَرْجُوْ رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ اِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ. Scan p47, block 15, y=829: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 1: التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوٰةُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ → اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوٰةُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ. Scan p47, block 1, y=99: Restore explicit initial fatha of التحيات and السلام in the scan.",
+   "Block 2: وَبَرَكَاتُهٗ السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّا اِلٰهَ → وَبَرَكَاتُهٗ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّآ اِلٰهَ. Scan p47, block 2, y=155: Restore initial fatha in السلام and visible madd over لا.",
+   "Block 5: اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ → اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ. Scan p47, block 5, y=306: Source explicitly marks the initial alif of Allahumma with fatha.",
+   "Block 6: وَعَلٰى آلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ اللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى → وَعَلٰى آلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى. Scan p47, block 6, y=361: Source explicitly marks the initial alif of Allahumma with fatha.",
+   "Block 9: اللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّا اَنْتَ → اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّا اَنْتَ. Scan p47, block 9, y=512: Source explicitly marks the initial alif of Allahumma with fatha.",
+   "Block 12: اللّٰهُمَّ اِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ → اَللّٰهُمَّ اِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ. Scan p47, block 12, y=659: Source explicitly marks the initial alif of Allahumma with fatha.",
+   "Block 14: مَنْ يَّفْجُرُكَ اللّٰهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّيْ وَنَسْجُدُ وَاِلَيْكَ نَسْعٰى → مَنْ يَّفْجُرُكَ اَللّٰهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّيْ وَنَسْجُدُ وَاِلَيْكَ نَسْعٰى. Scan p47, block 14, y=772: Source explicitly marks the initial alif of Allahumma with fatha.",
+   "Block 5: اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ → اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ. Scan p47, block 5, y=306: Source uses upright small alif for آل, matching its printed form.",
+   "Block 6: وَعَلٰى آلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى → وَعَلٰى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى. Scan p47, block 6, y=361: Source uses upright small alif for آل, matching its printed form.",
+   "Block 7: آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى آلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ → اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ. Scan p47, block 7, y=418: Source uses upright small alif for آل, matching its printed form.",
+   "Block 9: اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّا اَنْتَ → اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ. Scan p47, block 9, y=512: Restore visible madd after إلا."
+  ],
+  "unresolved": [
+   "Source is a 722/723×960 raster. Every block was visually checked in enlarged crops, but the exact contours of very small sukun/short-vowel marks cannot be certified from these pixels; font glyph shapes differ from the scan.",
+   "All four Bengali prayer headings and all Arabic prayer lines were read; their narrow-font vowel contours remain limited by source resolution."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 47,
+  "pdfPage": 48,
+  "printedPage": 52,
+  "confirmedCorrections": [
+   "Block 7: إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ ۝٥ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝٦ صِرَاطَ الَّذِيْنَ → اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۝٥ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝٦ صِرَاطَ الَّذِيْنَ. Scan p48, block 7, y=372: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 8: أَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ۝٧ → اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ۝٧. Scan p48, block 8, y=426: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 13: قُلْ أَعُوْذُ بِرَبِّ النَّاسِ ۝١ مَلِكِ النَّاسِ ۝٢ إِلٰهِ النَّاسِ ۝٣ مِنْ شَرِّ الْوَسْوَاسِ → قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۝١ مَلِكِ النَّاسِ ۝٢ اِلٰهِ النَّاسِ ۝٣ مِنْ شَرِّ الْوَسْوَاسِ. Scan p48, block 13, y=572: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 19: قُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ ۝١ مِنْ شَرِّ مَا خَلَقَ ۝٢ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ → قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۝١ مِنْ شَرِّ مَا خَلَقَ ۝٢ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۝٣. Scan p48, block 19, y=776: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 20: وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ۝٤ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥ → وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ۝٤ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ۝٥. Scan p48, block 20, y=832: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 4: آيَاتُهَا ٧ → اٰيَاتُهَا ٧. Scan p48, block 4, y=228: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 11: آيَاتُهَا ٦ → اٰيَاتُهَا ٦. Scan p48, block 11, y=482: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 17: آيَاتُهَا ٥ → اٰيَاتُهَا ٥. Scan p48, block 17, y=687: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 6: الْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝٢ الرَّحْمٰنِ الرَّحِيْمِ ۝٣ مٰلِكِ يَوْمِ الدِّيْنِ ۝٤ → اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝٢ الرَّحْمٰنِ الرَّحِيْمِ ۝٣ مٰلِكِ يَوْمِ الدِّيْنِ ۝٤. Scan p48, block 6, y=317: Restore visible initial fatha at the start of الحمد.",
+   "Block 8: اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ۝٧ → اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ ۝٧. Scan p48, block 8, y=426: Restore conspicuous madd over the alif of الضالين.",
+   "Block 6: اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝٢ الرَّحْمٰنِ الرَّحِيْمِ ۝٣ مٰلِكِ يَوْمِ الدِّيْنِ ۝٤ → اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝٢ الرَّحْمٰنِ الرَّحِيْمِ ۝٣ مٰلِكِ يَوْمِ الدِّيْنِ ۝٤ؕ. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 7: اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۝٥ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝٦ صِرَاطَ الَّذِيْنَ → اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۝٥ؕ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝٦ صِرَاطَ الَّذِيْنَ. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 8: اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ ۝٧ → اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ ۝٧ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 13: قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۝١ مَلِكِ النَّاسِ ۝٢ اِلٰهِ النَّاسِ ۝٣ مِنْ شَرِّ الْوَسْوَاسِ → قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۝١ مَلِكِ النَّاسِ ۝٢ اِلٰهِ النَّاسِ ۝٣ مِنْ شَرِّ الْوَسْوَاسِۙ. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 14: الْخَنَّاسِ ۝٤ الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۝٥ مِنَ الْجِنَّةِ وَالنَّاسِ ۝٦ → الْخَنَّاسِ ۝٤ الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۝٥ مِنَ الْجِنَّةِ وَالنَّاسِ ۝٦ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 20: وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ۝٤ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ۝٥ → وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ۝٤ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ۝٥ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved."
+  ],
+  "unresolved": [
+   "Source is a 722/723×960 raster. Every block was visually checked in enlarged crops, but the exact contours of very small sukun/short-vowel marks cannot be certified from these pixels; font glyph shapes differ from the scan.",
+   "Fatiha sign after عَلَيْهِمْ near x455,y454 is indistinct; retained existing ۙ as approximation. Nas first text line ends with clearly readable small لا (restored) above another tiny loop at x81,y609; the lower loop is not encoded because its form is ambiguous."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 48,
+  "pdfPage": 49,
+  "printedPage": 53,
+  "confirmedCorrections": [
+   "Block 1: سُوْرَةُ الْإِخْلَاصِ مَكِّيَّةٌ → سُوْرَةُ الْاِخْلَاصِ مَكِّيَّةٌ. Scan p49, block 1, y=80: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 4: قُلْ هُوَ اللّٰهُ أَحَدٌ ۝١ اللّٰهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝٣ → قُلْ هُوَ اللّٰهُ اَحَدٌ ۝١ اللّٰهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝٣. Scan p49, block 4, y=171: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 5: وَلَمْ يَكُنْ لَّهٗ كُفُوًا أَحَدٌ ۝٤ → وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ۝٤. Scan p49, block 5, y=228: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 10: تَبَّتْ يَدَا أَبِيْ لَهَبٍ وَّتَبَّ ۝١ مَا أَغْنٰى عَنْهُ مَالُهٗ وَمَا كَسَبَ ۝٢ سَيَصْلٰى نَارًا → تَبَّتْ يَدَا اَبِيْ لَهَبٍ وَّتَبَّ ۝١ مَا اَغْنٰى عَنْهُ مَالُهٗ وَمَا كَسَبَ ۝٢ سَيَصْلٰى نَارًا. Scan p49, block 10, y=378: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 11: ذَاتَ لَهَبٍ ۝٣ وَّامْرَأَتُهٗ حَمَّالَةَ الْحَطَبِ ۝٤ فِيْ جِيْدِهَا حَبْلٌ مِّنْ مَّسَدٍ ۝٥ → ذَاتَ لَهَبٍ ۝٣ وَّامْرَاَتُهٗ حَمَّالَةَ الْحَطَبِ ۝٤ فِيْ جِيْدِهَا حَبْلٌ مِّنْ مَّسَدٍ ۝٥. Scan p49, block 11, y=435: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 16: إِذَا جَاءَ نَصْرُ اللّٰهِ وَالْفَتْحُ ۝١ وَرَأَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ أَفْوَاجًا ۝٢ → اِذَا جَاءَ نَصْرُ اللّٰهِ وَالْفَتْحُ ۝١ وَرَاَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ اَفْوَاجًا ۝٢. Scan p49, block 16, y=585: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 17: فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهٗ كَانَ تَوَّابًا ۝٣ → فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ اِنَّهٗ كَانَ تَوَّابًا ۝٣. Scan p49, block 17, y=641: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 22: قُلْ يَا أَيُّهَا الْكٰفِرُوْنَ ۝١ لَا أَعْبُدُ مَا تَعْبُدُوْنَ ۝٢ وَلَا أَنْتُمْ عٰبِدُوْنَ مَا أَعْبُدُ ۝٣ → قُلْ يَا اَيُّهَا الْكٰفِرُوْنَ ۝١ لَا اَعْبُدُ مَا تَعْبُدُوْنَ ۝٢ وَلَا اَنْتُمْ عٰبِدُوْنَ مَا اَعْبُدُ ۝٣. Scan p49, block 22, y=789: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 23: وَلَا أَنَا* عَابِدٌ مَّا عَبَدْتُّمْ ۝٤ وَلَا أَنْتُمْ عٰبِدُوْنَ مَا أَعْبُدُ ۝٥ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ۝٦ → وَلَا اَنَا* عَابِدٌ مَّا عَبَدْتُّمْ ۝٤ وَلَا اَنْتُمْ عٰبِدُوْنَ مَا اَعْبُدُ ۝٥ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ۝٦. Scan p49, block 23, y=841: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 2: آيَاتُهَا ٣ → اٰيَاتُهَا ٣. Scan p49, block 2, y=80: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 8: آيَاتُهَا ٥ → اٰيَاتُهَا ٥. Scan p49, block 8, y=286: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 14: آيَاتُهَا ٣ → اٰيَاتُهَا ٣. Scan p49, block 14, y=495: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 20: آيَاتُهَا ٦ → اٰيَاتُهَا ٦. Scan p49, block 20, y=701: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 4: قُلْ هُوَ اللّٰهُ اَحَدٌ ۝١ اللّٰهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝٣ → قُلْ هُوَ اللّٰهُ اَحَدٌ ۝١ اَللّٰهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝٣. Scan p49, block 4, y=171: Source initial alif at beginning of the second verse Allah has a fatha.",
+   "Block 10: تَبَّتْ يَدَا اَبِيْ لَهَبٍ وَّتَبَّ ۝١ مَا اَغْنٰى عَنْهُ مَالُهٗ وَمَا كَسَبَ ۝٢ سَيَصْلٰى نَارًا → تَبَّتْ يَدَا اَبِيْ لَهَبٍ وَّتَبَّ ۝١ مَآ اَغْنٰى عَنْهُ مَالُهٗ وَمَا كَسَبَ ۝٢ سَيَصْلٰى نَارًا. Scan p49, block 10, y=378: Restore visible madd over ما.",
+   "Block 16: اِذَا جَاءَ نَصْرُ اللّٰهِ وَالْفَتْحُ ۝١ وَرَاَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ اَفْوَاجًا ۝٢ → اِذَا جَآءَ نَصْرُ اللّٰهِ وَالْفَتْحُ ۝١ وَرَاَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ اَفْوَاجًا ۝٢. Scan p49, block 16, y=585: Restore visible madd in جاء.",
+   "Block 17: فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ اِنَّهٗ كَانَ تَوَّابًا ۝٣ → فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ؕ اِنَّهٗ كَانَ تَوَّابًا ۝٣. Scan p49, block 17, y=641: The source pause mark after واستغفره is small ط, not small ج.",
+   "Block 22: قُلْ يَا اَيُّهَا الْكٰفِرُوْنَ ۝١ لَا اَعْبُدُ مَا تَعْبُدُوْنَ ۝٢ وَلَا اَنْتُمْ عٰبِدُوْنَ مَا اَعْبُدُ ۝٣ → قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ ۝١ لَآ اَعْبُدُ مَا تَعْبُدُوْنَ ۝٢ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ۝٣. Scan p49, block 22, y=789: Restore visible madd strokes; source initial address joins dagger-alif يا with أيها.",
+   "Block 23: وَلَا اَنَا* عَابِدٌ مَّا عَبَدْتُّمْ ۝٤ وَلَا اَنْتُمْ عٰبِدُوْنَ مَا اَعْبُدُ ۝٥ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ۝٦ → وَلَآ اَنَا* عَابِدٌ مَّا عَبَدْتُّمْ ۝٤ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ۝٥ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ۝٦. Scan p49, block 23, y=841: Restore visible madd strokes on لا and ما.",
+   "Block 24: *এ আলিফ পড়া যায় না। (নূনে টান হবে না) → * এ আলিফ পড়া যায় না। (নূনে টান হবে না). Scan p49, block 24, y=645: The source has a visible space after the asterisk. Bengali wording verified from the rotated original margin.",
+   "Block 4: قُلْ هُوَ اللّٰهُ اَحَدٌ ۝١ اَللّٰهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝٣ → قُلْ هُوَ اللّٰهُ اَحَدٌ ۝١ۚ اَللّٰهُ الصَّمَدُ ۝٢ۚ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝٣ۙ. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 5: وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ۝٤ → وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ۝٤ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 10: تَبَّتْ يَدَا اَبِيْ لَهَبٍ وَّتَبَّ ۝١ مَآ اَغْنٰى عَنْهُ مَالُهٗ وَمَا كَسَبَ ۝٢ سَيَصْلٰى نَارًا → تَبَّتْ يَدَا اَبِيْ لَهَبٍ وَّتَبَّ ۝١ؕ مَآ اَغْنٰى عَنْهُ مَالُهٗ وَمَا كَسَبَ ۝٢ؕ سَيَصْلٰى نَارًا. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 11: ذَاتَ لَهَبٍ ۝٣ وَّامْرَاَتُهٗ حَمَّالَةَ الْحَطَبِ ۝٤ فِيْ جِيْدِهَا حَبْلٌ مِّنْ مَّسَدٍ ۝٥ → ذَاتَ لَهَبٍ ۝٣ۙ وَّامْرَاَتُهٗؕ حَمَّالَةَ الْحَطَبِ ۝٤ۚ فِيْ جِيْدِهَا حَبْلٌ مِّنْ مَّسَدٍ ۝٥ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 17: فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ؕ اِنَّهٗ كَانَ تَوَّابًا ۝٣ → فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ؕ اِنَّهٗ كَانَ تَوَّابًا ۝٣ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 22: قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ ۝١ لَآ اَعْبُدُ مَا تَعْبُدُوْنَ ۝٢ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ۝٣ → قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ ۝١ لَآ اَعْبُدُ مَا تَعْبُدُوْنَ ۝٢ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ۝٣ۚ. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 23: وَلَآ اَنَا* عَابِدٌ مَّا عَبَدْتُّمْ ۝٤ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ۝٥ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ۝٦ → وَلَآ اَنَا* عَابِدٌ مَّا عَبَدْتُّمْ ۝٤ؕ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ۝٥ؕ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ۝٦ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved."
+  ],
+  "unresolved": [
+   "Source is a 722/723×960 raster. Every block was visually checked in enlarged crops, but the exact contours of very small sukun/short-vowel marks cannot be certified from these pixels; font glyph shapes differ from the scan.",
+   "Ikhlas heading digit at x559:573,y95:109 is visibly ٣; retained even though four verse markers appear."
+  ],
+  "notes": []
+ },
+ {
+  "commentId": 49,
+  "pdfPage": 50,
+  "printedPage": 54,
+  "confirmedCorrections": [
+   "Block 4: إِنَّا أَعْطَيْنٰكَ الْكَوْثَرَ ۝١ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝٢ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ ۝٣ → اِنَّا اَعْطَيْنٰكَ الْكَوْثَرَ ۝١ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝٢ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ۝٣. Scan p50, block 4, y=168: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 9: أَرَأَيْتَ الَّذِيْ يُكَذِّبُ بِالدِّيْنِ ۝١ فَذٰلِكَ الَّذِيْ يَدُعُّ الْيَتِيْمَ ۝٢ وَلَا يَحُضُّ → اَرَاَيْتَ الَّذِيْ يُكَذِّبُ بِالدِّيْنِ ۝١ فَذٰلِكَ الَّذِيْ يَدُعُّ الْيَتِيْمَ ۝٢ وَلَا يَحُضُّ. Scan p50, block 9, y=324: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 16: لِإِيْلٰفِ قُرَيْشٍ ۝١ إِيْلٰفِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝٢ فَلْيَعْبُدُوْا → لِاِيْلٰفِ قُرَيْشٍ ۝١ اِيْلٰفِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝٢ فَلْيَعْبُدُوْا. Scan p50, block 16, y=582: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 17: رَبَّ هٰذَا الْبَيْتِ ۝٣ الَّذِيْ أَطْعَمَهُمْ مِّنْ جُوْعٍ ۙ وَّآمَنَهُمْ مِّنْ خَوْفٍ ۝٤ → رَبَّ هٰذَا الْبَيْتِ ۝٣ الَّذِيْ اَطْعَمَهُمْ مِّنْ جُوْعٍ ۙ وَّآمَنَهُمْ مِّنْ خَوْفٍ ۝٤. Scan p50, block 17, y=639: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 22: أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحٰبِ الْفِيْلِ ۝١ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِيْ تَضْلِيْلٍ ۝٢ وَأَرْسَلَ → اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحٰبِ الْفِيْلِ ۝١ اَلَمْ يَجْعَلْ كَيْدَهُمْ فِيْ تَضْلِيْلٍ ۝٢ وَاَرْسَلَ. Scan p50, block 22, y=787: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 23: عَلَيْهِمْ طَيْرًا أَبَابِيْلَ ۝٣ تَرْمِيْهِمْ بِحِجَارَةٍ مِّنْ سِجِّيْلٍ ۝٤ فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُوْلٍ ۝٥ → عَلَيْهِمْ طَيْرًا اَبَابِيْلَ ۝٣ تَرْمِيْهِمْ بِحِجَارَةٍ مِّنْ سِجِّيْلٍ ۝٤ فَجَعَلَهُمْ كَعَصْفٍ مَّاْكُوْلٍ ۝٥. Scan p50, block 23, y=841: Remove hamza above/below alif added by the draft; the scanned alif carries the vowel mark without the extra hamza stroke.",
+   "Block 2: آيَاتُهَا ٣ → اٰيَاتُهَا ٣. Scan p50, block 2, y=79: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 7: آيَاتُهَا ٧ → اٰيَاتُهَا ٧. Scan p50, block 7, y=233: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 14: آيَاتُهَا ٣ → اٰيَاتُهَا ٣. Scan p50, block 14, y=495: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 20: آيَاتُهَا ٥ → اٰيَاتُهَا ٥. Scan p50, block 20, y=699: Heading scan has upright long-alif mark; retain printed digit unchanged, including ٣ in Ikhlas/Quraysh.",
+   "Block 4: اِنَّا اَعْطَيْنٰكَ الْكَوْثَرَ ۝١ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝٢ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ۝٣ → اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ ۝١ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝٢ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ۝٣. Scan p50, block 4, y=168: Restore visible madd over the end of إنا.",
+   "Block 11: الَّذِيْنَ هُمْ يُرَاءُوْنَ ۝٦ وَيَمْنَعُوْنَ الْمَاعُوْنَ ۝٧ → الَّذِيْنَ هُمْ يُرَآءُوْنَ ۝٦ وَيَمْنَعُوْنَ الْمَاعُوْنَ ۝٧. Scan p50, block 11, y=436: Restore visible madd in يراؤون.",
+   "Block 16: لِاِيْلٰفِ قُرَيْشٍ ۝١ اِيْلٰفِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝٢ فَلْيَعْبُدُوْا → لِاِيْلٰفِ قُرَيْشٍ ۝١ اٖلٰفِهِمْ رِحْلَةَ الشِّتَآءِ وَالصَّيْفِ ۝٢ فَلْيَعْبُدُوْا. Scan p50, block 16, y=582: Second إيلافهم is printed without a full ya and with the small lower alif under initial alif (x365:452,y585:634); restore madd in الشتاء.",
+   "Block 17: رَبَّ هٰذَا الْبَيْتِ ۝٣ الَّذِيْ اَطْعَمَهُمْ مِّنْ جُوْعٍ ۙ وَّآمَنَهُمْ مِّنْ خَوْفٍ ۝٤ → رَبَّ هٰذَا الْبَيْتِ ۝٣ الَّذِيْ اَطْعَمَهُمْ مِّنْ جُوْعٍ ۙ وَّاٰمَنَهُمْ مِّنْ خَوْفٍ ۝٤. Scan p50, block 17, y=639: Printed آمنهم uses upright small alif.",
+   "Block 4: اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ ۝١ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝٢ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ۝٣ → اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ ۝١ؕ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝٢ؕ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ۝٣ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 9: اَرَاَيْتَ الَّذِيْ يُكَذِّبُ بِالدِّيْنِ ۝١ فَذٰلِكَ الَّذِيْ يَدُعُّ الْيَتِيْمَ ۝٢ وَلَا يَحُضُّ → اَرَاَيْتَ الَّذِيْ يُكَذِّبُ بِالدِّيْنِ ۝١ؕ فَذٰلِكَ الَّذِيْ يَدُعُّ الْيَتِيْمَ ۝٢ وَلَا يَحُضُّ. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 10: عَلٰى طَعَامِ الْمِسْكِيْنِ ۝٣ فَوَيْلٌ لِّلْمُصَلِّيْنَ ۝٤ الَّذِيْنَ هُمْ عَنْ صَلَاتِهِمْ سَاهُوْنَ ۝٥ → عَلٰى طَعَامِ الْمِسْكِيْنِ ۝٣ؕ فَوَيْلٌ لِّلْمُصَلِّيْنَ ۝٤ الَّذِيْنَ هُمْ عَنْ صَلَاتِهِمْ سَاهُوْنَ ۝٥. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 11: الَّذِيْنَ هُمْ يُرَآءُوْنَ ۝٦ وَيَمْنَعُوْنَ الْمَاعُوْنَ ۝٧ → الَّذِيْنَ هُمْ يُرَآءُوْنَ ۝٦ وَيَمْنَعُوْنَ الْمَاعُوْنَ ۝٧ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 16: لِاِيْلٰفِ قُرَيْشٍ ۝١ اٖلٰفِهِمْ رِحْلَةَ الشِّتَآءِ وَالصَّيْفِ ۝٢ فَلْيَعْبُدُوْا → لِاِيْلٰفِ قُرَيْشٍ ۝١ اٖلٰفِهِمْ رِحْلَةَ الشِّتَآءِ وَالصَّيْفِ ۝٢ۚ فَلْيَعْبُدُوْا. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 17: رَبَّ هٰذَا الْبَيْتِ ۝٣ الَّذِيْ اَطْعَمَهُمْ مِّنْ جُوْعٍ ۙ وَّاٰمَنَهُمْ مِّنْ خَوْفٍ ۝٤ → رَبَّ هٰذَا الْبَيْتِ ۝٣ الَّذِيْ اَطْعَمَهُمْ مِّنْ جُوْعٍ ۙ وَّاٰمَنَهُمْ مِّنْ خَوْفٍ ۝٤ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 22: اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحٰبِ الْفِيْلِ ۝١ اَلَمْ يَجْعَلْ كَيْدَهُمْ فِيْ تَضْلِيْلٍ ۝٢ وَاَرْسَلَ → اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحٰبِ الْفِيْلِ ۝١ؕ اَلَمْ يَجْعَلْ كَيْدَهُمْ فِيْ تَضْلِيْلٍ ۝٢ وَاَرْسَلَ. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved.",
+   "Block 23: عَلَيْهِمْ طَيْرًا اَبَابِيْلَ ۝٣ تَرْمِيْهِمْ بِحِجَارَةٍ مِّنْ سِجِّيْلٍ ۝٤ فَجَعَلَهُمْ كَعَصْفٍ مَّاْكُوْلٍ ۝٥ → عَلَيْهِمْ طَيْرًا اَبَابِيْلَ ۝٣ تَرْمِيْهِمْ بِحِجَارَةٍ مِّنْ سِجِّيْلٍ ۝٤ فَجَعَلَهُمْ كَعَصْفٍ مَّاْكُوْلٍ ۝٥ع. Restore clearly visible original small pause marks (ط/ج/لا) and final ruku ع; high ع is an editable 45% font-size superscript run. Source order is preserved."
+  ],
+  "unresolved": [
+   "Source is a 722/723×960 raster. Every block was visually checked in enlarged crops, but the exact contours of very small sukun/short-vowel marks cannot be certified from these pixels; font glyph shapes differ from the scan.",
+   "Quraysh heading digit at x559:573,y510:526 is visibly ٣; retained even though four verse markers appear.",
+   "Tiny sign after جوع near x281,y666 remains indistinct; existing ۙ is only an approximation."
+  ],
+  "notes": []
+ }
+]
