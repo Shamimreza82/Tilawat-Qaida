@@ -5,7 +5,7 @@
 |---|---|---|
 | 1. Source analysis | `BOOK_CONTENT_INVENTORY.md`, `PAGE_MAPPING.md`, `AUDIO_REQUIREMENTS.md`, `UNRESOLVED_CONTENT.md`, extraction scripts, page scans | Done (2026-12-15) |
 | 2. Architecture | `APP_ARCHITECTURE.md`, `CONTENT_SCHEMA.md`, this plan | Done (2026-12-15) |
-| 3. UI implementation | Expo app: all 10 screens, reader, Arabic tappables, explanation player, SQLite state; pages 5–10 curated | In progress |
+| 3. UI implementation | Expo app: all 10 screens, reader, Arabic tappables, explanation player, SQLite state; pages 5–10 curated | Done (2026-12-15); device check pending |
 | 4. Audio & interaction | Real recordings dropped in; registry generated; on-device verification of switching and re-tapping | Waiting for recordings |
 | 5. Full digitization | Curate pages 11–54 (one PR per page or lesson); keep this checklist current | Not started |
 | 6. Testing | Navigation, TOC links, rendering, audio mapping, offline, background, low-end device | Not started |
@@ -84,12 +84,15 @@
 
 ## Phase 3 build order
 1. Scaffold Expo (TypeScript, Expo Router) → fonts, theme, SQLite schema.
-2. Content layer: types, `audioId` (shared algorithm), `ContentRepository`, generated scan/audio registries, validator.
+2. Content layer: types, `audioId` (shared algorithm), `src/services/content/pages.ts`, generated scan/audio registries, validator.
 3. `AudioService` + Jest tests (re-tap, switching, stale loads, pending, background).
 4. Components: `ArabicTappable`, section renderers, `ExplanationPlayer`, page header/indicator.
 5. Screens: Home, Contents, Lessons, Reader, Practice, Bookmarks, Progress, Settings/About, Splash.
 6. Curate pages 5–10.
 7. Verify: `tsc`, lint, Jest, validator, run on an Android emulator.
+
+Status 2026-12-15: steps 1–6 done; `tsc`, `expo lint`, Jest (23 tests), `content:validate`, `expo-doctor`
+and an Android Metro export all pass. No Android SDK on the dev machine, so the on-device run is done in Expo Go.
 
 ## Open dependencies on the client
 - Qari / teacher to record Arabic clips and approve pronunciation (see `AUDIO_REQUIREMENTS.md`).

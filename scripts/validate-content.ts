@@ -1,0 +1,104 @@
+/// <reference types="node" />
+/**
+ * Content checks. Run: npm run content:validate  (after npm run content:build)
+ *
+ *  1. Every printed page 5–54 resolves to a page and has a scan.
+ *  2. Lessons: ranges valid, every page owned by a lesson, labels printed on their start page.
+ *  3. Curated pages: unique element IDs; each audioId matches its text (same algorithm as build_docs.py).
+ *  4. NO INVENTED TEXT: every Arabic/Bengali string on a curated page occurs in that page's
+ *     extracted DOCX text (NFC, whitespace-collapsed).
+ *  5. Reports how many clips are recorded vs pending (pending is allowed, never faked).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { audioIdFor, nfc } from '../src/services/content/audioId';
+import {
+  LESSONS,
+  PAGE_NUMBERS,
+  curatedPageNumbers,
+  getPage,
+  lessonIdForPage,
+  pageId,
+} from '../src/services/content/pages';
+import { collectElements, collectTexts } from '../src/services/content/walk';
+
+const ROOT = path.resolve(__dirname, '..');
+const errors: string[] = [];
+const warn: string[] = [];
+const fail = (m: string) => errors.push(m);
+
+type Box = { text: string };
+const extracted: { printedPage: number; boxes: Box[] }[] = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'content', '_extracted', 'pages.json'), 'utf8'),
+);
+const squash = (s: string) => nfc(s).replace(/\s+/g, ' ').trim();
+const pageText = new Map(extracted.map((p) => [p.printedPage, squash(p.boxes.map((b) => b.text).join(' \n '))]));
+
+// 1. Pages + scans
+for (const n of PAGE_NUMBERS) {
+  const p = getPage(n);
+  if (p.id !== pageId(n)) fail(`page ${n}: id ${p.id}`);
+  if (!fs.existsSync(path.join(ROOT, 'assets', 'book-pages', `${pageId(n)}.webp`))) fail(`page ${n}: scan missing`);
+  if (!pageText.has(n)) fail(`page ${n}: no extracted text`);
+}
+
+// 2. Lessons
+for (const l of LESSONS) {
+  if (l.startPage > l.endPage) fail(`${l.id}: start > end`);
+  if (!PAGE_NUMBERS.includes(l.startPage) || !PAGE_NUMBERS.includes(l.endPage)) fail(`${l.id}: out of range`);
+  if (!pageText.get(l.startPage)?.includes(squash(l.label))) fail(`${l.id}: label "${l.label}" not on page ${l.startPage}`);
+}
+for (const n of PAGE_NUMBERS) lessonIdForPage(n); // throws if a page has no lesson
+
+// 3 + 4. Curated pages
+const allIds = new Set<string>();
+const audioIds = new Set<string>();
+for (const n of curatedPageNumbers()) {
+  const page = getPage(n);
+  if (page.lessonId !== lessonIdForPage(n)) fail(`${page.id}: lessonId ${page.lessonId} ≠ ${lessonIdForPage(n)}`);
+  if (page.explanationAudioId !== `exp.${page.id}`) fail(`${page.id}: explanationAudioId`);
+  audioIds.add(page.explanationAudioId);
+  const sectionIds = new Set<string>();
+  const walkIds = (ss: typeof page.sections) => {
+    for (const s of ss) {
+      if (!s.id.startsWith(`${page.id}.`)) fail(`${page.id}: section id "${s.id}" must start with "${page.id}."`);
+      if (sectionIds.has(s.id)) fail(`${page.id}: duplicate section id ${s.id}`);
+      sectionIds.add(s.id);
+      if (s.kind === 'exercise' && s.body) walkIds(s.body);
+    }
+  };
+  walkIds(page.sections);
+
+  for (const e of collectElements(page)) {
+    if (allIds.has(e.id)) fail(`duplicate element id ${e.id}`);
+    allIds.add(e.id);
+    if (e.ar !== nfc(e.ar)) fail(`${e.id}: text not NFC`);
+    if (audioIdFor(e.ar, e.kind) !== e.audioId) fail(`${e.id}: audioId does not match its text`);
+    audioIds.add(e.audioId);
+  }
+
+  const text = pageText.get(n) ?? '';
+  for (const t of collectTexts(page)) {
+    const s = squash(t.text);
+    if (!s || /^[\s\-–—:]+$/.test(s)) continue; // line breaks / printed dashes
+    if (!text.includes(s)) fail(`${page.id} ${t.where}: ${t.script} text not found in source: "${s}"`);
+  }
+}
+
+// 5. Audio status
+const registryFile = path.join(ROOT, 'content', 'generated', 'audio-registry.ts');
+const registry = fs.existsSync(registryFile) ? fs.readFileSync(registryFile, 'utf8') : '';
+const recorded = [...audioIds].filter((id) => registry.includes(`'${id}':`));
+if (recorded.length < audioIds.size) {
+  warn.push(`${audioIds.size - recorded.length} of ${audioIds.size} clips for curated pages are pending (no recording yet).`);
+}
+
+console.log(`pages: ${PAGE_NUMBERS.length}, curated: ${curatedPageNumbers().join(', ')}, elements: ${allIds.size}, clips: ${audioIds.size}`);
+for (const w of warn) console.log(`note: ${w}`);
+if (errors.length) {
+  console.error(`\n${errors.length} problem(s):`);
+  for (const e of errors) console.error(`  ✗ ${e}`);
+  process.exit(1);
+}
+console.log('content OK');

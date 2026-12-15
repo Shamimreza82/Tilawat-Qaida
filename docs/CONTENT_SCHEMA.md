@@ -8,9 +8,9 @@ PDF (scan) ──render_pdf.py──► assets/book-pages/pNNN.webp
 DOCX ──extract_docx.py──► content/_extracted/{pages,comments}.json   (generated, read-only)
                               │  hand curation (copy text verbatim, give it structure)
                               ▼
-                      content/pages/pNNN.ts  ──► ContentRepository ──► Reader
+                      content/pages/pNNN.ts  ──► src/services/content/pages.ts ──► Reader
                               │
-          scripts/build-content-index.ts ──► content/generated/{audio-registry,scans,page-index}.ts
+          scripts/build-content-index.ts ──► content/generated/{audio-registry,scans,curated-pages}.ts
                                         └──► docs/audio/curated-arabic-recording-list.csv
 ```
 `build_docs.py` also writes `docs/audio/arabic-recording-list.csv`, a provisional list for the whole book
@@ -49,13 +49,18 @@ type Section =
   | { id; kind: 'banner';  bn?: string; ar?: string }                  // lesson banners / coloured headings
   | { id; kind: 'heading'; runs: Run[] }
   | { id; kind: 'paragraph'; runs: Run[]; style?: 'bullet' | 'note' | 'plain' | 'numbered' }
-  | { id; kind: 'grid'; columns: number; cells: Element[]; size?: 'xl' | 'lg' | 'md' } // RTL, row-major
-  | { id; kind: 'table'; header?: Run[][]; rows: { id: string; cells: Run[][] }[] }
-  | { id; kind: 'verse'; lines: Element[][] }                          // Quranic/dua lines split at ○ ◆ •
+  | { id; kind: 'grid'; columns: number; cells: Element[];            // RTL, row-major
+      size?: 'xl' | 'lg' | 'md' | 'sm'; rowLengths?: number[]; caption?: string }
+  | { id; kind: 'groups'; rows: { id: string; label: string; cells: Element[] }[] } // labelled letter rows
+  | { id; kind: 'table'; header?: Run[][]; rows: { id: string; cells: Run[][] }[]; widths?: number[] }
+  | { id; kind: 'verse'; lines: Element[][]; separator?: string }     // Quranic/dua lines split at ○ ◆ •
   | { id; kind: 'exercise'; prompt: Run[]; body?: Section[] };
 ```
 - **Grids** are listed in **reading order** (right-to-left, top-to-bottom), which matches the extraction order.
   They are rendered with `flexDirection: 'row-reverse'`, so the first item appears top-right as in the book.
+  `rowLengths` reproduces irregular printed rows (e.g. `[7,7,7,8]`); grids wider than 8 columns scroll
+  horizontally and open at the right edge.
+- **Tables** list header and cells in visual left-to-right order; `widths` are relative column widths.
 - Bengali text is copied verbatim from `content/_extracted/pages.json` (after the DOCX confirmed corrections).
   Nothing is paraphrased. Decorative symbols (◐ ◉ ➤ ■ …) are kept as printed.
 - Arabic *headings* (e.g. الحركات) are plain text, not tappable, unless the book teaches them.
@@ -68,9 +73,9 @@ type Section =
 | `bookmarks` | `page_id TEXT PK, created_at INT` | saved pages |
 | `lesson_completion` | `lesson_id TEXT PK, completed_at INT` | learner marks a lesson as done |
 | `practice` | `element_id TEXT PK, audio_id TEXT, taps INT, last_at INT` | practice activity |
-| `schema_version` | `version INT` | migrations |
 
-Times are Unix ms. All writes go through `src/database/queries.ts`. Book content is never stored here.
+Times are Unix ms. The schema version is kept in `PRAGMA user_version`; `src/database/schema.ts` applies the
+entries of `MIGRATIONS` after the stored version. All writes go through `src/database/queries.ts`. Book content is never stored here.
 
 ## 5. Stable IDs
 - **Page:** `pNNN` (printed page).

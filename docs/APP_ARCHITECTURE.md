@@ -22,23 +22,20 @@
 
 ## 3. Layers
 ```
-┌──────────────── src/app (routes / screens) ─────────────────┐
-│ index (Home) · toc · lessons · reader/[page] · practice/[lesson] │
-│ bookmarks · progress · settings                                 │
-└───────────────┬─────────────────────────────────────────────┘
-                │ uses
-┌───────────────▼──────────── src/features ───────────────────┐
-│ book-reader (pager, page state) · lessons (TOC queries)        │
-│ pronunciation (tap → audio) · progress · bookmarks             │
-└───────┬──────────────────────┬──────────────────────────────┘
-        │                      │
-┌───────▼──────── src/components ┐   ┌──────── src/services ──────────┐
-│ reader/ arabic/ audio/         │   │ audio/AudioService (singleton) │
-│ navigation/ practice/          │   │ content/ContentRepository      │
-└────────────────────────────────┘   └──────────┬─────────────────────┘
-                                                 │
+┌──────────────── src/app (routes / screens) ──────────────────────────┐
+│ index (Home) · contents · lessons/[id] · reader/[page] · scan/[page]  │
+│ practice/[lesson] · bookmarks · progress · settings                   │
+└───────┬──────────────────────┬────────────────────────────────────────┘
+        │ uses                 │ uses
+┌───────▼──────── src/components ┐   ┌──────── src/services ──────────────┐
+│ reader/ (PageView, sections)   │   │ audio/AudioService (singleton)     │
+│ arabic/ArabicTappable          │   │ content/pages.ts  (pure data)      │
+│ audio/ (ExplanationPlayer,     │   │ content/assets.ts (Metro requires) │
+│         PendingToast)  ui/     │   │ content/audioId.ts, authoring.ts   │
+└────────────────────────────────┘   └──────────┬─────────────────────────┘
+        src/hooks (useUserQuery, useSettings)     │
 ┌──────────────── data ─────────────────────────▼─────────────────────┐
-│ content/  (typed page data, lessons.json, audio-registry — read-only) │
+│ content/  (pages/pNNN.ts, lessons.json, generated/ — read-only)      │
 │ assets/   (book-pages/*.webp, audio/**, fonts/)                       │
 │ src/database (SQLite: user state only — never book content)           │
 └──────────────────────────────────────────────────────────────────────┘
@@ -48,8 +45,8 @@ Content updates ship with app updates, so the two never drift apart.
 
 ## 4. Page rendering strategy (hybrid)
 - **Native view (default):** each page is a list of typed `Section`s rendered by dedicated
-  components (`LetterGrid`, `HarakatGrid`, `DrillGrid`, `MakharijTable`, `RuleBlock`,
-  `ExerciseBlock`, `VerseBlock`, `Heading`, `Note`). Arabic is real text in the bundled font, so it
+  renderers in `src/components/reader/sections.tsx` (banner, heading, paragraph, grid, groups, table,
+  verse, exercise). Arabic is real text in the bundled font, so it
   stays sharp at any zoom, honours RTL, and every element is a tap target.
 - **Original scan view:** a toggle shows `assets/book-pages/pNNN.webp` (rendered from the PDF at
   1132×1600). Learners and proofreaders can compare against the printed page.
@@ -59,11 +56,12 @@ Content updates ship with app updates, so the two never drift apart.
   hotspots on the scan view possible later without re-mapping.
 
 ## 5. Interaction mapping
-`Element.audioId` → `content/audio-registry.ts` → `require('…m4a')` **or `null` (pending)**.
+`Element.audioId` → `content/generated/audio-registry.ts` → `require('…m4a')`, **or no entry (pending)**.
 - IDs are stable strings (`ar.harakat.ba.fatha`, `ar.drill.1a2b3c4d`, `exp.p009`), never array indexes.
-- The registry is **generated** by `scripts/build-audio-registry.ts` from the files actually present
-  in `assets/audio/**` plus the recording lists. A clip is "available" only if its file exists.
-- `scripts/validate-content.ts` fails if any element references an ID the recording list does not know.
+- The registry is **generated** by `scripts/build-content-index.ts` (`npm run content:build`) from the
+  files actually present in `assets/audio/**`. A clip is "available" only if its file exists.
+- `scripts/validate-content.ts` fails if an element's `audioId` does not match its text, and reports how
+  many clips are recorded vs pending.
 
 ## 6. Audio service
 A single `AudioService` owns **one** `AudioPlayer` for clips (letters, drills, words) and **one** for the
@@ -118,20 +116,19 @@ See `CONTENT_SCHEMA.md §4`. Writes are tiny and debounced (last page saved 500 
 ## 10. Performance
 - The page list is a virtualized `FlatList` (small render window, removed clipped views); page data is
   a plain object per page, and scans are only decoded for pages near the viewport.
-- Scans: WebP, about 70–200 KB each, decoded by expo-image at screen size.
+- Scans: WebP, about 70–200 KB each, shown with expo-image at screen size.
 - No `console.log` in release builds; Hermes enabled; release builds use R8/minify.
 
 ## 11. Folder layout
 ```
 src/app/                 routes (Expo Router)
-src/components/{reader,arabic,audio,navigation,practice,ui}/
-src/features/{book-reader,lessons,pronunciation,progress,bookmarks}/
+src/components/{reader,arabic,audio,ui}/
 src/services/{audio,content}/
 src/database/            schema, migrations, queries
 src/hooks/ src/types/ src/constants/
 content/pages/pNNN.ts    curated page data (one file per page)
 content/lessons.json     lesson map (verbatim titles)
-content/audio-registry.ts  generated: audioId → asset | null
+content/generated/        generated by build-content-index.ts: audio-registry, scans, curated-pages
 content/_extracted/      generated from the DOCX (do not edit)
 assets/book-pages/ assets/audio/{explanations,letters,harakat,makharij,exercises}/ assets/fonts/
 scripts/extract/         DOCX/PDF extraction + docs generation (Python)
