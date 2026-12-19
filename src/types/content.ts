@@ -117,6 +117,14 @@ export interface BookPage {
   sections: Section[];
 }
 
+/** Supplementary full-lesson lecture recording (not a per-item clip or a page explanation). */
+export interface LessonLecture {
+  audioId: AudioId;
+  title: string;
+  credit: string;
+  note: string;
+}
+
 export interface Lesson {
   id: LessonId;
   number: number | null;
@@ -125,4 +133,6 @@ export interface Lesson {
   topics: string[];
   startPage: number;
   endPage: number;
+  /** Supplementary lectures for this lesson, shown in this order. */
+  lectures?: LessonLecture[];
 }

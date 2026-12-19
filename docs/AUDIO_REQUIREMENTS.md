@@ -33,6 +33,10 @@ The file name is the audio ID with `.` replaced by `__`, e.g. `ar.harakat.ba.fat
 | `assets/audio/harakat/` | `ar.harakat.<name>.<fatha/kasra/damma/sukun>` | `ar__harakat__ba__fatha.m4a` |
 | `assets/audio/makharij/` | `ar.drill.<hash>` | `ar__drill__1a2b3c4d.m4a` |
 | `assets/audio/exercises/` | `ar.word.<hash>`, `ar.verse.<hash>` | `ar__word__9f8e7d6c.m4a` |
+| `assets/audio/lectures/` | `lecture.lesson-NN`, `lecture.lesson-NN-2` … (optional) | `lecture__lesson-01.m4a` |
+
+The optional lecture folder holds supplementary full-lesson recordings, listed in a lesson's `lectures` in
+`content/lessons.json`. It is not a per-item clip and never replaces a pending clip or page explanation.
 
 Hash IDs come from the exact Arabic text. If a proofreader corrects the text, the ID changes and the old
 recording no longer matches — on purpose, so a recording of the wrong text can never play.

@@ -1,9 +1,10 @@
-import { createContext, useContext, useRef } from 'react';
+import { createContext, useContext, useMemo, useRef } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import { ArabicTappable } from '@/components/arabic/ArabicTappable';
 import { Ar, Bn } from '@/components/ui/Text';
-import { arabicSize, colors, MIN_TOUCH, radius, space } from '@/constants/theme';
+import { arabicSize, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
+import { useTheme } from '@/hooks/useSettings';
 import type {
   Element,
   GridSection,
@@ -17,6 +18,11 @@ import type {
 /** Reader-wide options (font scale, tap tracking) without prop drilling. */
 export const ReaderContext = createContext<{ scale: number; onTap?: (el: Element) => void }>({ scale: 1 });
 const useReader = () => useContext(ReaderContext);
+
+function useThemedStyles() {
+  const t = useTheme();
+  return useMemo(() => createStyles(t), [t]);
+}
 
 // ---------------------------------------------------------------------------
 // Runs (mixed Bengali / Arabic lines)
@@ -72,6 +78,7 @@ function groupRtl(runs: Run[]): RunItem[] {
 
 export function Runs({ runs, size = 16, bold, align = 'left' }: { runs: Run[]; size?: number; bold?: boolean; align?: 'left' | 'center' }) {
   const { scale, onTap } = useReader();
+  const styles = useThemedStyles();
   const bnSize = Math.round(size * scale);
   // Pure-Arabic content reads right-to-left.
   const rtl = arabicOnly(runs);
@@ -126,6 +133,8 @@ function chunk<T>(items: T[], lengths: number[]): T[][] {
 
 function GridView({ s }: { s: GridSection }) {
   const { scale, onTap } = useReader();
+  const t = useTheme();
+  const styles = useThemedStyles();
   const rows = chunk(
     s.cells,
     s.rowLengths ?? Array.from({ length: Math.ceil(s.cells.length / s.columns) }, () => s.columns),
@@ -167,9 +176,9 @@ function GridView({ s }: { s: GridSection }) {
       ) : (
         body
       )}
-      {s.caption ? <Bn size={14 * scale} color={colors.inkSoft} align="center">{s.caption}</Bn> : null}
+      {s.caption ? <Bn size={14 * scale} color={t.inkSoft} align="center">{s.caption}</Bn> : null}
       {scroll ? (
-        <Bn size={12} color={colors.muted} align="center">
+        <Bn size={12} color={t.muted} align="center">
           ← পাশে সরিয়ে পুরোটা দেখুন
         </Bn>
       ) : null}
@@ -182,13 +191,15 @@ function GridView({ s }: { s: GridSection }) {
 
 function GroupsView({ s }: { s: GroupRowsSection }) {
   const { scale, onTap } = useReader();
+  const t = useTheme();
+  const styles = useThemedStyles();
   const size = Math.round(arabicSize.lg * scale);
   return (
     <View style={styles.grid}>
       {s.rows.map((row, i) => (
         <View key={row.id} style={[styles.groupRow, i === s.rows.length - 1 && styles.lastRow]}>
           <View style={styles.groupLabel}>
-            <Bn size={14 * scale} color={colors.inkSoft}>
+            <Bn size={14 * scale} color={t.inkSoft}>
               {row.label}
             </Bn>
           </View>
@@ -209,6 +220,8 @@ function GroupsView({ s }: { s: GroupRowsSection }) {
 // Table
 
 function TableView({ s }: { s: TableSection }) {
+  const t = useTheme();
+  const styles = useThemedStyles();
   const widths = s.widths ?? (s.rows[0]?.cells.map(() => 1) || []);
   const renderCell = (cell: Run[], key: number, header = false, rowWidths = widths) => (
     <View key={key} style={[styles.tableCell, { flex: rowWidths[key] ?? 1 }, header && styles.tableHead]}>
@@ -221,7 +234,7 @@ function TableView({ s }: { s: TableSection }) {
       {s.rows.map((row, r) => (
         <View
           key={row.id}
-          style={[styles.tableRow, r % 2 === 1 && { backgroundColor: colors.cardAlt }, r === s.rows.length - 1 && styles.lastRow]}
+          style={[styles.tableRow, r % 2 === 1 && { backgroundColor: t.cardAlt }, r === s.rows.length - 1 && styles.lastRow]}
         >
           {row.cells.map((c, i) => renderCell(c, i, false, row.widths ?? widths))}
         </View>
@@ -235,6 +248,8 @@ function TableView({ s }: { s: TableSection }) {
 
 function VerseView({ s }: { s: VerseSection }) {
   const { scale, onTap } = useReader();
+  const t = useTheme();
+  const styles = useThemedStyles();
   const size = Math.round(arabicSize.md * scale);
   return (
     <View style={styles.verse}>
@@ -247,7 +262,7 @@ function VerseView({ s }: { s: VerseSection }) {
               <View key={el.id} style={styles.verseSeg}>
                 <ArabicTappable el={el} size={size} variant="inline" onTap={onTap} />
                 {mark ? (
-                  <Ar size={size * (mark.startsWith('۝') ? 0.8 : 0.6)} color={colors.gold}>
+                  <Ar size={size * (mark.startsWith('۝') ? 0.8 : 0.6)} color={t.gold}>
                     {mark}
                   </Ar>
                 ) : null}
@@ -264,18 +279,20 @@ function VerseView({ s }: { s: VerseSection }) {
 
 export function SectionView({ s }: { s: Section }) {
   const { scale } = useReader();
+  const t = useTheme();
+  const styles = useThemedStyles();
   switch (s.kind) {
     case 'banner':
       return (
         <View style={styles.bannerWrap}>
           <View style={styles.banner}>
             {s.bn ? (
-              <Bn size={17 * scale} bold color={colors.white} align="center">
+              <Bn size={17 * scale} bold color={t.onPrimary} align="center">
                 {s.bn}
               </Bn>
             ) : null}
             {s.ar ? (
-              <Ar size={22 * scale} color={colors.goldSoft}>
+              <Ar size={22 * scale} color={t.goldSoft}>
                 {s.ar}
               </Ar>
             ) : null}
@@ -317,74 +334,75 @@ export function SectionView({ s }: { s: Section }) {
 }
 
 const hair = StyleSheet.hairlineWidth;
-const styles = StyleSheet.create({
-  runs: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
-  runsRtl: { flexDirection: 'row-reverse', justifyContent: 'center' },
-  rtlGroup: { flexDirection: 'row-reverse', flexWrap: 'wrap', alignItems: 'center', flexShrink: 1 },
-  center: { justifyContent: 'center' },
-  break: { width: '100%', height: 2 },
+const createStyles = (t: Palette) =>
+  StyleSheet.create({
+    runs: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+    runsRtl: { flexDirection: 'row-reverse', justifyContent: 'center' },
+    rtlGroup: { flexDirection: 'row-reverse', flexWrap: 'wrap', alignItems: 'center', flexShrink: 1 },
+    center: { justifyContent: 'center' },
+    break: { width: '100%', height: 2 },
 
-  grid: {
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
-    borderRadius: radius.md,
-    overflow: 'hidden',
-    backgroundColor: colors.card,
-  },
-  gridRow: { flexDirection: 'row-reverse', borderBottomWidth: hair, borderBottomColor: colors.borderStrong },
-  lastRow: { borderBottomWidth: 0 },
-  gridCell: { borderLeftWidth: hair, borderLeftColor: colors.border },
+    grid: {
+      borderWidth: 1,
+      borderColor: t.borderStrong,
+      borderRadius: radius.md,
+      overflow: 'hidden',
+      backgroundColor: t.card,
+    },
+    gridRow: { flexDirection: 'row-reverse', borderBottomWidth: hair, borderBottomColor: t.borderStrong },
+    lastRow: { borderBottomWidth: 0 },
+    gridCell: { borderLeftWidth: hair, borderLeftColor: t.border },
 
-  groupRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: hair,
-    borderBottomColor: colors.borderStrong,
-  },
-  groupLabel: { flex: 1, paddingHorizontal: space.sm, paddingVertical: space.xs },
-  groupCells: { flex: 2.2, flexDirection: 'row-reverse', flexWrap: 'wrap' },
-  groupCell: { width: '20%', borderRightWidth: hair, borderRightColor: colors.border },
+    groupRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderBottomWidth: hair,
+      borderBottomColor: t.borderStrong,
+    },
+    groupLabel: { flex: 1, paddingHorizontal: space.sm, paddingVertical: space.xs },
+    groupCells: { flex: 2.2, flexDirection: 'row-reverse', flexWrap: 'wrap' },
+    groupCell: { width: '20%', borderRightWidth: hair, borderRightColor: t.border },
 
-  tableRow: { flexDirection: 'row', borderBottomWidth: hair, borderBottomColor: colors.borderStrong },
-  tableCell: {
-    paddingHorizontal: 6,
-    paddingVertical: 6,
-    borderRightWidth: hair,
-    borderRightColor: colors.border,
-    justifyContent: 'center',
-  },
-  tableHead: { backgroundColor: colors.greenSoft },
+    tableRow: { flexDirection: 'row', borderBottomWidth: hair, borderBottomColor: t.borderStrong },
+    tableCell: {
+      paddingHorizontal: 6,
+      paddingVertical: 6,
+      borderRightWidth: hair,
+      borderRightColor: t.border,
+      justifyContent: 'center',
+    },
+    tableHead: { backgroundColor: t.greenSoft },
 
-  verse: { alignItems: 'center', gap: space.xs },
-  verseLine: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' },
-  // flexShrink + maxWidth let a long segment (a whole printed line) wrap instead of running off-screen.
-  verseSeg: { flexDirection: 'row-reverse', alignItems: 'center', flexShrink: 1, maxWidth: '100%' },
+    verse: { alignItems: 'center', gap: space.xs },
+    verseLine: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' },
+    // flexShrink + maxWidth let a long segment (a whole printed line) wrap instead of running off-screen.
+    verseSeg: { flexDirection: 'row-reverse', alignItems: 'center', flexShrink: 1, maxWidth: '100%' },
 
-  bannerWrap: { alignItems: 'center' },
-  banner: {
-    backgroundColor: colors.green,
-    borderRadius: radius.pill,
-    paddingHorizontal: space.xl,
-    paddingVertical: space.xs,
-    alignItems: 'center',
-    borderWidth: 2,
-    borderColor: colors.gold,
-  },
-  heading: { paddingVertical: space.xs },
-  para: { paddingHorizontal: space.xs },
-  note: {
-    backgroundColor: colors.goldSoft,
-    borderLeftWidth: 4,
-    borderLeftColor: colors.gold,
-    borderRadius: radius.sm,
-    padding: space.md,
-  },
-  numbered: { backgroundColor: colors.cardAlt, borderRadius: radius.md, padding: space.md, borderWidth: hair, borderColor: colors.border },
-  exercise: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    padding: space.md,
-    backgroundColor: colors.cardAlt,
-  },
-});
+    bannerWrap: { alignItems: 'center' },
+    banner: {
+      backgroundColor: t.green,
+      borderRadius: radius.pill,
+      paddingHorizontal: space.xl,
+      paddingVertical: space.xs,
+      alignItems: 'center',
+      borderWidth: 2,
+      borderColor: t.gold,
+    },
+    heading: { paddingVertical: space.xs },
+    para: { paddingHorizontal: space.xs },
+    note: {
+      backgroundColor: t.goldTint,
+      borderLeftWidth: 4,
+      borderLeftColor: t.gold,
+      borderRadius: radius.sm,
+      padding: space.md,
+    },
+    numbered: { backgroundColor: t.cardAlt, borderRadius: radius.md, padding: space.md, borderWidth: hair, borderColor: t.border },
+    exercise: {
+      borderWidth: 1,
+      borderColor: t.border,
+      borderRadius: radius.lg,
+      padding: space.md,
+      backgroundColor: t.cardAlt,
+    },
+  });

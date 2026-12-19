@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-An offline Expo (SDK 58) / React Native app for Android (iOS-ready) that digitizes the printed Bengali
+*As Sirat Tilawat Qaida* is an offline Expo (SDK 58) / React Native app for Android (iOS-ready) that digitizes the printed Bengali
 *Tilawat Qaida* book (printed pages 5–54). It has no backend and no login. Every Arabic item is tappable
 and plays a Qari recording, and every page has a Bengali explanation recording. The printed book is the
 source of truth. Read `docs/APP_ARCHITECTURE.md` and `docs/CONTENT_SCHEMA.md` before making structural changes.
@@ -59,7 +59,7 @@ DOCX ─extract_docx.py─► content/_extracted/{pages,comments}.json      (gen
                  content/pages/pNNN.ts  (one file per curated page, default-exports a BookPage)
                            │ scripts/build-content-index.ts
                            ▼
-content/generated/{curated-pages,scans,audio-registry}.ts             (generated; do not edit)
+content/generated/{curated-pages,scans,audio-registry,hotspots}.ts    (generated; do not edit)
 ```
 - Types live in `src/types/content.ts`: `BookPage` → `Section[]`, a union of
   `banner | heading | paragraph | grid | groups | table | verse | exercise`. `Element` is one tappable

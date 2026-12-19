@@ -1,9 +1,10 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Bn } from '@/components/ui/Text';
-import { bnNum, colors, MIN_TOUCH, radius, space } from '@/constants/theme';
+import { bnNum, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
+import { useTheme } from '@/hooks/useSettings';
 import { audio, useAudioState } from '@/services/audio';
 
 const mmss = (s: number) => {
@@ -14,13 +15,15 @@ const mmss = (s: number) => {
 /** Bottom bar for the current page's Bengali explanation. */
 export function ExplanationPlayer({ printedPage }: { printedPage: number }) {
   const e = useAudioState((s) => s.explanation);
+  const t = useTheme();
+  const styles = useMemo(() => createStyles(t), [t]);
   const [barWidth, setBarWidth] = useState(0);
 
   if (e.status === 'pending' || e.status === 'none') {
     return (
       <View style={[styles.bar, styles.pendingBar]} accessibilityRole="summary">
-        <MaterialCommunityIcons name="microphone-off" size={22} color={colors.pending} />
-        <Bn size={13} color={colors.inkSoft} style={{ flex: 1 }}>
+        <MaterialCommunityIcons name="microphone-off" size={22} color={t.pending} />
+        <Bn size={13} color={t.inkSoft} style={{ flex: 1 }}>
           পৃষ্ঠা {bnNum(printedPage)}-এর বাংলা ব্যাখ্যার অডিও এখনো রেকর্ড করা হয়নি।
         </Bn>
       </View>
@@ -38,11 +41,11 @@ export function ExplanationPlayer({ printedPage }: { printedPage: number }) {
         accessibilityRole="button"
         accessibilityLabel={playing ? 'ব্যাখ্যা থামান' : 'ব্যাখ্যা শুনুন'}
       >
-        <MaterialCommunityIcons name={playing ? 'pause' : 'play'} size={30} color={colors.white} />
+        <MaterialCommunityIcons name={playing ? 'pause' : 'play'} size={30} color={t.onPrimary} />
       </Pressable>
 
       <View style={{ flex: 1, gap: 2 }}>
-        <Bn size={12.5} color={colors.inkSoft}>
+        <Bn size={12.5} color={t.inkSoft}>
           পৃষ্ঠার ব্যাখ্যা
         </Bn>
         <Pressable
@@ -58,10 +61,10 @@ export function ExplanationPlayer({ printedPage }: { printedPage: number }) {
           </View>
         </Pressable>
         <View style={styles.times}>
-          <Bn size={11.5} color={colors.muted}>
+          <Bn size={11.5} color={t.muted}>
             {mmss(e.position)}
           </Bn>
-          <Bn size={11.5} color={colors.muted}>
+          <Bn size={11.5} color={t.muted}>
             {e.duration ? mmss(e.duration) : '–'}
           </Bn>
         </View>
@@ -73,35 +76,36 @@ export function ExplanationPlayer({ printedPage }: { printedPage: number }) {
         accessibilityRole="button"
         accessibilityLabel="শুরু থেকে আবার শুনুন"
       >
-        <MaterialCommunityIcons name="replay" size={24} color={colors.green} />
+        <MaterialCommunityIcons name="replay" size={24} color={t.green} />
       </Pressable>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  bar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    paddingHorizontal: space.md,
-    paddingVertical: space.sm,
-    backgroundColor: colors.card,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-  pendingBar: { backgroundColor: colors.pendingBg },
-  play: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: colors.green,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  icon: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
-  trackHit: { height: 24, justifyContent: 'center' },
-  track: { height: 6, borderRadius: radius.pill, backgroundColor: colors.border, overflow: 'hidden' },
-  fill: { height: 6, backgroundColor: colors.gold },
-  times: { flexDirection: 'row', justifyContent: 'space-between' },
-});
+const createStyles = (t: Palette) =>
+  StyleSheet.create({
+    bar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.md,
+      paddingHorizontal: space.md,
+      paddingVertical: space.sm,
+      backgroundColor: t.card,
+      borderTopWidth: 1,
+      borderTopColor: t.border,
+    },
+    pendingBar: { backgroundColor: t.pendingBg },
+    play: {
+      width: 52,
+      height: 52,
+      borderRadius: 26,
+      backgroundColor: t.green,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    icon: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
+    trackHit: { height: 24, justifyContent: 'center' },
+    track: { height: 6, borderRadius: radius.pill, backgroundColor: t.border, overflow: 'hidden' },
+    fill: { height: 6, backgroundColor: t.gold },
+    times: { flexDirection: 'row', justifyContent: 'space-between' },
+  });

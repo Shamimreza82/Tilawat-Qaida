@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "তিলাওয়াত কায়দা",
+    "name": "As Sirat Tilawat Qaida",
     "slug": "tilawat-qaida",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "tilawatqaida",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#F7F0E1",
+    "backgroundColor": "#F2F7F6",
     "android": {
       "package": "com.tilawatqaida.app",
       "adaptiveIcon": {
-        "backgroundColor": "#F7F0E1",
+        "backgroundColor": "#F2F7F6",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -33,7 +33,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F7F0E1",
+          "backgroundColor": "#F2F7F6",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 96
         }

@@ -1,4 +1,4 @@
-# App Architecture — Tilawat Qaida
+# App Architecture — As Sirat Tilawat Qaida
 
 ## 1. Goals that drive the design
 1. **Educational accuracy first.** The printed book is the source of truth. Content lives in data
@@ -52,8 +52,13 @@ Content updates ship with app updates, so the two never drift apart.
   1132×1600). Learners and proofreaders can compare against the printed page.
 - **Pages not yet curated** open in scan view with a "ডিজিটাইজেশন চলছে" banner. They are listed and
   navigable, but nothing on them pretends to be interactive.
-- Every element can carry a `bbox` (0–1 relative to the scan, from the DOCX). This makes tappable
-  hotspots on the scan view possible later without re-mapping.
+- **Scan hotspots:** `content:build` writes `content/generated/hotspots.ts`, a tap area on the scan for
+  every element whose DOCX text box holds exactly its text (≈80% of elements; the k-th element with a
+  given text takes the k-th such box in reading order). DOCX boxes are relative to the DOCX page image,
+  which sits on the PDF-rendered scan at a fixed offset and scale (measured once; see `DOCX_ON_SCAN` in
+  `scripts/build-content-index.ts`). In scan view, tapping a hotspot plays the same clip as the digital
+  item; elsewhere on the scan a tap still opens the zoom viewer. Items without a known position simply
+  have no hotspot.
 
 ## 5. Interaction mapping
 `Element.audioId` → `content/generated/audio-registry.ts` → `require('…m4a')`, **or no entry (pending)**.
@@ -64,8 +69,8 @@ Content updates ship with app updates, so the two never drift apart.
   many clips are recorded vs pending.
 
 ## 6. Audio service
-A single `AudioService` owns **one** `AudioPlayer` for clips (letters, drills, words) and **one** for the
-page explanation. No component creates its own player.
+A single `AudioService` owns **one** `AudioPlayer` for clips (letters, drills, words), **one** for the
+page explanation, and **one** for an optional supplementary lesson lecture. No component creates its own player.
 
 ```
            play(id)                 status: playing
@@ -81,7 +86,19 @@ page explanation. No component creates its own player.
 - **Letter tap while the explanation plays:** the explanation **pauses**. It does not auto-resume; the
   learner presses ▶ to continue. Audio is never cut off unexpectedly mid-tap.
 - **Explanation ▶ while a clip plays:** the clip stops, then the explanation plays.
-- **Pending ID:** `play()` returns `{ status: 'pending' }`, nothing is played, and the UI shows the badge.
+- **Supplementary lesson lecture:** lesson detail shows each cited full-lesson recording listed in the
+  lesson's `lectures` (e.g. `lecture.lesson-01`; a second one is `lecture.lesson-05-2`). They share one
+  long-form channel: a lecture is loaded only when its ▶ is pressed, which stops any other lecture. Starting it stops any clip and pauses the
+  explanation; a clip tap pauses it; starting the explanation pauses it. Leaving the lesson screen pauses it.
+- **Pending ID:** `play()` returns `{ status: 'pending' }`, nothing is played, and the UI shows the badge
+  (a grey dot on the item, a brief inline "অডিও বাকি" tag after a tap, and the pending toast).
+- **Exact item highlight:** `playClip(audioId, elementId)` records which element asked, so when the same
+  sound is printed twice only the tapped (or currently sequenced) item lights up.
+- **Listening aids (foreground only):** `setClipRate` (1× / 0.75×) applies to every clip; `setClipRepeat(n)`
+  plays each clip n times with a short gap; `playSequence(items)` ("সব শুনুন") plays a page's recorded
+  items in reading order and **skips** unrecorded ones — never substitutes. A tap, `stopClip`, a page
+  change to another page, starting the explanation/lecture, or going to the background ends a sequence.
+  Speed and repeat are learner settings that `_layout.tsx` pushes into the service.
 - **App to background:** both players pause (`AppState` listener). Nothing plays in the background.
 - **Memory:** players are reused, never one per clip; sources are bundled assets loaded on demand.
 
@@ -90,10 +107,14 @@ page explanation. No component creates its own player.
 Splash ─► Home ─┬─► Continue learning ─────────────────────► Reader(p last)
                 ├─► Table of Contents ─► lesson row ─────────► Reader(p start)
                 ├─► Lessons ─► Lesson detail (pages) ────────► Reader(p)
-                ├─► Practice ─► choose lesson ─► Practice(lesson)
+                ├─► Practice ─► choose lesson ─┬► Practice(lesson)   (tap and listen)
+                │                              └► Quiz(lesson)       (শুনে চিনুন: hear, pick the written form)
                 ├─► Bookmarks ─► Reader(p)
                 ├─► Progress
-                └─► Settings / About
+                ├─► Settings
+                └─► About (parent/teacher guide)
+First launch: a 3-slide introduction (Onboarding) over Home; re-openable from About.
+Every stack screen has a header back arrow; a screen opened directly (web reload, deep link) goes Home.
 Reader: vertical scroll ⇅ / ▲ ▼ buttons, page indicator, bookmark, zoom, scan toggle, explanation player
 ```
 The Reader is a **vertical, virtualized list of pages** in printed order (master prompt §2A: "smooth

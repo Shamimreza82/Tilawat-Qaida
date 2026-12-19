@@ -266,7 +266,7 @@ small "যাচাই চলছে" (verification pending) marker.
 |---|---|---|---|---|---|
 | U-000 | 1–4 | Printed pages 1–4 (cover, title, preface/contents) are absent from both the PDF and the DOCX. Does the book have content there that must be in the app? | Open | App starts at p5 for now (client decision 2026-12-15). | |
 | Q-001 | 5 | The heading says *আরবী ২৯ হরফ* but the grid shows 30 cells: both ي and ے (yeh barree). Keep exactly as printed? What should the learner hear when tapping ے? | Open | Kept as printed. | |
-| Q-002 | 17–20 | Joined forms without harakat (e.g. با, بو, بى, خب): should a tap play the spelled-out letter names (e.g. "বা আলিফ") or a reading? | Open | | |
+| Q-002 | 17–20 | Joined forms without harakat (e.g. با, بو, بى, خب): should a tap play the spelled-out letter names (e.g. "বা আলিফ") or a reading? | Open | Spelled-out letter names (client decision 2026-12-19). | |
 | Q-003 | 11–16 | Drill pairs such as هَ هِ: one recording for the pair, or each syllable separately? (App supports either; recording list currently assumes one clip per printed cell.) | Open | | |
 | Q-004 | all | The book uses three yeh glyphs (ي U+064A, ى U+0649, ی U+06CC) as printed. They are kept distinct in text; the recording list treats them as the same sound for single letters. Confirm. | Open | | |
 | Q-005 | all | Font: the DOCX uses fonts named "Qaida Naskh Literal" / "Qaida Verse". Their licence is unknown, so the app uses Noto Naskh Arabic (OFL), which covers all 67 Arabic codepoints the book uses, including the IndoPak marks. A Qari should still confirm on-device rendering of every page. | Font chosen; device check open | | |
@@ -323,6 +323,10 @@ The file name is the audio ID with `.` replaced by `__`, e.g. `ar.harakat.ba.fat
 | `assets/audio/harakat/` | `ar.harakat.<name>.<fatha/kasra/damma/sukun>` | `ar__harakat__ba__fatha.m4a` |
 | `assets/audio/makharij/` | `ar.drill.<hash>` | `ar__drill__1a2b3c4d.m4a` |
 | `assets/audio/exercises/` | `ar.word.<hash>`, `ar.verse.<hash>` | `ar__word__9f8e7d6c.m4a` |
+| `assets/audio/lectures/` | `lecture.lesson-NN`, `lecture.lesson-NN-2` … (optional) | `lecture__lesson-01.m4a` |
+
+The optional lecture folder holds supplementary full-lesson recordings, listed in a lesson's `lectures` in
+`content/lessons.json`. It is not a per-item clip and never replaces a pending clip or page explanation.
 
 Hash IDs come from the exact Arabic text. If a proofreader corrects the text, the ID changes and the old
 recording no longer matches — on purpose, so a recording of the wrong text can never play.

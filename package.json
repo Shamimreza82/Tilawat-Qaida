@@ -45,6 +45,7 @@
     "test": "jest",
     "content:extract": "python scripts/extract/extract_docx.py \"docs/Sourch docs/Tilawat_Qaida_Compared_and_Corrected.docx\" content/_extracted && python scripts/extract/build_docs.py",
     "content:build": "tsx scripts/build-content-index.ts",
+    "audio:import": "tsx scripts/import-audio.ts",
     "content:validate": "tsx scripts/validate-content.ts"
   },
   "private": true,

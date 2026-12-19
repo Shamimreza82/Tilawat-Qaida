@@ -1,6 +1,7 @@
 import { Text, type TextProps, type TextStyle } from 'react-native';
 
-import { colors, fonts } from '@/constants/theme';
+import { fonts } from '@/constants/theme';
+import { useTheme } from '@/hooks/useSettings';
 
 type Props = TextProps & { size?: number; bold?: boolean; color?: string; align?: TextStyle['textAlign'] };
 
@@ -8,7 +9,8 @@ type Props = TextProps & { size?: number; bold?: boolean; color?: string; align?
  * Bengali text (UI and book text). Always left-to-right, even when a line starts with an Arabic
  * letter (e.g. "■ ا و ى এর সঙ্গে …"), which would otherwise make the whole line right-to-left.
  */
-export function Bn({ size = 16, bold, color = colors.ink, align, style, ...rest }: Props) {
+export function Bn({ size = 16, bold, color, align, style, ...rest }: Props) {
+  const t = useTheme();
   return (
     <Text
       {...rest}
@@ -17,7 +19,7 @@ export function Bn({ size = 16, bold, color = colors.ink, align, style, ...rest 
           fontFamily: bold ? fonts.bengaliBold : fonts.bengali,
           fontSize: size,
           lineHeight: Math.round(size * 1.6),
-          color,
+          color: color ?? t.ink,
           writingDirection: 'ltr',
         },
         align ? { textAlign: align } : null,
@@ -28,7 +30,8 @@ export function Bn({ size = 16, bold, color = colors.ink, align, style, ...rest 
 }
 
 /** Arabic text. Never set letterSpacing on Arabic — it breaks joining. */
-export function Ar({ size = 28, bold, color = colors.ink, align = 'center', style, ...rest }: Props) {
+export function Ar({ size = 28, bold, color, align = 'center', style, ...rest }: Props) {
+  const t = useTheme();
   return (
     <Text
       {...rest}
@@ -37,7 +40,7 @@ export function Ar({ size = 28, bold, color = colors.ink, align = 'center', styl
           fontFamily: bold ? fonts.arabicBold : fonts.arabic,
           fontSize: size,
           lineHeight: Math.round(size * 1.9),
-          color,
+          color: color ?? t.ink,
           writingDirection: 'rtl',
           textAlign: align,
           includeFontPadding: false,

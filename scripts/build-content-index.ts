@@ -4,6 +4,7 @@
  *   content/generated/scans.ts           static require() for every page scan in assets/book-pages
  *   content/generated/audio-registry.ts  static require() for every recording that EXISTS in assets/audio/**
  *   content/generated/curated-pages.ts   imports of every content/pages/pNNN.ts
+ *   content/generated/hotspots.ts        tap areas on the scan for elements whose DOCX text box matches
  *   docs/audio/curated-arabic-recording-list.csv  clips needed by the curated pages
  *
  * Run: npm run content:build   (re-run after adding a page or an audio file)
@@ -16,6 +17,7 @@ import { pathToFileURL } from 'node:url';
 import { audioFileName } from '../src/services/content/audioId';
 import { collectElements } from '../src/services/content/walk';
 import type { BookPage } from '../src/types/content';
+import { parseCsv } from './audio-import-lib';
 
 const ROOT = path.resolve(__dirname, '..');
 const GEN = path.join(ROOT, 'content', 'generated');
@@ -89,19 +91,121 @@ async function main() {
   }
   const have = new Set(registry.map((r) => r.id));
   const csvEsc = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+  // Keep proofreader/recorder sign-off columns across rebuilds.
+  const curatedCsvPath = path.join(ROOT, 'docs', 'audio', 'curated-arabic-recording-list.csv');
+  const signoff = new Map<string, { recordedBy: string; approvedBy: string }>();
+  if (fs.existsSync(curatedCsvPath)) {
+    const [oldHeader, ...oldRows] = parseCsv(fs.readFileSync(curatedCsvPath, 'utf8'));
+    const idI = oldHeader.indexOf('audio_id');
+    const recI = oldHeader.indexOf('recorded_by');
+    const appI = oldHeader.indexOf('approved_by');
+    if (idI >= 0) {
+      for (const r of oldRows) {
+        if (r[idI]) signoff.set(r[idI], { recordedBy: recI >= 0 ? (r[recI] ?? '') : '', approvedBy: appI >= 0 ? (r[appI] ?? '') : '' });
+      }
+    }
+  }
   const lines = ['audio_id,file_name,folder,kind,arabic_text,pages,status,recorded_by,approved_by'];
   for (const [id, r] of [...rows].sort((a, b) => Math.min(...a[1].pages) - Math.min(...b[1].pages) || a[0].localeCompare(b[0]))) {
+    const prev = signoff.get(id);
     lines.push(
-      [id, audioFileName(id), folderFor(id), r.kind, r.ar, [...r.pages].sort((a, b) => a - b).join(' '), have.has(id) ? 'recorded' : 'pending', '', '']
+      [
+        id,
+        audioFileName(id),
+        folderFor(id),
+        r.kind,
+        r.ar,
+        [...r.pages].sort((a, b) => a - b).join(' '),
+        have.has(id) ? 'recorded' : 'pending',
+        prev?.recordedBy ?? '',
+        prev?.approvedBy ?? '',
+      ]
         .map(csvEsc)
         .join(','),
     );
   }
-  fs.writeFileSync(path.join(ROOT, 'docs', 'audio', 'curated-arabic-recording-list.csv'), '﻿' + lines.join('\n') + '\n');
+  fs.writeFileSync(curatedCsvPath, '﻿' + lines.join('\n') + '\n');
+
+  // 5. Scan hotspots
+  const hot = await buildHotspots(pagesDir, pageFiles);
+  fs.writeFileSync(
+    path.join(GEN, 'hotspots.ts'),
+    HEADER +
+      '/** printed page → [elementId, x, y, w, h] with 0–1 coordinates on assets/book-pages/pNNN.webp. */\n' +
+      'export const HOTSPOTS: Record<number, [string, number, number, number, number][]> = {\n' +
+      [...hot.byPage]
+        .map(([n, spots]) => `  ${n}: [\n${spots.map((h) => `    [${JSON.stringify(h[0])}, ${h.slice(1).join(', ')}],`).join('\n')}\n  ],`)
+        .join('\n') +
+      '\n};\n',
+  );
 
   console.log(
-    `scans: ${scans.length}, recordings: ${registry.length}, curated pages: ${pageFiles.length}, curated clips: ${rows.size}`,
+    `scans: ${scans.length}, recordings: ${registry.length}, curated pages: ${pageFiles.length}, curated clips: ${rows.size}, ` +
+      `scan hotspots: ${hot.matched}/${hot.total} elements`,
   );
+}
+
+/**
+ * Where the DOCX page image sits on the PDF-rendered scan (1132×1600): scan = offset + bbox × scale,
+ * in 0–1 units. Measured by registering content/_extracted/scans/pNNN.png inside
+ * assets/book-pages/pNNN.webp (scale 1.488 px/px at offset 28,86 px); identical on every page
+ * checked (5, 9, 12, 20, 27, 33, 40, 47, 51, 54). Re-measure if the scans are re-rendered.
+ */
+const DOCX_ON_SCAN = { x0: 28 / 1132, y0: 86 / 1600, sx: (723 * 1.488) / 1132, sy: (960 * 1.488) / 1600 };
+
+/** Compares text only: printed separators (○ ◆ •) and spacing are not part of an element. */
+const normText = (s: string) =>
+  s
+    .normalize('NFC')
+    .replace(/[○◆•]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * An element gets a hotspot only when a DOCX text box holds exactly its text; the k-th element with
+ * a given text takes the k-th such box in reading order. Anything ambiguous simply has no hotspot.
+ */
+async function buildHotspots(pagesDir: string, pageFiles: string[]) {
+  const extracted: { printedPage: number; boxes: { text: string; script: string; bbox: number[] }[] }[] = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'content', '_extracted', 'pages.json'), 'utf8'),
+  );
+  const byPage = new Map<number, [string, number, number, number, number][]>();
+  let matched = 0;
+  let total = 0;
+  const r4 = (v: number) => Math.round(v * 10000) / 10000;
+  for (const f of pageFiles) {
+    const mod = await import(pathToFileURL(path.join(pagesDir, f)).href);
+    const page: BookPage = mod.default?.default ?? mod.default;
+    const src = extracted.find((p) => p.printedPage === page.printedPage);
+    if (!src) continue;
+    const boxesByText = new Map<string, number[][]>();
+    for (const b of src.boxes) {
+      if (b.script !== 'ar') continue;
+      const key = normText(b.text);
+      boxesByText.set(key, [...(boxesByText.get(key) ?? []), b.bbox]);
+    }
+    const used = new Map<string, number>();
+    const spots: [string, number, number, number, number][] = [];
+    for (const el of collectElements(page)) {
+      total += 1;
+      const key = normText(el.ar);
+      const k = used.get(key) ?? 0;
+      const box = boxesByText.get(key)?.[k];
+      used.set(key, k + 1);
+      if (!box) continue;
+      const [x, y, w, h] = box;
+      spots.push([
+        el.id,
+        r4(DOCX_ON_SCAN.x0 + x * DOCX_ON_SCAN.sx),
+        r4(DOCX_ON_SCAN.y0 + y * DOCX_ON_SCAN.sy),
+        r4(w * DOCX_ON_SCAN.sx),
+        r4(h * DOCX_ON_SCAN.sy),
+      ]);
+      matched += 1;
+    }
+    if (spots.length) byPage.set(page.printedPage, spots);
+  }
+  return { byPage, matched, total };
 }
 
 /** Folder rule from docs/AUDIO_REQUIREMENTS.md §3. */

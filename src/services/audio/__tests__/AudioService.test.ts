@@ -1,5 +1,5 @@
 /// <reference types="jest" />
-import { AudioService, type PlayerDriver } from '../AudioService';
+import { AudioService, REPEAT_GAP_MS, SEQUENCE_GAP_MS, type PlayerDriver } from '../AudioService';
 
 type StatusCb = Parameters<PlayerDriver['addListener']>[1];
 
@@ -32,6 +32,10 @@ class FakePlayer implements PlayerDriver {
     this.currentTime = s;
     return new Promise<void>((r) => this.pendingSeeks.push(r));
   }
+  rate = 1;
+  setPlaybackRate(rate: number) {
+    this.rate = rate; // not logged in `calls`, so call-order assertions stay about playback
+  }
   remove() {
     this.removed = true;
   }
@@ -57,6 +61,9 @@ const REGISTRY: Record<string, number> = {
   'ar.letter.ba': 101,
   'ar.letter.ta': 102,
   'exp.p009': 900,
+  'lecture.lesson-01': 500,
+  'lecture.lesson-05': 505,
+  'lecture.lesson-05-2': 506,
 };
 
 function setup() {
@@ -228,7 +235,240 @@ describe('AudioService — explanation', () => {
     const { svc, players } = setup();
     await svc.playClip('ar.letter.ba');
     svc.loadExplanation('exp.p009');
+    svc.loadLecture('lecture.lesson-01');
     svc.dispose();
     expect(players.every((p) => p.removed)).toBe(true);
+  });
+});
+
+describe('AudioService — lecture', () => {
+  const lecturePlayer = (svc: AudioService) => (svc as unknown as { lecturePlayer: FakePlayer }).lecturePlayer;
+
+  it('a missing lecture recording is pending and plays nothing', async () => {
+    const { svc, players } = setup();
+    svc.loadLecture('lecture.missing');
+    expect(svc.getState().lecture.status).toBe('pending');
+    await expect(svc.playLecture()).resolves.toBe('pending');
+    expect(players).toHaveLength(0);
+  });
+
+  it('load does not autoplay; play / pause / resume', async () => {
+    const { svc, players } = setup();
+    svc.loadLecture('lecture.lesson-01');
+    const p = players[0];
+    expect(p.calls).toEqual(['replace:500']);
+    expect(svc.getState().lecture.status).toBe('ready');
+    await svc.playLecture();
+    expect(svc.getState().lecture.status).toBe('playing');
+    svc.pauseLecture();
+    expect(svc.getState().lecture.status).toBe('paused');
+    await svc.toggleLecture();
+    expect(svc.getState().lecture.status).toBe('playing');
+    expect(p.calls.filter((c) => c.startsWith('replace'))).toHaveLength(1); // resume, not reload
+  });
+
+  it('starting the lecture stops a clip and pauses the explanation', async () => {
+    const { svc } = setup();
+    await svc.playClip('ar.letter.ba');
+    svc.loadExplanation('exp.p009');
+    await svc.playExplanation();
+    svc.loadLecture('lecture.lesson-01');
+    await svc.playLecture();
+    expect(svc.getState().clip.status).toBe('idle');
+    expect(svc.getState().explanation.status).toBe('paused');
+    expect(svc.getState().lecture.status).toBe('playing');
+  });
+
+  it('tapping a letter pauses the lecture and does not resume it', async () => {
+    const { svc } = setup();
+    svc.loadLecture('lecture.lesson-01');
+    await svc.playLecture();
+    await svc.playClip('ar.letter.ba');
+    expect(svc.getState().lecture.status).toBe('paused');
+    expect(svc.getState().clip.status).toBe('playing');
+    const cp = (svc as unknown as { clipPlayer: FakePlayer }).clipPlayer;
+    cp.emit({ didJustFinish: true });
+    expect(svc.getState().lecture.status).toBe('paused');
+  });
+
+  it('starting the explanation pauses the lecture', async () => {
+    const { svc } = setup();
+    svc.loadLecture('lecture.lesson-01');
+    await svc.playLecture();
+    svc.loadExplanation('exp.p009');
+    await svc.playExplanation();
+    expect(svc.getState().lecture.status).toBe('paused');
+    expect(svc.getState().explanation.status).toBe('playing');
+  });
+
+  it('tracks progress and the end; play after the end restarts from 0', async () => {
+    const { svc } = setup();
+    svc.loadLecture('lecture.lesson-01');
+    const p = lecturePlayer(svc);
+    await svc.playLecture();
+    p.emit({ currentTime: 30, duration: 185 });
+    expect(svc.getState().lecture).toMatchObject({ position: 30, duration: 185 });
+    p.emit({ didJustFinish: true, duration: 185 });
+    expect(svc.getState().lecture.status).toBe('ended');
+    const again = svc.playLecture();
+    await p.flush();
+    await again;
+    expect(p.calls.slice(-2)).toEqual(['seek:0', 'play']);
+    expect(svc.getState().lecture).toMatchObject({ status: 'playing', position: 0 });
+  });
+
+  it('seek clamps to the lecture length', async () => {
+    const { svc } = setup();
+    svc.loadLecture('lecture.lesson-01');
+    const p = lecturePlayer(svc);
+    p.emit({ duration: 185 });
+    await svc.playLecture();
+    p.emit({ currentTime: 1, duration: 185 });
+    const s = svc.seekLecture(500);
+    await p.flush();
+    await s;
+    expect(p.calls).toContain('seek:185');
+    expect(svc.getState().lecture.position).toBe(185);
+  });
+
+  it('switching to a lesson\'s second lecture stops the first and starts the second from 0', async () => {
+    const { svc } = setup();
+    svc.loadLecture('lecture.lesson-05');
+    const p = lecturePlayer(svc);
+    await svc.playLecture();
+    p.emit({ currentTime: 42, duration: 465 });
+    svc.loadLecture('lecture.lesson-05-2');
+    expect(p.playing).toBe(false);
+    expect(svc.getState().lecture).toMatchObject({ id: 'lecture.lesson-05-2', status: 'ready', position: 0, duration: 0 });
+    await svc.toggleLecture();
+    expect(p.calls.slice(-2)).toEqual(['replace:506', 'play']);
+    expect(svc.getState().lecture.status).toBe('playing');
+  });
+
+  it('pauseAll pauses the lecture and resumes nothing', async () => {
+    const { svc } = setup();
+    svc.loadLecture('lecture.lesson-01');
+    await svc.playLecture();
+    svc.pauseAll();
+    expect(svc.getState().lecture.status).toBe('paused');
+  });
+});
+
+describe('AudioService — listening aids', () => {
+  afterEach(() => jest.useRealTimers());
+
+  it('remembers which element asked for the clip', async () => {
+    const { svc } = setup();
+    await svc.playClip('ar.letter.ba', 'p009.grid/ar.letter.ba~2');
+    expect(svc.getState().clip).toMatchObject({ id: 'ar.letter.ba', elementId: 'p009.grid/ar.letter.ba~2' });
+  });
+
+  it('applies the clip speed to the playing clip and to later clips', async () => {
+    const { svc, players } = setup();
+    svc.setClipRate(0.75);
+    await svc.playClip('ar.letter.ba');
+    expect(players[0].rate).toBe(0.75);
+    svc.setClipRate(1);
+    expect(players[0].rate).toBe(1);
+  });
+
+  it('repeat plays a clip n times, then goes idle', async () => {
+    jest.useFakeTimers();
+    const { svc, players } = setup();
+    svc.setClipRepeat(2);
+    await svc.playClip('ar.letter.ba');
+    const p = players[0];
+    p.calls = [];
+    p.emit({ didJustFinish: true });
+    expect(svc.getState().clip.status).toBe('playing'); // still repeating
+    jest.advanceTimersByTime(REPEAT_GAP_MS);
+    await p.flush();
+    expect(p.calls).toEqual(['seek:0', 'play']);
+    p.emit({ didJustFinish: true });
+    expect(svc.getState().clip.status).toBe('idle');
+  });
+
+  it('a tap during the repeat gap cancels the pending repetition', async () => {
+    jest.useFakeTimers();
+    const { svc, players } = setup();
+    svc.setClipRepeat(3);
+    await svc.playClip('ar.letter.ba');
+    players[0].emit({ didJustFinish: true });
+    await svc.playClip('ar.letter.ta');
+    const p = players[0];
+    p.calls = [];
+    jest.advanceTimersByTime(REPEAT_GAP_MS * 2);
+    await p.flush();
+    expect(p.calls).toEqual([]);
+    expect(svc.getState().clip).toMatchObject({ id: 'ar.letter.ta', status: 'playing' });
+  });
+
+  it('play all skips items without a recording and plays the rest in order', async () => {
+    jest.useFakeTimers();
+    const { svc, players } = setup();
+    await svc.playSequence([
+      { audioId: 'ar.letter.ba', elementId: 'a' },
+      { audioId: 'ar.letter.jim', elementId: 'b' }, // pending: skipped, never substituted
+      { audioId: 'ar.letter.ta', elementId: 'c' },
+    ]);
+    expect(svc.getState().sequence).toEqual({ active: true, index: 0, total: 2 });
+    expect(svc.getState().clip).toMatchObject({ id: 'ar.letter.ba', elementId: 'a', status: 'playing' });
+    const p = players[0];
+    p.emit({ didJustFinish: true });
+    expect(svc.getState().clip.status).toBe('idle');
+    jest.advanceTimersByTime(SEQUENCE_GAP_MS);
+    expect(svc.getState().clip).toMatchObject({ id: 'ar.letter.ta', elementId: 'c', status: 'playing' });
+    expect(svc.getState().sequence.index).toBe(1);
+    p.emit({ didJustFinish: true });
+    expect(svc.getState().sequence.active).toBe(false);
+  });
+
+  it('play all with nothing recorded is pending and plays nothing', async () => {
+    const { svc, players } = setup();
+    await expect(svc.playSequence([{ audioId: 'ar.letter.jim', elementId: 'b' }])).resolves.toBe('pending');
+    expect(svc.getState().sequence.active).toBe(false);
+    expect(players).toHaveLength(0);
+  });
+
+  it('a tap, stopClip or the explanation ends play all', async () => {
+    jest.useFakeTimers();
+    const items = [
+      { audioId: 'ar.letter.ba', elementId: 'a' },
+      { audioId: 'ar.letter.ta', elementId: 'c' },
+    ];
+    const { svc, players } = setup();
+
+    // Restarting a loaded clip waits for its seek, so flush the fake player before awaiting.
+    const start = async () => {
+      const r = svc.playSequence(items);
+      await players[0]?.flush();
+      await r;
+    };
+
+    await start();
+    const tap = svc.playClip('ar.letter.ta', 'x');
+    await players[0].flush();
+    await tap;
+    expect(svc.getState().sequence.active).toBe(false);
+
+    await start();
+    players[0].emit({ didJustFinish: true });
+    svc.stopClip();
+    jest.advanceTimersByTime(SEQUENCE_GAP_MS);
+    expect(svc.getState().clip.status).toBe('idle');
+    expect(svc.getState().sequence.active).toBe(false);
+
+    svc.loadExplanation('exp.p009');
+    await start();
+    await svc.playExplanation();
+    expect(svc.getState().sequence.active).toBe(false);
+  });
+
+  it('pauseAll (background) ends play all', async () => {
+    const { svc } = setup();
+    await svc.playSequence([{ audioId: 'ar.letter.ba', elementId: 'a' }]);
+    svc.pauseAll();
+    expect(svc.getState().sequence.active).toBe(false);
+    expect(svc.getState().clip.status).toBe('idle');
   });
 });

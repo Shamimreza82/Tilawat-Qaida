@@ -1,0 +1,7 @@
+# Not needed to build the web version (npx expo export -p web); keep source material off Vercel.
+docs/
+content/_extracted/
+.claude/
+.expo/
+dist/
+node_modules/

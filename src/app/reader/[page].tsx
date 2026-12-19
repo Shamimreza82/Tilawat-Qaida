@@ -9,13 +9,14 @@ import { ExplanationPlayer } from '@/components/audio/ExplanationPlayer';
 import { PendingToast } from '@/components/audio/PendingToast';
 import { PageView } from '@/components/reader/PageView';
 import { ReaderContext } from '@/components/reader/sections';
+import { LessonEndCard } from '@/components/reader/LessonEndCard';
 import { Bn } from '@/components/ui/Text';
-import { bnNum, colors, MIN_TOUCH, radius, space } from '@/constants/theme';
+import { bnNum, MAX_CONTENT_WIDTH, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { isBookmarked, recordPracticeTap, recordVisit, toggleBookmark } from '@/database/queries';
-import { FONT_SCALES, useSettings } from '@/hooks/useSettings';
+import { CLIP_RATES, CLIP_REPEATS, FONT_SCALES, useSettings, useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
 import { audio } from '@/services/audio';
-import { FIRST_PAGE, LAST_PAGE, PAGE_NUMBERS, getPage, isValidPage } from '@/services/content/pages';
+import { FIRST_PAGE, LAST_PAGE, LESSONS, PAGE_NUMBERS, getPage, isValidPage } from '@/services/content/pages';
 import type { Element } from '@/types/content';
 
 const PREPEND = 3;
@@ -33,7 +34,9 @@ export default function Reader() {
 
   const db = useSQLiteContext();
   const insets = useSafeAreaInsets();
-  const { fontScale, setFontScale, viewMode, setViewMode } = useSettings();
+  const t = useTheme();
+  const styles = useMemo(() => createStyles(t), [t]);
+  const { fontScale, setFontScale, viewMode, setViewMode, clipRate, setClipRate, clipRepeat, setClipRepeat } = useSettings();
 
   // The list starts at the requested page; earlier pages are prepended as the learner scrolls up.
   const [start, setStart] = useState(initial - FIRST_PAGE);
@@ -46,21 +49,24 @@ export default function Reader() {
   const bookmarked = useUserQuery((d) => isBookmarked(d, page.id), false, [page.id]);
 
   // Page changed: stop the previous page's sounds, point the explanation at this page, remember it.
+  // A clip (or "play all") that belongs to the page now on screen keeps going.
   useEffect(() => {
-    audio.stopClip();
+    if (!audio.getState().clip.elementId?.startsWith(`${page.id}.`)) audio.stopClip();
     audio.loadExplanation(page.explanationAudioId);
-    const t = setTimeout(() => recordVisit(db, page.id), 700);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => recordVisit(db, page.id), 700);
+    return () => clearTimeout(timer);
   }, [db, page.id, page.explanationAudioId]);
 
   // Leaving the reader stops all audio.
   useEffect(() => () => audio.pauseAll(), []);
 
-  // Must keep the same identity for the FlatList's lifetime.
-  const onViewableItemsChanged = useCallback(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
+  // Must keep the same identity for the FlatList's lifetime (FlatList throws if it changes).
+  // Held in state, not useCallback: Fast Refresh re-creates memoized callbacks on every edit,
+  // but keeps state. `setCurrent` is stable, so the closure never goes stale.
+  const [onViewableItemsChanged] = useState(() => ({ viewableItems }: { viewableItems: ListViewToken[] }) => {
     const first = viewableItems.find((v) => v.isViewable);
     if (typeof first?.item === 'number') setCurrent(first.item);
-  }, []);
+  });
 
   const scrollToPage = useCallback(
     (n: number, animated = true) => {
@@ -101,9 +107,12 @@ export default function Reader() {
     setStart(Math.max(0, start - PREPEND));
   }, [start]);
 
-  const onTap = useCallback((el: Element) => {
-    recordPracticeTap(db, el.id, el.audioId).catch(() => {});
-  }, [db]);
+  const onTap = useCallback(
+    (el: Element) => {
+      recordPracticeTap(db, el.id, el.audioId).catch(() => {});
+    },
+    [db],
+  );
   const readerCtx = useMemo(() => ({ scale: fontScale, onTap }), [fontScale, onTap]);
 
   const onOpenScan = useCallback((n: number) => {
@@ -118,7 +127,7 @@ export default function Reader() {
   const showScan = viewMode === 'scan';
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+    <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen
         options={{
           title: `পৃষ্ঠা ${bnNum(current)} / ${bnNum(LAST_PAGE)}`,
@@ -150,7 +159,14 @@ export default function Reader() {
           ref={listRef}
           data={data}
           keyExtractor={(n) => String(n)}
-          renderItem={({ item }) => <PageView page={getPage(item)} showScan={showScan} onOpenScan={onOpenScan} />}
+          renderItem={({ item }) => (
+            <View style={styles.column}>
+              <PageView page={getPage(item)} showScan={showScan} onOpenScan={onOpenScan} />
+              {LESSONS.filter((l) => l.endPage === item).map((l) => (
+                <LessonEndCard key={l.id} lesson={l} onGoTo={goTo} />
+              ))}
+            </View>
+          )}
           ItemSeparatorComponent={PageGap}
           contentContainerStyle={{ paddingVertical: space.md }}
           onViewableItemsChanged={onViewableItemsChanged}
@@ -165,8 +181,8 @@ export default function Reader() {
                 accessibilityLabel="আগের পৃষ্ঠাগুলো দেখুন"
                 style={({ pressed }) => [styles.loadEarlier, pressed && { opacity: 0.7 }]}
               >
-                <MaterialCommunityIcons name="chevron-double-up" size={20} color={colors.greenDark} />
-                <Bn size={13.5} bold color={colors.greenDark}>
+                <MaterialCommunityIcons name="chevron-double-up" size={20} color={t.greenDark} />
+                <Bn size={13.5} bold color={t.greenDark}>
                   আগের পৃষ্ঠাগুলো দেখুন
                 </Bn>
               </Pressable>
@@ -190,19 +206,35 @@ export default function Reader() {
       <View style={[styles.bottom, { paddingBottom: insets.bottom }]}>
         <View style={styles.nav}>
           <NavButton icon="chevron-up" label="আগের পৃষ্ঠা" disabled={current <= FIRST_PAGE} onPress={() => goTo(current - 1)} />
+          <AidToggle
+            icon="speedometer-slow"
+            text={`${bnNum(clipRate)}×`}
+            on={clipRate !== 1}
+            label={`উচ্চারণের গতি ${bnNum(clipRate)}× — বদলাতে চাপুন`}
+            onPress={() => setClipRate(CLIP_RATES[(CLIP_RATES.indexOf(clipRate as (typeof CLIP_RATES)[number]) + 1) % CLIP_RATES.length])}
+          />
           <Pressable
             onPress={() => router.push('/contents')}
             accessibilityRole="button"
             accessibilityLabel="সূচিপত্র"
             style={styles.indicator}
           >
-            <Bn size={14} bold color={colors.greenDark}>
+            <Bn size={14} bold color={t.greenDark}>
               পৃষ্ঠা {bnNum(current)} / {bnNum(LAST_PAGE)}
             </Bn>
-            <Bn size={11.5} color={colors.muted}>
+            <Bn size={11.5} color={t.muted}>
               {page.status === 'scan-only' ? 'মূল ছবি' : page.status === 'draft' ? 'ডিজিটাল (খসড়া)' : 'ডিজিটাল'}
             </Bn>
           </Pressable>
+          <AidToggle
+            icon="repeat"
+            text={`${bnNum(clipRepeat)}×`}
+            on={clipRepeat !== 1}
+            label={`প্রতিটি উচ্চারণ ${bnNum(clipRepeat)} বার বাজবে — বদলাতে চাপুন`}
+            onPress={() =>
+              setClipRepeat(CLIP_REPEATS[(CLIP_REPEATS.indexOf(clipRepeat as (typeof CLIP_REPEATS)[number]) + 1) % CLIP_REPEATS.length])
+            }
+          />
           <NavButton icon="chevron-down" label="পরের পৃষ্ঠা" disabled={current >= LAST_PAGE} onPress={() => goTo(current + 1)} />
         </View>
         <ExplanationPlayer printedPage={current} />
@@ -228,9 +260,41 @@ function HeaderIcon({
   onPress: () => void;
   active?: boolean;
 }) {
+  const t = useTheme();
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={6} style={styles.headerIcon}>
-      <MaterialCommunityIcons name={icon} size={24} color={active ? colors.gold : colors.greenDark} />
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={6} style={headerIconStyle}>
+      <MaterialCommunityIcons name={icon} size={24} color={active ? t.gold : t.greenDark} />
+    </Pressable>
+  );
+}
+
+/** Small listening-aid switch in the bottom bar (speed, repeat). Highlighted when not at its default. */
+function AidToggle({
+  icon,
+  text,
+  label,
+  on,
+  onPress,
+}: {
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  text: string;
+  label: string;
+  on: boolean;
+  onPress: () => void;
+}) {
+  const t = useTheme();
+  const styles = useMemo(() => createStyles(t), [t]);
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={({ pressed }) => [styles.aid, on && { backgroundColor: t.greenSoft, borderColor: t.green }, pressed && { opacity: 0.7 }]}
+    >
+      <MaterialCommunityIcons name={icon} size={18} color={on ? t.green : t.muted} />
+      <Bn size={11} bold color={on ? t.green : t.muted}>
+        {text}
+      </Bn>
     </Pressable>
   );
 }
@@ -246,6 +310,8 @@ function NavButton({
   onPress: () => void;
   disabled?: boolean;
 }) {
+  const t = useTheme();
+  const styles = useMemo(() => createStyles(t), [t]);
   return (
     <Pressable
       onPress={onPress}
@@ -255,43 +321,56 @@ function NavButton({
       accessibilityState={{ disabled }}
       style={({ pressed }) => [styles.navBtn, disabled && { opacity: 0.35 }, pressed && { opacity: 0.7 }]}
     >
-      <MaterialCommunityIcons name={icon} size={28} color={colors.white} />
+      <MaterialCommunityIcons name={icon} size={28} color={t.onPrimary} />
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
-  headerActions: { flexDirection: 'row', alignItems: 'center' },
-  loadEarlier: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.xs,
-    alignSelf: 'center',
-    minHeight: MIN_TOUCH,
-    paddingHorizontal: space.md,
-    marginBottom: space.lg,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
-  },
-  headerIcon: { width: 42, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
-  bottom: { backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
-  nav: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: space.md,
-    paddingTop: space.sm,
-  },
-  navBtn: {
-    width: 52,
-    height: MIN_TOUCH,
-    borderRadius: radius.pill,
-    backgroundColor: colors.green,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  indicator: { alignItems: 'center', paddingHorizontal: space.md, minHeight: MIN_TOUCH, justifyContent: 'center' },
-});
+const headerIconStyle = { width: 42, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' } as const;
+
+const createStyles = (t: Palette) =>
+  StyleSheet.create({
+    headerActions: { flexDirection: 'row', alignItems: 'center' },
+    loadEarlier: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: space.xs,
+      alignSelf: 'center',
+      minHeight: MIN_TOUCH,
+      paddingHorizontal: space.md,
+      marginBottom: space.lg,
+      borderRadius: radius.pill,
+      borderWidth: 1,
+      borderColor: t.border,
+      backgroundColor: t.card,
+    },
+    column: { gap: space.lg, width: '100%', maxWidth: MAX_CONTENT_WIDTH + 2 * space.md, alignSelf: 'center' },
+    bottom: { backgroundColor: t.card, borderTopWidth: 1, borderTopColor: t.border },
+    nav: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: space.md,
+      paddingTop: space.sm,
+    },
+    navBtn: {
+      width: 52,
+      height: MIN_TOUCH,
+      borderRadius: radius.pill,
+      backgroundColor: t.green,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    indicator: { flex: 1, alignItems: 'center', paddingHorizontal: space.xs, minHeight: MIN_TOUCH, justifyContent: 'center' },
+    aid: {
+      width: MIN_TOUCH,
+      height: MIN_TOUCH,
+      marginHorizontal: 4,
+      borderRadius: radius.md,
+      borderWidth: 1,
+      borderColor: t.border,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  });

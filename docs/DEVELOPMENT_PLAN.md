@@ -1,4 +1,4 @@
-# Development Plan — Tilawat Qaida
+# Development Plan — As Sirat Tilawat Qaida
 
 ## Phases
 | Phase | Deliverables | Status |
@@ -6,7 +6,7 @@
 | 1. Source analysis | `BOOK_CONTENT_INVENTORY.md`, `PAGE_MAPPING.md`, `AUDIO_REQUIREMENTS.md`, `UNRESOLVED_CONTENT.md`, extraction scripts, page scans | Done (2026-12-15) |
 | 2. Architecture | `APP_ARCHITECTURE.md`, `CONTENT_SCHEMA.md`, this plan | Done (2026-12-15) |
 | 3. UI implementation | Expo app: all 10 screens, reader, Arabic tappables, explanation player, SQLite state; pages 5–10 curated | Done (2026-12-15); device check pending |
-| 4. Audio & interaction | Real recordings dropped in; registry generated; on-device verification of switching and re-tapping | Waiting for recordings |
+| 4. Audio & interaction | Real recordings dropped in; registry generated; on-device verification of switching and re-tapping | Import tooling done 2026-12-15 (`npm run audio:import` + tests); still waiting for real recordings and on-device check |
 | 5. Full digitization | Curate pages 11–54 (one PR per page or lesson); keep this checklist current | All pages 11–54 curated (draft) 2026-12-15; awaiting Qari proofreading and recordings |
 | 6. Testing | Navigation, TOC links, rendering, audio mapping, offline, background, low-end device | Not started |
 | 7. Production | Remove draft markers on verified pages, Android AAB via EAS, content/audio maintenance guide | Not started |

@@ -68,13 +68,16 @@ type Section =
 ## 4. User state (SQLite, `src/database`)
 | Table | Columns | Purpose |
 |---|---|---|
-| `kv` | `key TEXT PK, value TEXT` | settings (font scale, view mode), `last_page` |
+| `kv` | `key TEXT PK, value TEXT` | settings (font scale, view mode, theme, clip speed/repeat, daily goal, onboarded), `last_page` |
 | `page_visits` | `page_id TEXT PK, first_opened_at INT, last_opened_at INT, open_count INT` | progress, recent pages |
-| `bookmarks` | `page_id TEXT PK, created_at INT` | saved pages |
+| `bookmarks` | `page_id TEXT PK, created_at INT, note TEXT` (v2) | saved pages and the learner's label |
 | `lesson_completion` | `lesson_id TEXT PK, completed_at INT` | learner marks a lesson as done |
 | `practice` | `element_id TEXT PK, audio_id TEXT, taps INT, last_at INT` | practice activity |
+| `daily_pages` (v2) | `day TEXT, page_id TEXT, PK(day, page_id)` | distinct pages opened per local day (daily goal, streak) |
+| `daily_quiz` (v2) | `day TEXT PK, answers INT` | listening-quiz answers per local day (streak) |
+| `quiz_stats` (v2) | `audio_id TEXT PK, correct INT, wrong INT, streak INT, last_at INT` | "শুনে চিনুন" results; `streak` ≥ 2 = mastered |
 
-Times are Unix ms. The schema version is kept in `PRAGMA user_version`; `src/database/schema.ts` applies the
+Times are Unix ms; `day` is the learner's local calendar day, `YYYY-MM-DD`. The schema version is kept in `PRAGMA user_version`; `src/database/schema.ts` applies the
 entries of `MIGRATIONS` after the stored version. All writes go through `src/database/queries.ts`. Book content is never stored here.
 
 ## 5. Stable IDs

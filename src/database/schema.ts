@@ -1,5 +1,5 @@
 /**
- * Learner state only (progress, bookmarks, settings). Book content is never stored here.
+ * Learner state only (progress, bookmarks, settings, quiz results, daily activity). Book content is never stored here.
  * Migrations are tracked with PRAGMA user_version.
  */
 import type { SQLiteDatabase } from 'expo-sqlite';
@@ -25,6 +25,23 @@ const MIGRATIONS: string[] = [
     taps INTEGER NOT NULL DEFAULT 0,
     last_at INTEGER NOT NULL
   );
+  `,
+  // v2 — daily activity (goal / streak), listening-quiz results, bookmark notes
+  `
+  CREATE TABLE IF NOT EXISTS daily_pages (
+    day TEXT NOT NULL,
+    page_id TEXT NOT NULL,
+    PRIMARY KEY (day, page_id)
+  );
+  CREATE TABLE IF NOT EXISTS daily_quiz (day TEXT PRIMARY KEY NOT NULL, answers INTEGER NOT NULL DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS quiz_stats (
+    audio_id TEXT PRIMARY KEY NOT NULL,
+    correct INTEGER NOT NULL DEFAULT 0,
+    wrong INTEGER NOT NULL DEFAULT 0,
+    streak INTEGER NOT NULL DEFAULT 0,
+    last_at INTEGER NOT NULL
+  );
+  ALTER TABLE bookmarks ADD COLUMN note TEXT NOT NULL DEFAULT '';
   `,
 ];
 

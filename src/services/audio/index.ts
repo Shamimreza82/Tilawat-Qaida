@@ -27,7 +27,15 @@ export function useAudioState<T>(select: (s: AudioState) => T): T {
   return useSyncExternalStore(audio.subscribe, () => select(audio.getState()));
 }
 
-/** Status of one tappable item: is it the clip playing now, pending, or idle. */
-export function useClipStatus(audioId: AudioId): 'playing' | 'pending' | 'idle' {
-  return useAudioState((s) => (s.clip.id === audioId ? (s.clip.status === 'idle' ? 'idle' : s.clip.status) : 'idle'));
+/**
+ * Status of one tappable item: is it the clip playing now, pending, or idle. When the clip was
+ * started for a specific element, only that element lights up (the same sound may be printed twice).
+ */
+export function useClipStatus(audioId: AudioId, elementId?: string): 'playing' | 'pending' | 'idle' {
+  return useAudioState((s) => {
+    const c = s.clip;
+    if (c.id !== audioId || c.status === 'idle') return 'idle';
+    if (c.elementId && elementId && c.elementId !== elementId) return 'idle';
+    return c.status;
+  });
 }

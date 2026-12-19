@@ -9,9 +9,9 @@ import { ArabicTappable } from '@/components/arabic/ArabicTappable';
 import { PendingToast } from '@/components/audio/PendingToast';
 import { Bn } from '@/components/ui/Text';
 import { Card, Empty, Screen, SectionTitle } from '@/components/ui/kit';
-import { bnNum, colors, MIN_TOUCH, radius, space } from '@/constants/theme';
+import { bnNum, MIN_TOUCH, radius, space } from '@/constants/theme';
 import { recordPracticeTap } from '@/database/queries';
-import { useSettings } from '@/hooks/useSettings';
+import { useSettings, useTheme } from '@/hooks/useSettings';
 import { audio } from '@/services/audio';
 import { getLesson, getPage, isCurated, pagesOfLesson } from '@/services/content/pages';
 import { collectElements } from '@/services/content/walk';
@@ -25,6 +25,7 @@ export default function Practice() {
   const { lesson: lessonId } = useLocalSearchParams<{ lesson: string }>();
   const db = useSQLiteContext();
   const insets = useSafeAreaInsets();
+  const t = useTheme();
   const { fontScale } = useSettings();
   const lesson = getLesson(lessonId);
 
@@ -81,7 +82,7 @@ export default function Practice() {
       <Screen>
         {focus ? (
           <Card style={styles.focusCard}>
-            <Bn size={12.5} color={colors.muted} align="center">
+            <Bn size={12.5} color={t.muted} align="center">
               {bnNum(index + 1)} / {bnNum(all.length)}
             </Bn>
             <View style={styles.focusItem}>
@@ -136,16 +137,22 @@ function RoundBtn({
   onPress: () => void;
   disabled?: boolean;
 }) {
+  const t = useTheme();
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={label}
-      style={({ pressed }) => [styles.round, disabled && { opacity: 0.35 }, pressed && { opacity: 0.75 }]}
+      style={({ pressed }) => [
+        styles.round,
+        { backgroundColor: t.cardAlt, borderColor: t.border },
+        disabled && { opacity: 0.35 },
+        pressed && { opacity: 0.75 },
+      ]}
     >
-      <MaterialCommunityIcons name={icon} size={26} color={colors.green} />
-      <Bn size={11} color={colors.green}>
+      <MaterialCommunityIcons name={icon} size={26} color={t.green} />
+      <Bn size={11} color={t.green}>
         {label}
       </Bn>
     </Pressable>
@@ -163,8 +170,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.cardAlt,
   },
   chips: { flexDirection: 'row-reverse', flexWrap: 'wrap' },
 });
