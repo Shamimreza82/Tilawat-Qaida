@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, View, type ListViewToken } from 'react-native';
+import { FlatList, Platform, Pressable, StyleSheet, View, type ListViewToken } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ExplanationPlayer } from '@/components/audio/ExplanationPlayer';
@@ -19,6 +19,12 @@ import { FIRST_PAGE, LAST_PAGE, PAGE_NUMBERS, getPage, isValidPage } from '@/ser
 import type { Element } from '@/types/content';
 
 const PREPEND = 3;
+
+// Prepending pages while the learner scrolls up relies on `maintainVisibleContentPosition` to keep the
+// current page in place. react-native-web does not implement it: each prepend leaves the list at offset 0,
+// which fires `onStartReached` again, until every page down to the first is loaded and the reader shows
+// page 5 whatever page was asked for. On web, earlier pages load from a button at the top instead.
+const AUTO_PREPEND = Platform.OS !== 'web';
 
 export default function Reader() {
   const params = useLocalSearchParams<{ page: string }>();
@@ -89,6 +95,12 @@ export default function Reader() {
     setStart((s) => Math.max(0, s - PREPEND));
   }, []);
 
+  // Web only: load a few earlier pages and land on the one just above the current first page.
+  const loadEarlier = useCallback(() => {
+    pendingScroll.current = FIRST_PAGE + start - 1;
+    setStart(Math.max(0, start - PREPEND));
+  }, [start]);
+
   const onTap = useCallback((el: Element) => {
     recordPracticeTap(db, el.id, el.audioId).catch(() => {});
   }, [db]);
@@ -144,7 +156,22 @@ export default function Reader() {
           onViewableItemsChanged={onViewableItemsChanged}
           viewabilityConfig={VIEWABILITY}
           maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
-          onStartReached={start > 0 ? onStartReached : undefined}
+          onStartReached={AUTO_PREPEND && start > 0 ? onStartReached : undefined}
+          ListHeaderComponent={
+            !AUTO_PREPEND && start > 0 ? (
+              <Pressable
+                onPress={loadEarlier}
+                accessibilityRole="button"
+                accessibilityLabel="আগের পৃষ্ঠাগুলো দেখুন"
+                style={({ pressed }) => [styles.loadEarlier, pressed && { opacity: 0.7 }]}
+              >
+                <MaterialCommunityIcons name="chevron-double-up" size={20} color={colors.greenDark} />
+                <Bn size={13.5} bold color={colors.greenDark}>
+                  আগের পৃষ্ঠাগুলো দেখুন
+                </Bn>
+              </Pressable>
+            ) : undefined
+          }
           onStartReachedThreshold={1}
           initialNumToRender={2}
           maxToRenderPerBatch={2}
@@ -235,6 +262,20 @@ function NavButton({
 
 const styles = StyleSheet.create({
   headerActions: { flexDirection: 'row', alignItems: 'center' },
+  loadEarlier: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.xs,
+    alignSelf: 'center',
+    minHeight: MIN_TOUCH,
+    paddingHorizontal: space.md,
+    marginBottom: space.lg,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.card,
+  },
   headerIcon: { width: 42, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
   bottom: { backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
   nav: {
