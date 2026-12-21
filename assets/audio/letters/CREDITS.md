@@ -1,46 +1,59 @@
 # Letter clip credits
 
-The 30 letter clips `ar__letter__*.m4a` (printed page 5 alphabet: ا … ي ے) are cut from
-`../lectures/lecture__lesson-01.m4a`: **Qamar Apps**, *Noorani Qaida – Indian Edition, Lesson 01*
-(https://www.youtube.com/@Qamarapps/courses). The source and its permission are recorded in
-`../lectures/CREDITS.md`. The app owner asked for these per-letter cuts on 2026-12-19. That permission
-was given for the full lecture, so confirm with the channel owner that it also covers per-letter clips.
+The 30 letter clips `ar__letter__*.m4a` (printed page 5 alphabet: ا … ي ے) are cut from a new recording
+of the page 5 sheet, `recordings/P005.wav` (48 kHz mono WAV, 2 min 49 s), which the app owner supplied on
+2026-12-20. The reciter's name has not been recorded yet: fill in `recorded_by` in
+`docs/audio/curated-arabic-recording-list.csv`. Not yet approved by the Qari (`approved_by` is empty).
 
-- The recitation comes from a different book (Noorani Qaida, Indian edition), in its own reading style.
-  It has not been checked against the printed *Tilawat Qaida*: `approved_by` stays empty until the
-  Qari/proofreader listens to every clip.
-- Cut points come from an ElevenLabs Scribe transcript (word timestamps) of the source, padded and
-  faded. Re-cut with ffmpeg from `docs/audio/audio-file/audio.mp3`, then convert with `npm run audio:import`.
+- These replace the earlier cuts from the Qamar Apps *Noorani Qaida – Indian Edition, Lesson 01* lecture
+  (`../lectures/lecture__lesson-01.m4a`, 2026-12-19); that lecture itself is still credited in
+  `../lectures/CREDITS.md`.
+- The take was split by loudness at the reciter's pauses (room noise about −48 dB, speech about −11 dB,
+  split at −23 dB), the same method `npm run audio:import -- --take` now uses. Each cut keeps the word's
+  soft ending plus 0.15 s before and 0.2 s after, and never reaches past the middle of a pause. The
+  held letters (madd: ج د ذ س ش ص ض ع غ ق ك ل م ن و) came out 2–4 s and the short ones about 1 s,
+  which confirms the clips are in sheet order.
 
-| audio ID | start (s) | end (s) |
-|---|---|---|
-| ar.letter.alif | 30.46 | 31.36 |
-| ar.letter.ba | 31.56 | 32.60 |
-| ar.letter.ta | 32.84 | 33.80 |
-| ar.letter.tha | 34.00 | 35.06 |
-| ar.letter.jim | 35.36 | 37.65 |
-| ar.letter.hha | 37.76 | 38.63 |
-| ar.letter.kha | 38.84 | 39.82 |
-| ar.letter.dal | 40.48 | 42.72 |
-| ar.letter.dhal | 42.84 | 45.12 |
-| ar.letter.ra | 45.24 | 46.18 |
-| ar.letter.zay | 46.42 | 47.46 |
-| ar.letter.sin | 48.20 | 50.63 |
-| ar.letter.shin | 50.65 | 53.35 |
-| ar.letter.sad | 53.46 | 56.12 |
-| ar.letter.dad | 56.28 | 58.30 |
-| ar.letter.tta | 58.88 | 59.79 |
-| ar.letter.zza | 60.04 | 61.00 |
-| ar.letter.ain | 61.24 | 62.98 |
-| ar.letter.ghain | 63.02 | 65.26 |
-| ar.letter.fa | 65.64 | 66.54 |
-| ar.letter.qaf | 66.78 | 69.58 |
-| ar.letter.kaf | 69.74 | 71.96 |
-| ar.letter.lam | 72.04 | 74.20 |
-| ar.letter.mim | 74.76 | 76.83 |
-| ar.letter.nun | 76.98 | 78.97 |
-| ar.letter.waw | 79.18 | 80.90 |
-| ar.letter.ha | 81.06 | 82.12 |
-| ar.letter.hamza | 82.78 | 83.82 |
-| ar.letter.ya | 84.02 | 85.00 |
-| ar.letter.ya-barree | 85.26 | 86.28 |
+| audio ID | letter | start (s) | end (s) |
+|---|---|---|---|
+| ar.letter.alif | ا | 40.10 | 41.00 |
+| ar.letter.ba | ب | 42.40 | 43.90 |
+| ar.letter.ta | ت | 45.25 | 46.65 |
+| ar.letter.tha | ث | 48.30 | 49.85 |
+| ar.letter.jim | ج | 51.50 | 53.80 |
+| ar.letter.hha | ح | 55.55 | 57.15 |
+| ar.letter.kha | خ | 59.35 | 60.75 |
+| ar.letter.dal | د | 62.85 | 65.30 |
+| ar.letter.dhal | ذ | 66.95 | 69.80 |
+| ar.letter.ra | ر | 71.25 | 72.75 |
+| ar.letter.zay | ز | 74.65 | 76.45 |
+| ar.letter.sin | س | 78.30 | 81.75 |
+| ar.letter.shin | ش | 83.70 | 87.00 |
+| ar.letter.sad | ص | 89.25 | 92.45 |
+| ar.letter.dad | ض | 94.65 | 98.25 |
+| ar.letter.tta | ط | 100.35 | 101.65 |
+| ar.letter.zza | ظ | 103.65 | 105.35 |
+| ar.letter.ain | ع | 108.00 | 111.05 |
+| ar.letter.ghain | غ | 113.35 | 117.25 |
+| ar.letter.fa | ف | 118.90 | 120.85 |
+| ar.letter.qaf | ق | 123.15 | 126.00 |
+| ar.letter.kaf | ك | 129.20 | 131.60 |
+| ar.letter.lam | ل | 134.05 | 137.50 |
+| ar.letter.mim | م | 140.50 | 144.80 |
+| ar.letter.nun | ن | 147.05 | 150.80 |
+| ar.letter.waw | و | 152.15 | 155.45 |
+| ar.letter.ha | ه | 157.20 | 158.80 |
+| ar.letter.hamza | ء | 160.20 | 161.80 |
+| ar.letter.ya | ي | 163.60 | 165.10 |
+| ar.letter.ya-barree | ے | 166.65 | 168.15 |
+
+## Page 20 — hamza seats (2026-12-20)
+
+ؤ أ ئ are the last three items of `recordings/p020.wav` (supplied 2026-12-20), cut the same way. Reciter
+not recorded yet; `approved_by` is empty.
+
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.letter.b8ff4bd5 | ؤ | 20 | `p020.wav` | 470.40 | 472.65 |
+| ar.letter.5326c036 | أ | 20 | `p020.wav` | 473.50 | 474.88 |
+| ar.letter.46e5a9a9 | ئ | 20 | `p020.wav` | 475.10 | 477.20 |

@@ -78,7 +78,10 @@ async function main() {
       '\n};\n',
   );
 
-  // 4. Curated recording list
+  // 4. Curated recording list, in book reading order: pages ascending, then each page's elements in
+  // reading order (collectElements), each clip listed where it first appears. The recording sheets
+  // and `audio:import` (a cut-up take fills pending rows in this order) both rely on it, so the Qari
+  // can read a sheet in book order. content:validate checks it. A Map keeps insertion order.
   const rows = new Map<string, { kind: string; ar: string; pages: Set<number> }>();
   for (const f of pageFiles) {
     const mod = await import(pathToFileURL(path.join(pagesDir, f)).href);
@@ -106,7 +109,7 @@ async function main() {
     }
   }
   const lines = ['audio_id,file_name,folder,kind,arabic_text,pages,status,recorded_by,approved_by'];
-  for (const [id, r] of [...rows].sort((a, b) => Math.min(...a[1].pages) - Math.min(...b[1].pages) || a[0].localeCompare(b[0]))) {
+  for (const [id, r] of rows) {
     const prev = signoff.get(id);
     lines.push(
       [

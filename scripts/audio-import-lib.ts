@@ -71,6 +71,32 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
+/**
+ * Blank `recorded_by` and `approved_by` for audio IDs whose recording was just replaced, so a new take
+ * never inherits the old clip's credit or the Qari's sign-off. Returns the text unchanged if no listed
+ * ID has a sign-off to clear; otherwise re-serializes (BOM kept, LF, quotes only where needed).
+ */
+export function clearSignoff(csvText: string, replaced: ReadonlySet<string>): string {
+  const [header, ...rows] = parseCsv(csvText);
+  if (!header) return csvText;
+  const idI = header.indexOf('audio_id');
+  const cols = ['recorded_by', 'approved_by'].map((c) => header.indexOf(c)).filter((i) => i >= 0);
+  let changed = false;
+  for (const r of rows) {
+    if (!replaced.has((r[idI] ?? '').trim())) continue;
+    for (const i of cols) {
+      if (r[i]) {
+        r[i] = '';
+        changed = true;
+      }
+    }
+  }
+  if (!changed || idI < 0) return csvText;
+  const esc = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+  const bom = csvText.startsWith('\uFEFF') ? '\uFEFF' : '';
+  return bom + [header, ...rows].map((r) => r.map(esc).join(',')).join('\n') + '\n';
+}
+
 /** Folder rule from docs/AUDIO_REQUIREMENTS.md §3. */
 export function folderFor(audioId: string): string {
   if (audioId.startsWith('exp.')) return 'explanations';
@@ -199,45 +225,96 @@ export function planImport(input: PlanInput): { entries: PlanEntry[]; warnings: 
   return { entries, warnings };
 }
 
-export interface SilenceSegment {
+export interface ClipSegment {
   start: number;
   end: number;
   duration: number;
 }
 
+/** RMS level in dBFS of each `frameSec` frame of mono 16-bit samples (silence ≈ -100). */
+export function frameLevels(samples: Int16Array, sampleRate: number, frameSec = 0.05): number[] {
+  const size = Math.max(1, Math.round(sampleRate * frameSec));
+  const out: number[] = [];
+  for (let i = 0; i + size <= samples.length; i += size) {
+    let sum = 0;
+    for (let j = i; j < i + size; j++) sum += samples[j] * samples[j];
+    const rms = Math.sqrt(sum / size);
+    out.push(rms > 0 ? 20 * Math.log10(rms / 32768) : -100);
+  }
+  return out;
+}
+
 /**
- * Turn ffmpeg `silencedetect` stderr into non-silent clip segments.
- * Boundaries sit at silence_start/silence_end; leading/trailing silence is dropped.
+ * Pick the speech/pause threshold from a take's own levels: the room noise is the quietest 10 % of
+ * frames, the speech the loudest 5 %. Speech must be 12 dB above the noise and within 12 dB of the
+ * speech level, so a noisy room (a fan, traffic) does not hide the pauses between items.
  */
-export function segmentsFromSilenceOutput(stderr: string, minClipSeconds = 0.15): SilenceSegment[] {
-  let total: number | undefined;
-  const dm = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(stderr);
-  if (dm) total = Number(dm[1]) * 3600 + Number(dm[2]) * 60 + Number(dm[3]);
+export function autoThreshold(levels: number[]): { floor: number; speech: number; threshold: number } {
+  if (!levels.length) return { floor: -100, speech: -100, threshold: -40 };
+  const sorted = [...levels].sort((a, b) => a - b);
+  const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))];
+  const floor = at(0.1);
+  const speech = at(0.95);
+  return { floor, speech, threshold: Math.max(floor + 12, speech - 12) };
+}
 
-  const events: { kind: 'start' | 'end'; time: number }[] = [];
-  for (const line of stderr.split(/\r?\n/)) {
-    const sm = /silence_start:\s*(-?[\d.]+)/.exec(line);
-    if (sm) events.push({ kind: 'start', time: Math.max(0, Number(sm[1])) });
-    const em = /silence_end:\s*(-?[\d.]+)/.exec(line);
-    if (em) events.push({ kind: 'end', time: Math.max(0, Number(em[1])) });
-  }
+export interface SpeechSplitOptions {
+  frameSec: number;
+  /** Frames louder than this (dB) are speech. */
+  threshold: number;
+  /** Room-noise level (dB); a clip's soft start/end is kept while it stays 10 dB above this. */
+  floor: number;
+  /** A pause must last this long (s) to end an item; shorter pauses stay inside the item. */
+  minGap: number;
+  /** Drop speech shorter than this (s): clicks and taps. */
+  minClip: number;
+  /** Furthest a clip may reach past its speech, in seconds (default 0.5). */
+  maxExtend?: number;
+  padStart?: number;
+  padEnd?: number;
+}
 
-  const raw: { start: number; end: number }[] = [];
-  let cursor = 0;
-  let inSilence = false;
-  for (const ev of events) {
-    if (ev.kind === 'start') {
-      if (!inSilence && ev.time > cursor) raw.push({ start: cursor, end: ev.time });
-      inSilence = true;
-    } else if (inSilence) {
-      inSilence = false;
-      cursor = Math.max(cursor, ev.time);
+/**
+ * Split a take into items by loudness. Speech runs separated by at least `minGap` of quieter sound
+ * are items. Each item then keeps its soft start and tail (still 10 dB above the room noise) plus a
+ * small margin, up to `maxExtend`, and never past the middle of the pause to its neighbour, so a
+ * word's quiet ending is not cut off and no clip takes a piece of the next one.
+ */
+export function speechSegments(levels: number[], o: SpeechSplitOptions): ClipSegment[] {
+  const fr = o.frameSec;
+  const maxExtend = o.maxExtend ?? 0.5;
+  const padStart = o.padStart ?? 0.15;
+  const padEnd = o.padEnd ?? 0.2;
+  const total = levels.length * fr;
+
+  const runs: [number, number][] = []; // [first frame, last frame]
+  let first = -1;
+  let last = -1;
+  for (let i = 0; i < levels.length; i++) {
+    if (levels[i] <= o.threshold) continue;
+    if (first < 0) first = i;
+    else if ((i - last - 1) * fr >= o.minGap - 1e-9) {
+      runs.push([first, last]);
+      first = i;
     }
+    last = i;
   }
-  if (!inSilence && total !== undefined && total > cursor) raw.push({ start: cursor, end: total });
+  if (first >= 0) runs.push([first, last]);
+  const speech = runs
+    .map(([a, b]) => [a * fr, (b + 1) * fr] as const)
+    .filter(([a, b]) => b - a >= o.minClip - 1e-9);
 
-  const round = (n: number) => Math.round(n * 1e6) / 1e6;
-  return raw
-    .map((s) => ({ start: round(s.start), end: round(s.end), duration: round(s.end - s.start) }))
-    .filter((s) => s.duration >= minClipSeconds);
+  const soft = o.floor + 10;
+  const round = (n: number) => Math.round(n * 1000) / 1000;
+  return speech.map(([a, b], k) => {
+    const lo = Math.max(k === 0 ? 0 : (speech[k - 1][1] + a) / 2, a - maxExtend);
+    const hi = Math.min(k === speech.length - 1 ? total : (b + speech[k + 1][0]) / 2, b + maxExtend);
+    let i = Math.round(a / fr);
+    while (i > 0 && (i - 1) * fr >= lo - 1e-9 && levels[i - 1] > soft) i--;
+    let j = Math.round(b / fr);
+    while (j < levels.length && (j + 1) * fr <= hi + 1e-9 && levels[j] > soft) j++;
+    const start = round(Math.max(lo, i * fr - padStart));
+    const end = round(Math.min(hi, j * fr + padEnd));
+    return { start, end, duration: round(end - start) };
+  });
 }

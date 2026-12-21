@@ -12,14 +12,21 @@
  *   --start <n>                      First row to fill, 1-based (default 1)
  *   --limit <n>                      Import at most n rows
  *   --dry-run                        Print the mapping; write nothing
- *   --force                          Overwrite existing .m4a files (default refuses)
- *   --silence <dB>                   Silence threshold for --take (default -40dB)
- *   --min-silence <sec>              Minimum silence gap (default 0.4)
- *   --min-clip <sec>                 Drop cut segments shorter than this (default 0.15)
+ *   --force                          Overwrite existing .m4a files (default refuses) and clear
+ *                                    their recorded_by/approved_by; with --force every row is a
+ *                                    target, so --start counts rows in the whole list
+ *   --silence <dB>                   --take: sound louder than this is speech (default: measured from
+ *                                    the take, 12 dB above its room noise or 12 dB below its speech,
+ *                                    whichever is louder). Raise it (e.g. -18dB) if items run together.
+ *   --min-silence <sec>              --take: a pause this long ends an item (default 0.4). Raise it if
+ *                                    an item has pauses inside it (letter pairs, spelled syllables).
+ *   --min-clip <sec>                 --take: drop sounds shorter than this, e.g. clicks (default 0.15)
  *   --no-build                       Skip running `npm run content:build` afterwards
  *
  * A file whose base name is an audio ID (ar__letter__ba.wav or ar.letter.ba.wav) is matched by ID;
  * all other files (or long-take cuts) fill the remaining pending rows in CSV order.
+ * A take is split by loudness, not by absolute silence, so a room with fan or traffic noise still
+ * splits at the Qari's pauses; each clip keeps its word's soft ending plus a short margin.
  * Requires ffmpeg for WAV→AAC conversion and for --take; dry-run with --dir needs no ffmpeg.
  */
 import { spawnSync } from 'node:child_process';
@@ -27,10 +34,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import {
+  clearSignoff,
   loadRecordingList,
   naturalSort,
   planImport,
-  segmentsFromSilenceOutput,
+  autoThreshold,
+  frameLevels,
+  speechSegments,
   type PlanEntry,
   type RecordingRow,
   type SourceClip,
@@ -52,7 +62,8 @@ interface Args {
   limit?: number;
   dryRun: boolean;
   force: boolean;
-  silence: string;
+  /** dB; undefined = measure from the take. */
+  silence?: number;
   minSilence: number;
   minClip: number;
   build: boolean;
@@ -68,7 +79,6 @@ function parseArgs(argv: string[]): Args {
     start: 1,
     dryRun: false,
     force: false,
-    silence: '-40dB',
     minSilence: 0.4,
     minClip: 0.15,
     build: true,
@@ -98,7 +108,12 @@ function parseArgs(argv: string[]): Args {
     else if (a === '--limit') args.limit = Math.floor(num(a, next()));
     else if (a === '--dry-run') args.dryRun = true;
     else if (a === '--force') args.force = true;
-    else if (a === '--silence') args.silence = next();
+    else if (a === '--silence') {
+      const v = next();
+      const n = Number(v.replace(/\s*db$/i, ''));
+      if (!Number.isFinite(n) || n > 0) throw new Error('--silence needs a level in dB, e.g. -30dB');
+      args.silence = n;
+    }
     else if (a === '--min-silence') args.minSilence = num(a, next());
     else if (a === '--min-clip') args.minClip = num(a, next());
     else if (a === '--no-build') args.build = false;
@@ -148,22 +163,38 @@ function readDirClips(dir: string): SourceClip[] {
   return files.map((p) => ({ path: p, name: path.basename(p) }));
 }
 
+const SPLIT_RATE = 8000; // Hz; plenty to measure loudness
+const FRAME_SEC = 0.05;
+
 function splitTake(take: string, args: Args): SourceClip[] {
   if (!fs.existsSync(take)) throw new Error(`Take not found: ${take}`);
   ensureFfmpeg();
   const r = spawnSync(
     'ffmpeg',
-    ['-hide_banner', '-nostats', '-i', take, '-af', `silencedetect=noise=${args.silence}:d=${args.minSilence}`, '-f', 'null', '-'],
-    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+    ['-hide_banner', '-loglevel', 'error', '-i', take, '-ac', '1', '-ar', String(SPLIT_RATE), '-f', 's16le', '-'],
+    { maxBuffer: 1024 * 1024 * 1024 },
   );
-  const stderr = r.stderr ?? '';
-  if (r.status !== 0) throw new Error(`ffmpeg silencedetect failed (exit ${r.status}):\n${stderr.slice(-2000)}`);
-  const segments = segmentsFromSilenceOutput(stderr, args.minClip);
+  if (r.status !== 0) throw new Error(`ffmpeg could not read ${path.basename(take)} (exit ${r.status}):\n${String(r.stderr).slice(-2000)}`);
+  const pcm = r.stdout as Buffer;
+  const samples = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.length - (pcm.length % 2)));
+  const levels = frameLevels(samples, SPLIT_RATE, FRAME_SEC);
+  const auto = autoThreshold(levels);
+  const threshold = args.silence ?? auto.threshold;
+  const segments = speechSegments(levels, {
+    frameSec: FRAME_SEC,
+    threshold,
+    floor: auto.floor,
+    minGap: args.minSilence,
+    minClip: args.minClip,
+  });
+  const db = (n: number) => `${n.toFixed(1)} dB`;
+  console.log(
+    `${path.basename(take)}: room noise ${db(auto.floor)}, speech ${db(auto.speech)}, ` +
+      `split at ${db(threshold)}${args.silence === undefined ? ' (measured)' : ' (--silence)'}, ` +
+      `pauses ≥ ${args.minSilence}s → ${segments.length} clip(s)`,
+  );
   if (!segments.length) {
-    throw new Error(
-      `No clips found in ${path.basename(take)}. Check the pauses (try --silence -35dB --min-silence 0.3) ` +
-        'or that the take has silence between items.',
-    );
+    throw new Error(`No speech found in ${path.basename(take)}. Is it the right file? Try a lower --silence, e.g. -35dB.`);
   }
   const base = path.basename(take);
   return segments.map((s) => ({
@@ -212,14 +243,26 @@ function main() {
   if (args.take) clips = splitTake(args.take, args);
   else clips = readDirClips(args.dir!);
 
-  const { entries, warnings } = planImport({
-    clips,
-    selectedRows,
-    targetRows,
-    assetsAudioDir: AUDIO_DIR,
-    start: args.start,
-    limit: args.limit,
-  });
+  let plan: ReturnType<typeof planImport>;
+  try {
+    plan = planImport({
+      clips,
+      selectedRows,
+      targetRows,
+      assetsAudioDir: AUDIO_DIR,
+      start: args.start,
+      limit: args.limit,
+    });
+  } catch (e) {
+    if (args.take && e instanceof Error && e.message.startsWith('Too many unnamed clips')) {
+      e.message +=
+        '\nThe take split into more clips than the sheet has items. If items have pauses inside them ' +
+        '(letter pairs, spelled syllables), raise --min-silence above those pauses (e.g. --min-silence 2); ' +
+        'if a click or cough was counted, raise --min-clip or record the sheet again.';
+    }
+    throw e;
+  }
+  const { entries, warnings } = plan;
   for (const w of warnings) console.warn(`warning: ${w}`);
   if (!entries.length) {
     console.log('Nothing to import: no matching pending rows.');
@@ -253,8 +296,18 @@ function main() {
   }
 
   ensureFfmpeg();
+  const replaced = new Set(conflicts.map((e) => e.row.audioId));
   for (const e of entries) convertClip(e, args.force);
   console.log(`Wrote ${entries.length} recording(s) under ${path.relative(ROOT, AUDIO_DIR)}.`);
+  // A replaced clip is a new recording: drop the old one's credit and the Qari's sign-off.
+  if (replaced.size) {
+    for (const csv of [CURATED_CSV, EXPLANATIONS_CSV]) {
+      const text = fs.readFileSync(csv, 'utf8');
+      const next = clearSignoff(text, replaced);
+      if (next !== text) fs.writeFileSync(csv, next);
+    }
+    console.log(`Replaced ${replaced.size} existing recording(s); cleared their recorded_by/approved_by.`);
+  }
 
   if (args.build) {
     runContentBuild();

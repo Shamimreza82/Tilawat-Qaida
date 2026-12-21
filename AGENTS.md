@@ -20,12 +20,13 @@ npm run content:validate     # verify content; required before a content change 
 npm run content:extract      # Python 3: re-extract DOCX → content/_extracted, regenerate analysis docs
 npm run audio:import -- --dir <folder> --dry-run   # preview WAV → m4a import mapping; writes nothing
 npm run audio:import -- --dir <folder>             # import recordings (needs ffmpeg); rebuilds registry
-npm run audio:import -- --take <file.wav> --set curated   # split one long take at silences
+npm run audio:import -- --take <file.wav> --set curated   # split one long take at the pauses (by loudness)
 ```
 
 - Use `npx expo install <pkg>` for Expo/RN dependencies — never `npm install`, since it must resolve SDK-compatible versions.
 - Run `npm run content:build` after adding/removing a file in `content/pages/` or `assets/audio/`, then `npm run content:validate`.
-- `audio:import` requires `ffmpeg` on PATH (not installed on the current dev machine); `--dry-run --dir` works without it. It preserves `recorded_by`/`approved_by` in the curated CSV across `content:build`.
+- `audio:import` requires `ffmpeg` on PATH (installed on the dev machine via winget `Gyan.FFmpeg`); only `--dry-run --dir` works without it. `content:build` preserves `recorded_by`/`approved_by` in the curated CSV, but `audio:import --force` clears them for every clip it replaces (a new take must not inherit the old credit or sign-off).
+- Recording sheets come from `python scripts/build_recording_guide.py` (pending items) or `--full` (every item, with `--force --start <row>` commands for re-recording). Both rely on the curated CSV being in book reading order, which `content:validate` enforces.
 - Run lint, typecheck, and tests before declaring a task done.
 
 ## Content rules (non-negotiable)

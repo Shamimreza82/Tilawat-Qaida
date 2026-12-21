@@ -44,12 +44,15 @@ Or use the import script (requires `ffmpeg` on `PATH`):
 npm run audio:import -- --dir ./recordings --dry-run          # preview mapping, writes nothing
 npm run audio:import -- --dir ./recordings                    # WAVs → AAC .m4a, named by CSV order
 npm run audio:import -- --dir ./recordings --set all          # Arabic + explanations
-npm run audio:import -- --take qari-take.wav --set curated    # split one long take at silences
+npm run audio:import -- --take qari-take.wav --set curated    # split one long take at the pauses (by loudness)
 npm run audio:import -- --take explain.wav --set explanations --start 1 --limit 6
 ```
 
 - Files whose base name already is an audio ID (`ar__letter__ba.wav` or `ar.letter.ba.wav`) are matched
-  directly; other files / take cuts fill pending CSV rows in order.
+  directly; other files / take cuts fill pending CSV rows in order. `content:build` writes
+  `curated-arabic-recording-list.csv` in book reading order (page, then position on the page) and
+  `content:validate` fails if it is not, so a take read in book order lands on the right lines. The
+  recording sheets (`scripts/build_recording_guide.py`) print items in the same order, right to left.
 - Output is always mono AAC `.m4a` at 64 kbps. Existing files are refused unless `--force` is passed.
 - The script runs `npm run content:build` automatically (unless `--no-build`), registering the new files.
 - `content:build` preserves `recorded_by` and `approved_by` columns in the curated list across rebuilds.
@@ -63,7 +66,7 @@ per item, import.
 `scripts/import-audio.ts` (with pure, unit-tested helpers in `scripts/audio-import-lib.ts`) implements
 the WAV → m4a workflow:
 
-- takes a folder of WAVs or one long take split at silences with ffmpeg `silencedetect`;
+- takes a folder of WAVs or one long take split at the pauses by loudness (threshold measured from the take: 12 dB above room noise or 12 dB below speech), keeping each word's soft ending plus a short margin;
 - matches clips by audio ID or in CSV order (with `--start` / `--limit`);
 - converts each clip to AAC `.m4a`, mono, 64 kbps, named and placed under `assets/audio/<folder>/`;
 - regenerates the audio registry via `content:build`.
@@ -85,7 +88,7 @@ Acceptable uses of ElevenLabs:
 | Use | Verdict |
 |---|---|
 | Voice Isolator: clean noise and echo from the real Qari's phone recordings | ✅ Recommended |
-| Speech-to-text to help split a long take | ⚠️ Possible; silence-based ffmpeg splitting is more reliable for single letters |
+| Speech-to-text to help split a long take | ⚠️ Possible; loudness-based pause splitting is more reliable for single letters |
 | Bengali explanation placeholders for development | ⚠️ Breaks the no-TTS rule; must never ship. Only if the rule is changed explicitly |
 | Generating Arabic letters, harakat, words or verses | ❌ No |
 

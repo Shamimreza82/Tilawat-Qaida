@@ -76,3 +76,9 @@
   lecture only; not a page explanation of the printed *Tilawat Qaida*. Source file `docs/audio/audio-file/audio (13).mp3`,
   converted to mono AAC 64 kbps for bundling (`duration 5:51`). 5 per-item clips cut from it; see
   `../makharij/CREDITS.md` and `../exercises/CREDITS.md`.
+
+- `lecture__lesson-11.m4a` — audio from **Qamar Apps**, *Noorani Qaida – Indian Edition, Lesson 14*
+  ("تختی نمبر ۱۴ — راء ساکنہ و مشددہ", heavy and light ر), lesson 11's lecture (ر পড়ার নিয়ম, pp. 43–49).
+  Same permission as lesson 01. Supplementary lesson lecture only; not a page explanation of the printed
+  *Tilawat Qaida*. Source file `docs/audio/audio-file/audio (14).mp3`, converted to mono AAC 64 kbps for
+  bundling (`duration 5:31`). 9 per-item clips for pages 43–44 are cut from it; see `../exercises/CREDITS.md`.

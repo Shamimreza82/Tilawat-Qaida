@@ -8,6 +8,7 @@
  *  4. NO INVENTED TEXT: every Arabic/Bengali string on a curated page occurs in that page's
  *     extracted DOCX text (NFC, whitespace-collapsed).
  *  5. Reports how many clips are recorded vs pending (pending is allowed, never faked).
+ *  6. The curated recording list is in book reading order (the recording sheets and audio:import rely on it).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +23,7 @@ import {
   pageId,
 } from '../src/services/content/pages';
 import { collectElements, collectTexts } from '../src/services/content/walk';
+import { loadRecordingList } from './audio-import-lib';
 
 const ROOT = path.resolve(__dirname, '..');
 const errors: string[] = [];
@@ -54,6 +56,7 @@ for (const n of PAGE_NUMBERS) lessonIdForPage(n); // throws if a page has no les
 // 3 + 4. Curated pages
 const allIds = new Set<string>();
 const audioIds = new Set<string>();
+const readingOrder: string[] = []; // curated clip IDs where each first appears in the book
 for (const n of curatedPageNumbers()) {
   const page = getPage(n);
   if (page.lessonId !== lessonIdForPage(n)) fail(`${page.id}: lessonId ${page.lessonId} ≠ ${lessonIdForPage(n)}`);
@@ -75,6 +78,7 @@ for (const n of curatedPageNumbers()) {
     allIds.add(e.id);
     if (e.ar !== nfc(e.ar)) fail(`${e.id}: text not NFC`);
     if (audioIdFor(e.ar, e.kind) !== e.audioId) fail(`${e.id}: audioId does not match its text`);
+    if (!audioIds.has(e.audioId)) readingOrder.push(e.audioId);
     audioIds.add(e.audioId);
   }
 
@@ -92,6 +96,19 @@ const registry = fs.existsSync(registryFile) ? fs.readFileSync(registryFile, 'ut
 const recorded = [...audioIds].filter((id) => registry.includes(`'${id}':`));
 if (recorded.length < audioIds.size) {
   warn.push(`${audioIds.size - recorded.length} of ${audioIds.size} clips for curated pages are pending (no recording yet).`);
+}
+
+// 6. Recording list order. A cut-up take fills pending rows in list order and the sheets are printed in
+// it, so it must follow the book or a Qari reading in book order lands clips on the wrong lines.
+const curatedCsv = path.join(ROOT, 'docs', 'audio', 'curated-arabic-recording-list.csv');
+const listed = loadRecordingList(fs.readFileSync(curatedCsv, 'utf8')).map((r) => r.audioId);
+const firstOff = listed.findIndex((id, i) => id !== readingOrder[i]);
+if (firstOff >= 0 || listed.length !== readingOrder.length) {
+  const i = firstOff >= 0 ? firstOff : Math.min(listed.length, readingOrder.length);
+  fail(
+    `curated-arabic-recording-list.csv is not in book reading order (row ${i + 1}: ` +
+      `${listed[i] ?? 'end of list'}, expected ${readingOrder[i] ?? 'end of list'}); run npm run content:build`,
+  );
 }
 
 console.log(`pages: ${PAGE_NUMBERS.length}, curated: ${curatedPageNumbers().join(', ')}, elements: ${allIds.size}, clips: ${audioIds.size}`);
