@@ -51,3 +51,7 @@ content/_extracted/scans/
 
 # EAS upload only: source material is not needed to build the app
 docs/Sourch docs/
+
+# raw source audio (large; not used by the app); .easignore replaces .gitignore for EAS uploads
+/recordings/
+/docs/audio/audio-file/
