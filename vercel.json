@@ -7,7 +7,9 @@
     { "source": "/reader/:page", "destination": "/reader/[page]" },
     { "source": "/scan/:page", "destination": "/scan/[page]" },
     { "source": "/lessons/:id", "destination": "/lessons/[id]" },
-    { "source": "/practice/:lesson", "destination": "/practice/[lesson]" }
+    { "source": "/practice/:lesson", "destination": "/practice/[lesson]" },
+    { "source": "/quiz/:lesson", "destination": "/quiz/[lesson]" },
+    { "source": "/cover/:side", "destination": "/cover/[side]" }
   ],
   "headers": [
     {
