@@ -4,6 +4,7 @@ import { Platform, Pressable, StyleSheet, Vibration, View, type StyleProp, type 
 import { Ar, Bn } from '@/components/ui/Text';
 import { MIN_TOUCH, radius } from '@/constants/theme';
 import { useSettings, useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 import { audio, useAudioState, useClipStatus } from '@/services/audio';
 import type { Element } from '@/types/content';
 
@@ -24,6 +25,7 @@ function ArabicTappableBase({ el, size, variant = 'cell', style, onTap }: Props)
   const status = useClipStatus(el.audioId, el.id);
   const available = audio.isAvailable(el.audioId);
   const t = useTheme();
+  const tr = useT();
   const { haptic, autoPlay } = useSettings();
 
   // The tap number while this item's missing recording was just asked for (0 otherwise); the inline
@@ -56,7 +58,7 @@ function ArabicTappableBase({ el, size, variant = 'cell', style, onTap }: Props)
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={el.ar}
-      accessibilityHint={available ? 'উচ্চারণ শুনুন' : 'এই উচ্চারণের অডিও এখনো যোগ করা হয়নি'}
+      accessibilityHint={available ? tr.audio.listen : tr.audio.notRecorded}
       android_ripple={{ color: t.goldSoft, borderless: false }}
       style={({ pressed }) => [
         variant === 'cell' ? styles.cell : styles.inline,
@@ -80,7 +82,7 @@ function ArabicTappableBase({ el, size, variant = 'cell', style, onTap }: Props)
           accessibilityLiveRegion="polite"
         >
           <Bn size={9.5} color={t.bg} align="center" numberOfLines={1}>
-            অডিও বাকি
+            {tr.audio.pendingTag}
           </Bn>
         </View>
       ) : null}

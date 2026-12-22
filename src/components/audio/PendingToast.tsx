@@ -3,10 +3,12 @@ import { StyleSheet, View } from 'react-native';
 
 import { Bn } from '@/components/ui/Text';
 import { colors, radius, space } from '@/constants/theme';
+import { useT } from '@/i18n';
 import { useAudioState } from '@/services/audio';
 
 /** Shown briefly when the learner taps an item whose recording does not exist yet. */
 export function PendingToast({ bottom = 90 }: { bottom?: number }) {
+  const tr = useT();
   const status = useAudioState((s) => s.clip.status);
   const tap = useAudioState((s) => s.clip.tap);
   const [hiddenTap, setHiddenTap] = useState(0);
@@ -22,7 +24,7 @@ export function PendingToast({ bottom = 90 }: { bottom?: number }) {
     <View pointerEvents="none" style={[styles.wrap, { bottom }]}>
       <View style={styles.toast} accessibilityLiveRegion="polite">
         <Bn size={13.5} color={colors.white}>
-          এই উচ্চারণের অডিও এখনো যোগ করা হয়নি
+          {tr.audio.notRecorded}
         </Bn>
       </View>
     </View>

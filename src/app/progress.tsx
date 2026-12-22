@@ -7,7 +7,7 @@ import { Alert, Pressable, Share, StyleSheet, View } from 'react-native';
 import { ArabicTappable } from '@/components/arabic/ArabicTappable';
 import { Bn } from '@/components/ui/Text';
 import { Button, Card, Empty, ProgressBar, Row, Screen, SectionTitle } from '@/components/ui/kit';
-import { bnNum, MIN_TOUCH, space } from '@/constants/theme';
+import { MIN_TOUCH, space } from '@/constants/theme';
 import {
   getCompletedLessons,
   getDailyActivity,
@@ -23,6 +23,7 @@ import {
 } from '@/database/queries';
 import { useSettings, useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
+import { useT } from '@/i18n';
 import {
   LESSONS,
   PAGE_COUNT,
@@ -39,11 +40,6 @@ import { collectElements } from '@/services/content/walk';
 import { computeStreak } from '@/services/progress/daily';
 import { quizPool } from '@/services/practice/quiz';
 import type { Element, LessonId } from '@/types/content';
-
-const fmtDate = (ms: number) => {
-  const d = new Date(ms);
-  return bnNum(`${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`);
-};
 
 interface ItemRef {
   el: Element;
@@ -64,6 +60,7 @@ function itemsOfLesson(lessonId: LessonId): ItemRef[] {
 export default function Progress() {
   const db = useSQLiteContext();
   const t = useTheme();
+  const tr = useT();
   const { fontScale } = useSettings();
   const visited = useUserQuery(getVisitedPageIds, new Set());
   const completed = useUserQuery(getCompletedLessons, new Set());
@@ -117,11 +114,11 @@ export default function Progress() {
   /** Plain-text summary, shared through the phone's own share sheet (nothing is uploaded by the app). */
   const share = () => {
     const lines = [
-      'আস-সিরাত তিলাওয়াত কায়দা — আমার অগ্রগতি',
-      `পড়া পৃষ্ঠা: ${bnNum(visited.size)} / ${bnNum(PAGE_COUNT)}`,
-      `সম্পন্ন পাঠ: ${bnNum(completed.size)} / ${bnNum(LESSONS.length)}`,
-      `শুনে চেনা আয়ত্ত: ${bnNum(masteredTotal)}টি হরফ/শব্দ`,
-      `টানা পড়ার দিন: ${bnNum(streak)}`,
+      tr.progress.shareTitle,
+      `${tr.common.pagesRead}: ${tr.common.num(visited.size)} / ${tr.common.num(PAGE_COUNT)}`,
+      `${tr.common.lessonsDone}: ${tr.common.num(completed.size)} / ${tr.common.num(LESSONS.length)}`,
+      tr.progress.shareMastered(masteredTotal),
+      `${tr.progress.streakDays}: ${tr.common.num(streak)}`,
       ...LESSONS.filter((l) => completed.has(l.id)).map((l) => `✓ ${l.label}`),
     ];
     Share.share({ message: lines.join('\n') }).catch(() => {});
@@ -132,25 +129,25 @@ export default function Progress() {
   };
 
   const confirmReset = () =>
-    Alert.alert('অগ্রগতি মুছবেন?', 'পড়া পৃষ্ঠা, সম্পন্ন পাঠ ও অনুশীলনের হিসাব মুছে যাবে। বুকমার্ক থাকবে।', [
-      { text: 'না', style: 'cancel' },
-      { text: 'মুছুন', style: 'destructive', onPress: () => resetProgress(db) },
+    Alert.alert(tr.progress.resetTitle, tr.progress.resetBody, [
+      { text: tr.progress.resetNo, style: 'cancel' },
+      { text: tr.progress.resetYes, style: 'destructive', onPress: () => resetProgress(db) },
     ]);
 
   return (
     <Screen>
       <Card>
-        <Stat label="পড়া পৃষ্ঠা" value={`${bnNum(visited.size)} / ${bnNum(PAGE_COUNT)}`} />
+        <Stat label={tr.common.pagesRead} value={`${tr.common.num(visited.size)} / ${tr.common.num(PAGE_COUNT)}`} />
         <ProgressBar value={visited.size / PAGE_COUNT} />
-        <Stat label="সম্পন্ন পাঠ" value={`${bnNum(completed.size)} / ${bnNum(LESSONS.length)}`} />
+        <Stat label={tr.common.lessonsDone} value={`${tr.common.num(completed.size)} / ${tr.common.num(LESSONS.length)}`} />
         <ProgressBar value={completed.size / LESSONS.length} />
-        <Stat label="অনুশীলনে শোনা হরফ/শব্দ" value={`${bnNum(practice.items)} (মোট ${bnNum(practice.taps)} বার)`} />
-        <Stat label="শুনে চেনা আয়ত্ত" value={`${bnNum(masteredTotal)}টি`} />
-        <Stat label="টানা পড়ার দিন" value={`${bnNum(streak)} দিন`} />
+        <Stat label={tr.progress.practised} value={tr.progress.practisedValue(practice.items, practice.taps)} />
+        <Stat label={tr.practice.mastered} value={tr.progress.items(masteredTotal)} />
+        <Stat label={tr.progress.streakDays} value={tr.progress.days(streak)} />
       </Card>
-      <Button label="অগ্রগতি শেয়ার করুন" icon="share-variant-outline" variant="ghost" onPress={share} />
+      <Button label={tr.progress.share} icon="share-variant-outline" variant="ghost" onPress={share} />
 
-      <SectionTitle>পাঠভিত্তিক</SectionTitle>
+      <SectionTitle>{tr.progress.byLesson}</SectionTitle>
       {LESSONS.map((l) => {
         const pages = pagesOfLesson(l.id);
         const seen = pages.filter((p) => visited.has(pageId(p))).length;
@@ -166,7 +163,7 @@ export default function Progress() {
                 {completed.has(l.id) ? <MaterialCommunityIcons name="check-circle" size={16} color={t.green} /> : null}
               </View>
               <Bn size={12.5} color={t.muted}>
-                {bnNum(seen)}/{bnNum(pages.length)}
+                {tr.common.num(seen)}/{tr.common.num(pages.length)}
               </Bn>
             </View>
             <ProgressBar value={pages.length ? seen / pages.length : 0} />
@@ -174,10 +171,10 @@ export default function Progress() {
               <>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Bn size={12} color={t.muted}>
-                    অনুশীলন আয়ত্ত
+                    {tr.progress.practiceMastered}
                   </Bn>
                   <Bn size={12} color={t.muted}>
-                    {bnNum(practiced)}/{bnNum(items.length)}
+                    {tr.common.num(practiced)}/{tr.common.num(items.length)}
                   </Bn>
                 </View>
                 <ProgressBar value={practiced / items.length} color={t.green} />
@@ -187,10 +184,10 @@ export default function Progress() {
               <>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Bn size={12} color={t.muted}>
-                    শুনে চেনা আয়ত্ত
+                    {tr.practice.mastered}
                   </Bn>
                   <Bn size={12} color={t.muted}>
-                    {bnNum(mastered)}/{bnNum(pool.length)}
+                    {tr.common.num(mastered)}/{tr.common.num(pool.length)}
                   </Bn>
                 </View>
                 <ProgressBar value={mastered / pool.length} color={t.greenDark} />
@@ -200,12 +197,12 @@ export default function Progress() {
         );
       })}
 
-      <SectionTitle>দুর্বল অংশ</SectionTitle>
+      <SectionTitle>{tr.progress.weak}</SectionTitle>
       <Bn size={12.5} color={t.muted}>
-        যে হরফ/শব্দগুলো সবচেয়ে কম অনুশীলন হয়েছে — চেপে শুনুন, তারপর পৃষ্ঠায় গিয়ে আবার পড়ুন।
+        {tr.progress.weakIntro}
       </Bn>
       {weak.length === 0 ? (
-        <Empty icon="gesture-tap" text="কিছু পৃষ্ঠা পড়া বা অনুশীলন শুরু করলে দুর্বল অংশ এখানে দেখা যাবে।" />
+        <Empty icon="gesture-tap" text={tr.progress.weakEmpty} />
       ) : (
         <Card style={{ gap: space.md }}>
           {weak.map((it) => (
@@ -213,16 +210,16 @@ export default function Progress() {
               <ArabicTappable el={it.el} size={Math.round(26 * fontScale)} variant="inline" onTap={onTap} />
               <View style={{ flex: 1, gap: 2 }}>
                 <Bn size={12.5} bold>
-                  পৃষ্ঠা {bnNum(it.page)}
+                  {tr.common.page(it.page)}
                 </Bn>
                 <Bn size={11.5} color={t.muted}>
-                  {it.count > 0 ? `${bnNum(it.count)} বার অনুশীলন` : 'এখনো অনুশীলন হয়নি'}
+                  {it.count > 0 ? tr.progress.practisedTimes(it.count) : tr.progress.notPractised}
                 </Bn>
               </View>
               <Pressable
                 onPress={() => router.push({ pathname: '/reader/[page]', params: { page: String(it.page) } })}
                 accessibilityRole="button"
-                accessibilityLabel={`পৃষ্ঠা ${bnNum(it.page)} খুলুন`}
+                accessibilityLabel={tr.common.openPage(it.page)}
                 hitSlop={6}
                 style={styles.openPage}
               >
@@ -233,9 +230,9 @@ export default function Progress() {
         </Card>
       )}
 
-      <SectionTitle>সাম্প্রতিক পৃষ্ঠা</SectionTitle>
+      <SectionTitle>{tr.progress.recent}</SectionTitle>
       {recent.length === 0 ? (
-        <Empty icon="history" text="এখনো কোনো পৃষ্ঠা পড়া হয়নি।" />
+        <Empty icon="history" text={tr.progress.recentEmpty} />
       ) : (
         recent.map((r) => {
           const n = printedFromId(r.page_id);
@@ -243,15 +240,15 @@ export default function Progress() {
             <Row
               key={r.page_id}
               icon="history"
-              title={`পৃষ্ঠা ${bnNum(n)}`}
-              subtitle={`${getLesson(getPage(n).lessonId)?.label ?? ''} • ${fmtDate(r.last_opened_at)}`}
+              title={tr.common.page(n)}
+              subtitle={`${getLesson(getPage(n).lessonId)?.label ?? ''} • ${tr.common.date(r.last_opened_at)}`}
               onPress={() => router.push({ pathname: '/reader/[page]', params: { page: String(n) } })}
             />
           );
         })
       )}
 
-      <Button label="অগ্রগতি মুছে ফেলুন" icon="restore" variant="ghost" onPress={confirmReset} />
+      <Button label={tr.progress.reset} icon="restore" variant="ghost" onPress={confirmReset} />
     </Screen>
   );
 }

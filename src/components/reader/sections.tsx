@@ -5,6 +5,7 @@ import { ArabicTappable } from '@/components/arabic/ArabicTappable';
 import { Ar, Bn } from '@/components/ui/Text';
 import { arabicSize, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 import type {
   Element,
   GridSection,
@@ -134,6 +135,7 @@ function chunk<T>(items: T[], lengths: number[]): T[][] {
 function GridView({ s }: { s: GridSection }) {
   const { scale, onTap } = useReader();
   const t = useTheme();
+  const tr = useT();
   const styles = useThemedStyles();
   const rows = chunk(
     s.cells,
@@ -179,7 +181,7 @@ function GridView({ s }: { s: GridSection }) {
       {s.caption ? <Bn size={14 * scale} color={t.inkSoft} align="center">{s.caption}</Bn> : null}
       {scroll ? (
         <Bn size={12} color={t.muted} align="center">
-          ← পাশে সরিয়ে পুরোটা দেখুন
+          {tr.reader.scrollSideways}
         </Bn>
       ) : null}
     </View>

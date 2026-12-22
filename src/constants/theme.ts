@@ -122,8 +122,3 @@ export const MAX_CONTENT_WIDTH = 760;
 
 /** Minimum touch target (Material guideline, dp). */
 export const MIN_TOUCH = 48;
-
-const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
-export const bnNum = (n: number | string) => String(n).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
-/** Converts Bengali digits in user input back to ASCII digits. */
-export const enNum = (s: string) => s.replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));

@@ -10,6 +10,7 @@ import { radius, space, type Palette } from '@/constants/theme';
 import { getCompletedLessons, setLessonCompleted } from '@/database/queries';
 import { useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
+import { useT } from '@/i18n';
 import { hasAudio } from '@/services/content/assets';
 import { lessonItems } from '@/services/content/items';
 import { LAST_PAGE, LESSONS } from '@/services/content/pages';
@@ -23,6 +24,7 @@ import type { Lesson } from '@/types/content';
 export function LessonEndCard({ lesson, onGoTo }: { lesson: Lesson; onGoTo: (page: number) => void }) {
   const db = useSQLiteContext();
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const completed = useUserQuery(getCompletedLessons, new Set<string>());
   const done = completed.has(lesson.id);
@@ -42,17 +44,17 @@ export function LessonEndCard({ lesson, onGoTo }: { lesson: Lesson; onGoTo: (pag
         <MaterialCommunityIcons name={done ? 'check-decagram' : 'flag-checkered'} size={26} color={done ? t.green : t.gold} />
         <View style={{ flex: 1 }}>
           <Bn size={15.5} bold>
-            {lesson.label} — শেষ পৃষ্ঠা
+            {tr.lessonEnd.lastPage(lesson.label)}
           </Bn>
           <Bn size={12.5} color={t.muted}>
-            {done ? 'এই পাঠ সম্পন্ন হিসেবে চিহ্নিত আছে।' : 'ভালোভাবে পড়া হলে পাঠটি সম্পন্ন হিসেবে চিহ্নিত করুন।'}
+            {done ? tr.lessonEnd.isDone : tr.lessonEnd.notDone}
           </Bn>
         </View>
       </View>
 
       {next && target ? (
         <Button
-          label={`পরের পাঠে যান — ${next.label}`}
+          label={tr.lessonEnd.next(next.label)}
           icon="arrow-right"
           onPress={() => {
             complete();
@@ -62,10 +64,10 @@ export function LessonEndCard({ lesson, onGoTo }: { lesson: Lesson; onGoTo: (pag
       ) : (
         <>
           <Bn size={14} bold color={t.green} align="center">
-            আলহামদুলিল্লাহ! বইয়ের সব পাঠ শেষ।
+            {tr.lessonEnd.allDone}
           </Bn>
           <Button
-            label="হোমে ফিরে যান"
+            label={tr.common.backHome}
             icon="home-outline"
             onPress={() => {
               complete();
@@ -74,10 +76,10 @@ export function LessonEndCard({ lesson, onGoTo }: { lesson: Lesson; onGoTo: (pag
           />
         </>
       )}
-      {!done ? <Button label="সম্পন্ন হিসেবে চিহ্নিত করুন" icon="check-circle-outline" variant="ghost" onPress={complete} /> : null}
+      {!done ? <Button label={tr.lessonEnd.markDone} icon="check-circle-outline" variant="ghost" onPress={complete} /> : null}
       {quiz ? (
         <Button
-          label="এই পাঠের শুনে চিনুন কুইজ"
+          label={tr.lessonEnd.quiz}
           icon="ear-hearing"
           variant="ghost"
           onPress={() => router.push({ pathname: '/quiz/[lesson]', params: { lesson: lesson.id } })}

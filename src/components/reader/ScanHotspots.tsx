@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ReaderContext } from '@/components/reader/sections';
 import { useSettings, useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 import { audio, useClipStatus } from '@/services/audio';
 import { hotspotsFor, type Hotspot } from '@/services/content/hotspots';
 import { collectElements } from '@/services/content/walk';
@@ -27,6 +28,7 @@ export function ScanHotspots({ page }: { page: BookPage }) {
 
 const Spot = memo(function Spot({ spot, el }: { spot: Hotspot; el: Element }) {
   const t = useTheme();
+  const tr = useT();
   const { autoPlay } = useSettings();
   const { onTap } = useContext(ReaderContext);
   const status = useClipStatus(el.audioId, el.id);
@@ -39,7 +41,7 @@ const Spot = memo(function Spot({ spot, el }: { spot: Hotspot; el: Element }) {
       }}
       accessibilityRole="button"
       accessibilityLabel={el.ar}
-      accessibilityHint={available ? 'উচ্চারণ শুনুন' : 'এই উচ্চারণের অডিও এখনো যোগ করা হয়নি'}
+      accessibilityHint={available ? tr.audio.listen : tr.audio.notRecorded}
       style={({ pressed }) => [
         styles.spot,
         { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` },

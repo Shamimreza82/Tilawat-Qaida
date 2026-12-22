@@ -5,13 +5,16 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Ar, Bn } from '@/components/ui/Text';
 import { Empty, Row, Screen } from '@/components/ui/kit';
-import { bnNum, enNum, fonts, MIN_TOUCH, radius, space } from '@/constants/theme';
+import { fonts, MIN_TOUCH, radius, space } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
+import { enNum } from '@/i18n/format';
 import { FIRST_PAGE, LAST_PAGE, LESSONS, isValidPage } from '@/services/content/pages';
 
 /** Table of contents: search lessons, jump to a page number, or open a lesson at its start page. */
 export default function Contents() {
   const t = useTheme();
+  const tr = useT();
   const [query, setQuery] = useState('');
 
   const trimmed = query.trim();
@@ -38,17 +41,17 @@ export default function Contents() {
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="পাঠ খুঁজুন বা পৃষ্ঠা নম্বর লিখুন"
+          placeholder={tr.contents.search}
           placeholderTextColor={t.muted}
           style={[styles.input, { color: t.ink, fontFamily: fonts.bengali }]}
           returnKeyType="search"
-          accessibilityLabel="পাঠ খুঁজুন বা পৃষ্ঠা নম্বর লিখুন"
+          accessibilityLabel={tr.contents.search}
         />
         {query ? (
           <Pressable
             onPress={() => setQuery('')}
             accessibilityRole="button"
-            accessibilityLabel="খোঁজা মুছুন"
+            accessibilityLabel={tr.contents.clear}
             hitSlop={8}
             style={styles.clearBtn}
           >
@@ -60,25 +63,25 @@ export default function Contents() {
       {pageValid ? (
         <Row
           icon="page-next-outline"
-          title={`পৃষ্ঠা ${bnNum(pageCandidate)}-এ যান`}
-          subtitle={`বইয়ে মোট পৃষ্ঠা ${bnNum(FIRST_PAGE)}–${bnNum(LAST_PAGE)}`}
-          accessibilityLabel={`পৃষ্ঠা ${bnNum(pageCandidate)}-এ যান`}
+          title={tr.contents.goToPage(pageCandidate)}
+          subtitle={tr.contents.bookPages(FIRST_PAGE, LAST_PAGE)}
+          accessibilityLabel={tr.contents.goToPage(pageCandidate)}
           onPress={() => router.push({ pathname: '/reader/[page]', params: { page: String(pageCandidate) } })}
         />
       ) : pageCandidate !== null ? (
         <Bn size={13} color={t.danger}>
-          পৃষ্ঠা {bnNum(pageCandidate)} পাওয়া যায়নি — বইয়ে পৃষ্ঠা আছে {bnNum(FIRST_PAGE)} থেকে {bnNum(LAST_PAGE)} পর্যন্ত।
+          {tr.contents.pageNotFound(pageCandidate, FIRST_PAGE, LAST_PAGE)}
         </Bn>
       ) : null}
 
       {pageCandidate !== null ? null : filtered.length === 0 ? (
-        <Empty icon="book-search-outline" text={`“${trimmed}” লিখে কোনো পাঠ পাওয়া যায়নি।`} />
+        <Empty icon="book-search-outline" text={tr.contents.noLesson(trimmed)} />
       ) : (
         filtered.map((l) => (
           <Row
             key={l.id}
             onPress={() => router.push({ pathname: '/reader/[page]', params: { page: String(l.startPage) } })}
-            accessibilityLabel={`${l.label}, পৃষ্ঠা ${bnNum(l.startPage)}`}
+            accessibilityLabel={tr.contents.lessonLabel(l.label, l.startPage)}
             title={
               <View style={styles.titleRow}>
                 <Bn size={15.5} bold style={{ flexShrink: 1 }}>
@@ -99,8 +102,8 @@ export default function Contents() {
             right={
               <View style={[styles.pageBadge, { backgroundColor: t.greenSoft }]}>
                 <Bn size={13} bold color={t.green}>
-                  {bnNum(l.startPage)}
-                  {l.endPage !== l.startPage ? `–${bnNum(l.endPage)}` : ''}
+                  {tr.common.num(l.startPage)}
+                  {l.endPage !== l.startPage ? `–${tr.common.num(l.endPage)}` : ''}
                 </Bn>
               </View>
             }

@@ -4,16 +4,18 @@ import { View } from 'react-native';
 
 import { Ar, Bn } from '@/components/ui/Text';
 import { ProgressBar, Row, Screen } from '@/components/ui/kit';
-import { bnNum, space } from '@/constants/theme';
+import { space } from '@/constants/theme';
 import { getCompletedLessons, getVisitedPageIds } from '@/database/queries';
 import { useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
+import { useT } from '@/i18n';
 import { hasAudio } from '@/services/content/assets';
 import { pendingForPages } from '@/services/content/items';
 import { LESSONS, pageId, pagesOfLesson } from '@/services/content/pages';
 
 export default function Lessons() {
   const t = useTheme();
+  const tr = useT();
   const visited = useUserQuery(getVisitedPageIds, new Set());
   const completed = useUserQuery(getCompletedLessons, new Set());
 
@@ -44,13 +46,12 @@ export default function Lessons() {
                   </Ar>
                 ) : null}
                 <Bn size={12.5} color={t.muted}>
-                  পৃষ্ঠা {bnNum(l.startPage)}
-                  {l.endPage !== l.startPage ? `–${bnNum(l.endPage)}` : ''} • পড়া হয়েছে {bnNum(seen)}/{bnNum(pages.length)}
+                  {tr.common.pageRange(l.startPage, l.endPage)} • {tr.lessons.seen(seen, pages.length)}
                 </Bn>
                 <ProgressBar value={pages.length ? seen / pages.length : 0} />
                 {pending > 0 ? (
                   <Bn size={11.5} color={t.muted}>
-                    {bnNum(pending)}টি উচ্চারণের অডিও বাকি
+                    {tr.common.clipsPending(pending)}
                   </Bn>
                 ) : null}
               </View>

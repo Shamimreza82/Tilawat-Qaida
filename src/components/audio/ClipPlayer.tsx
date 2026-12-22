@@ -6,8 +6,9 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 
 import { mmss } from '@/components/audio/ExplanationPlayer';
 import { Bn } from '@/components/ui/Text';
-import { bnNum, MAX_CONTENT_WIDTH, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
+import { MAX_CONTENT_WIDTH, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { CLIP_RATES, CLIP_REPEATS, useSettings, useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 import { audio, useAudioState } from '@/services/audio';
 import { getPage, printedFromId } from '@/services/content/pages';
 import { collectElements } from '@/services/content/walk';
@@ -27,6 +28,7 @@ const nextOf = <T,>(options: readonly T[], value: T) => options[(options.indexOf
 /** Full player for the Arabic item being played: seek bar, stop, previous/next, speed and repeat. */
 export function ClipPlayer({ onShrink, onStop }: { onShrink: () => void; onStop: () => void }) {
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const { clipRate, setClipRate, clipRepeat, setClipRepeat } = useSettings();
   const active = useClipActive();
@@ -51,7 +53,7 @@ export function ClipPlayer({ onShrink, onStop }: { onShrink: () => void; onStop:
           <Pressable
             onPress={onShrink}
             accessibilityRole="button"
-            accessibilityLabel="প্লেয়ার ছোট করুন"
+            accessibilityLabel={tr.audio.shrink}
             hitSlop={{ top: 6, bottom: 6 }}
             style={styles.handle}
           >
@@ -63,29 +65,29 @@ export function ClipPlayer({ onShrink, onStop }: { onShrink: () => void; onStop:
       <SeekBar />
 
       <View style={styles.controls}>
-        <Control icon="stop-circle-outline" label="বন্ধ করুন" onPress={onStop} />
-        <Control icon="skip-previous-outline" label="আগের উচ্চারণ" disabled={!hasPrev} onPress={() => audio.skipClip(-1, items)} />
+        <Control icon="stop-circle-outline" label={tr.common.close} onPress={onStop} />
+        <Control icon="skip-previous-outline" label={tr.audio.previous} disabled={!hasPrev} onPress={() => audio.skipClip(-1, items)} />
         <Control
           icon={active ? 'pause' : 'play-outline'}
           size={40}
-          label={active ? 'থামান' : 'শুনুন'}
+          label={active ? tr.audio.pause : tr.audio.play}
           onPress={() => audio.toggleClip()}
         />
-        <Control icon="skip-next-outline" label="পরের উচ্চারণ" disabled={!hasNext} onPress={() => audio.skipClip(1, items)} />
+        <Control icon="skip-next-outline" label={tr.audio.next} disabled={!hasNext} onPress={() => audio.skipClip(1, items)} />
         <Control
-          text={`${bnNum(clipRate)}×`}
+          text={`${tr.common.num(clipRate)}×`}
           on={clipRate !== 1}
-          label={`উচ্চারণের গতি ${bnNum(clipRate)}× — বদলাতে চাপুন`}
+          label={tr.audio.speedLabel(clipRate)}
           onPress={() => setClipRate(nextOf<number>(CLIP_RATES, clipRate))}
         />
         <Control
           icon="repeat"
-          badge={clipRepeat !== 1 ? bnNum(clipRepeat) : undefined}
+          badge={clipRepeat !== 1 ? tr.common.num(clipRepeat) : undefined}
           on={clipRepeat !== 1}
-          label={`প্রতিটি উচ্চারণ ${bnNum(clipRepeat)} বার বাজবে — বদলাতে চাপুন`}
+          label={tr.audio.repeatLabel(clipRepeat)}
           onPress={() => setClipRepeat(nextOf<number>(CLIP_REPEATS, clipRepeat))}
         />
-        <Control icon="cog-outline" label="সেটিংস" onPress={() => router.push('/settings')} />
+        <Control icon="cog-outline" label={tr.home.menuSettings} onPress={() => router.push('/settings')} />
       </View>
     </View>
   );
@@ -94,6 +96,7 @@ export function ClipPlayer({ onShrink, onStop }: { onShrink: () => void; onStop:
 /** The player shrunk to one line above the page buttons. */
 export function ClipPlayerStrip({ onExpand }: { onExpand: () => void }) {
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const active = useClipActive();
   const frac = useAudioState((s) => fraction(s.clipProgress.position, s.clipProgress.duration));
@@ -102,12 +105,12 @@ export function ClipPlayerStrip({ onExpand }: { onExpand: () => void }) {
       <Pressable
         onPress={() => audio.toggleClip()}
         accessibilityRole="button"
-        accessibilityLabel={active ? 'থামান' : 'শুনুন'}
+        accessibilityLabel={active ? tr.audio.pause : tr.audio.play}
         style={styles.stripPlay}
       >
         <MaterialCommunityIcons name={active ? 'pause' : 'play-outline'} size={28} color={t.green} />
       </Pressable>
-      <Pressable onPress={onExpand} accessibilityRole="button" accessibilityLabel="প্লেয়ার বড় করুন" style={styles.stripOpen}>
+      <Pressable onPress={onExpand} accessibilityRole="button" accessibilityLabel={tr.audio.expand} style={styles.stripOpen}>
         <View style={[styles.track, { flex: 1 }]}>
           <View style={[styles.fill, { width: `${frac * 100}%` }]} />
         </View>
@@ -121,6 +124,7 @@ const fraction = (position: number, duration: number) => (duration > 0 ? Math.mi
 
 function SeekBar() {
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const { position, duration } = useAudioState((s) => s.clipProgress);
   const [width, setWidth] = useState(0);
@@ -146,7 +150,7 @@ function SeekBar() {
   return (
     <View style={styles.seekRow}>
       <Bn size={13} color={t.muted} style={styles.time}>
-        {mmss(shown)}
+        {tr.common.num(mmss(shown))}
       </Bn>
       <GestureDetector gesture={pan}>
         <View
@@ -154,7 +158,7 @@ function SeekBar() {
           style={styles.seekHit}
           accessible
           accessibilityRole="adjustable"
-          accessibilityLabel="উচ্চারণের অগ্রগতি"
+          accessibilityLabel={tr.audio.clipProgress}
           accessibilityValue={{ min: 0, max: Math.round(duration), now: Math.round(shown) }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
           onAccessibilityAction={(ev) => audio.seekClip(position + (ev.nativeEvent.actionName === 'increment' ? 1 : -1))}
@@ -166,7 +170,7 @@ function SeekBar() {
         </View>
       </GestureDetector>
       <Bn size={13} color={t.muted} align="right" style={styles.time}>
-        {duration ? `-${mmss(Math.ceil(duration - shown))}` : '–'}
+        {duration ? `-${tr.common.num(mmss(Math.ceil(duration - shown)))}` : '–'}
       </Bn>
     </View>
   );

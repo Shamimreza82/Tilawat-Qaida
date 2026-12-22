@@ -12,9 +12,9 @@ export const hasAudio = (id: AudioId) => id in AUDIO;
 
 /** The printed book's covers, compressed from assets/images/cover-photo/. */
 export type CoverSide = 'front' | 'back';
-export const COVERS: Record<CoverSide, { source: number; label: string }> = {
-  front: { source: require('@/assets/images/cover-front.webp'), label: 'সামনের প্রচ্ছদ' },
-  back: { source: require('@/assets/images/cover-back.webp'), label: 'পেছনের প্রচ্ছদ' },
+export const COVERS: Record<CoverSide, { source: number }> = {
+  front: { source: require('@/assets/images/cover-front.webp') },
+  back: { source: require('@/assets/images/cover-back.webp') },
 };
 /** width / height of the cover images (2480 × 3505 originals). */
 export const COVER_ASPECT = 2480 / 3505;

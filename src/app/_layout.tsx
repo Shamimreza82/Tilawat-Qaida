@@ -12,6 +12,7 @@ import { LanguageScreen } from '@/components/LanguageScreen';
 import { fontFiles, fonts, MIN_TOUCH } from '@/constants/theme';
 import { DATABASE_NAME, migrate } from '@/database/schema';
 import { SettingsProvider, useSettings, useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 import { audio, configureAudio } from '@/services/audio';
 
 SplashScreen.preventAutoHideAsync();
@@ -62,6 +63,7 @@ function AppShell() {
 
 function Screens() {
   const t = useTheme();
+  const tr = useT();
   return (
     <Stack
       screenOptions={{
@@ -77,9 +79,9 @@ function Screens() {
       }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Screen name="contents" options={{ title: 'সূচিপত্র' }} />
-      <Stack.Screen name="lessons/index" options={{ title: 'পাঠসমূহ' }} />
-      <Stack.Screen name="lessons/[id]" options={{ title: 'পাঠ' }} />
+      <Stack.Screen name="contents" options={{ title: tr.screens.contents }} />
+      <Stack.Screen name="lessons/index" options={{ title: tr.screens.lessons }} />
+      <Stack.Screen name="lessons/[id]" options={{ title: tr.screens.lesson }} />
       <Stack.Screen name="reader/[page]" options={{ title: '' }} />
       <Stack.Screen
         name="scan/[page]"
@@ -89,23 +91,24 @@ function Screens() {
         name="cover/[side]"
         options={{ presentation: 'fullScreenModal', headerShown: false, contentStyle: { backgroundColor: '#111' } }}
       />
-      <Stack.Screen name="practice/index" options={{ title: 'অনুশীলন' }} />
-      <Stack.Screen name="practice/[lesson]" options={{ title: 'অনুশীলন' }} />
-      <Stack.Screen name="quiz/[lesson]" options={{ title: 'শুনে চিনুন' }} />
-      <Stack.Screen name="bookmarks" options={{ title: 'বুকমার্ক' }} />
-      <Stack.Screen name="progress" options={{ title: 'অগ্রগতি' }} />
-      <Stack.Screen name="settings" options={{ title: 'সেটিংস ও পরিচিতি' }} />
-      <Stack.Screen name="about" options={{ title: 'অভিভাবক ও শিক্ষকের নির্দেশিকা' }} />
+      <Stack.Screen name="practice/index" options={{ title: tr.screens.practice }} />
+      <Stack.Screen name="practice/[lesson]" options={{ title: tr.screens.practice }} />
+      <Stack.Screen name="quiz/[lesson]" options={{ title: tr.screens.quiz }} />
+      <Stack.Screen name="bookmarks" options={{ title: tr.screens.bookmarks }} />
+      <Stack.Screen name="progress" options={{ title: tr.screens.progress }} />
+      <Stack.Screen name="settings" options={{ title: tr.screens.settings }} />
+      <Stack.Screen name="about" options={{ title: tr.common.guide }} />
     </Stack>
   );
 }
 
 function HeaderBack({ canGoBack, color }: { canGoBack: boolean; color: string }) {
+  const tr = useT();
   return (
     <Pressable
       onPress={() => (canGoBack ? router.back() : router.replace('/'))}
       accessibilityRole="button"
-      accessibilityLabel={canGoBack ? 'ফিরে যান' : 'হোমে ফিরে যান'}
+      accessibilityLabel={canGoBack ? tr.common.back : tr.common.backHome}
       hitSlop={6}
       style={{ width: 42, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' }}
     >

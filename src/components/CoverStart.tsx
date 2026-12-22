@@ -5,7 +5,8 @@ import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-n
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Bn } from '@/components/ui/Text';
-import { bnNum, colors, radius, space } from '@/constants/theme';
+import { colors, radius, space } from '@/constants/theme';
+import { useT } from '@/i18n';
 import { COVER_ASPECT, COVERS } from '@/services/content/assets';
 
 /** The dark teal of the printed cover's border, so the photo runs into the screen without a seam. */
@@ -29,6 +30,7 @@ export function CoverStart({
   onStart: () => void;
   onContinue: () => void;
 }) {
+  const tr = useT();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const coverHeight = Math.min(width / COVER_ASPECT, height - insets.top - insets.bottom - ACTIONS_HEIGHT);
@@ -43,11 +45,11 @@ export function CoverStart({
           contentFit="contain"
           transition={0}
           accessible
-          accessibilityLabel="মূল বইয়ের সামনের প্রচ্ছদ — তিলাওয়াত কায়দা"
+          accessibilityLabel={tr.cover.imageLabel}
         />
         <View style={[styles.actions, { paddingBottom: insets.bottom + space.xl }]}>
           <Bn size={15} color={colors.goldTint} align="center">
-            বইয়ের প্রতিটি হরফ চাপুন — সহীহ উচ্চারণ শুনুন
+            {tr.common.tagline}
           </Bn>
           <Pressable
             onPress={onStart}
@@ -56,13 +58,13 @@ export function CoverStart({
           >
             <MaterialCommunityIcons name="book-open-variant" size={22} color={colors.greenDark} />
             <Bn size={18} bold color={colors.greenDark}>
-              পড়া শুরু করুন
+              {tr.common.startReading}
             </Bn>
           </Pressable>
           {lastPage ? (
             <Pressable onPress={onContinue} accessibilityRole="button" hitSlop={6} style={styles.continueLink}>
               <Bn size={14} color={colors.goldSoft} style={styles.underline}>
-                যেখানে থেমেছিলেন — পৃষ্ঠা {bnNum(lastPage)}
+                {tr.cover.continueFrom(lastPage)}
               </Bn>
             </Pressable>
           ) : null}

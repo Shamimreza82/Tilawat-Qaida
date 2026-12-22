@@ -4,15 +4,16 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Bn } from '@/components/ui/Text';
 import { Card } from '@/components/ui/kit';
-import { bnNum, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
+import { MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 import { audio, useAudioState } from '@/services/audio';
 import { hasAudio } from '@/services/content/assets';
 import type { LessonLecture } from '@/types/content';
 
 const mmss = (s: number) => {
   const t = Math.max(0, Math.floor(s));
-  return bnNum(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`);
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 };
 
 /**
@@ -27,6 +28,7 @@ const mmss = (s: number) => {
 export function LecturePlayer({ lecture }: { lecture: LessonLecture }) {
   const l = useAudioState((s) => s.lecture);
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const [barWidth, setBarWidth] = useState(0);
 
@@ -53,7 +55,7 @@ export function LecturePlayer({ lecture }: { lecture: LessonLecture }) {
         <View style={styles.pending}>
           <MaterialCommunityIcons name="volume-off" size={20} color={t.pending} />
           <Bn size={13} color={t.inkSoft} style={{ flex: 1 }}>
-            এই লেকচারের অডিও পাওয়া যায়নি।
+            {tr.audio.lectureMissing}
           </Bn>
         </View>
       </Card>
@@ -81,7 +83,7 @@ export function LecturePlayer({ lecture }: { lecture: LessonLecture }) {
           }}
           style={styles.play}
           accessibilityRole="button"
-          accessibilityLabel={playing ? 'লেকচার থামান' : 'লেকচার শুনুন'}
+          accessibilityLabel={playing ? tr.audio.lecturePause : tr.audio.lecturePlay}
         >
           <MaterialCommunityIcons name={playing ? 'pause' : 'play'} size={28} color={t.onPrimary} />
         </Pressable>
@@ -94,7 +96,7 @@ export function LecturePlayer({ lecture }: { lecture: LessonLecture }) {
             }
             style={styles.trackHit}
             accessibilityRole="adjustable"
-            accessibilityLabel="লেকচারের অগ্রগতি"
+            accessibilityLabel={tr.audio.lectureProgress}
             accessibilityValue={{ min: 0, max: Math.round(duration), now: Math.round(position) }}
           >
             <View style={styles.track}>
@@ -118,7 +120,7 @@ export function LecturePlayer({ lecture }: { lecture: LessonLecture }) {
           }}
           style={styles.icon}
           accessibilityRole="button"
-          accessibilityLabel="শুরু থেকে আবার শুনুন"
+          accessibilityLabel={tr.audio.replay}
         >
           <MaterialCommunityIcons name="replay" size={24} color={t.green} />
         </Pressable>

@@ -8,10 +8,11 @@ import { CoverStart } from '@/components/CoverStart';
 import { Onboarding } from '@/components/Onboarding';
 import { Ar, Bn } from '@/components/ui/Text';
 import { Card, ProgressBar, Screen, type IconName } from '@/components/ui/kit';
-import { bnNum, radius, space, type Palette } from '@/constants/theme';
+import { radius, space, type Palette } from '@/constants/theme';
 import { getCompletedLessons, getDailyActivity, getLastPage, getVisitedPageIds } from '@/database/queries';
 import { useSettings, useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
+import { useT, type Dictionary } from '@/i18n';
 import { FIRST_PAGE, LESSONS, PAGE_COUNT, getLesson, getPage, printedFromId } from '@/services/content/pages';
 import { computeStreak } from '@/services/progress/daily';
 
@@ -20,18 +21,19 @@ let coverShown = false;
 
 type MenuHref = '/contents' | '/lessons' | '/practice' | '/bookmarks' | '/progress' | '/settings' | '/about';
 
-const MENU: { label: string; icon: IconName; href: MenuHref }[] = [
-  { label: 'সূচিপত্র', icon: 'format-list-numbered', href: '/contents' },
-  { label: 'পাঠসমূহ', icon: 'book-open-page-variant-outline', href: '/lessons' },
-  { label: 'অনুশীলন', icon: 'gesture-tap', href: '/practice' },
-  { label: 'বুকমার্ক', icon: 'bookmark-outline', href: '/bookmarks' },
-  { label: 'অগ্রগতি', icon: 'chart-donut', href: '/progress' },
-  { label: 'সেটিংস', icon: 'cog-outline', href: '/settings' },
-  { label: 'নির্দেশিকা', icon: 'account-supervisor-outline', href: '/about' },
+const menu = (tr: Dictionary): { label: string; icon: IconName; href: MenuHref }[] => [
+  { label: tr.screens.contents, icon: 'format-list-numbered', href: '/contents' },
+  { label: tr.screens.lessons, icon: 'book-open-page-variant-outline', href: '/lessons' },
+  { label: tr.screens.practice, icon: 'gesture-tap', href: '/practice' },
+  { label: tr.screens.bookmarks, icon: 'bookmark-outline', href: '/bookmarks' },
+  { label: tr.screens.progress, icon: 'chart-donut', href: '/progress' },
+  { label: tr.home.menuSettings, icon: 'cog-outline', href: '/settings' },
+  { label: tr.home.menuAbout, icon: 'account-supervisor-outline', href: '/about' },
 ];
 
 export default function Home() {
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const lastPage = useUserQuery(getLastPage, null);
   const visited = useUserQuery(getVisitedPageIds, new Set());
@@ -59,23 +61,23 @@ export default function Home() {
             قاعدة التلاوة
           </Ar>
           <Bn size={21} bold color={t.green} align="center">
-            আস-সিরাত তিলাওয়াত কায়দা
+            {tr.common.appName}
           </Bn>
           <Bn size={12} color={t.muted} align="center">
             As-Sirat Publications
           </Bn>
           <Bn size={13} color={t.inkSoft} align="center">
-            বইয়ের প্রতিটি হরফ চাপুন — সহীহ উচ্চারণ শুনুন
+            {tr.common.tagline}
           </Bn>
         </View>
       </View>
 
       <Card style={styles.continue}>
         <Bn size={14} color={t.goldSoft}>
-          {last ? 'যেখানে থেমেছিলেন' : 'শুরু করুন'}
+          {last ? tr.home.whereYouStopped : tr.home.start}
         </Bn>
         <Bn size={19} bold color={t.white}>
-          {last ? `পৃষ্ঠা ${bnNum(last)}${lastLesson ? ` — ${lastLesson.label}` : ''}` : `পৃষ্ঠা ${bnNum(FIRST_PAGE)} — ${LESSONS[0].label}`}
+          {last ? `${tr.common.page(last)}${lastLesson ? ` — ${lastLesson.label}` : ''}` : `${tr.common.page(FIRST_PAGE)} — ${LESSONS[0].label}`}
         </Bn>
         <View style={{ alignSelf: 'flex-start', marginTop: space.xs }}>
           <Pressable
@@ -85,7 +87,7 @@ export default function Home() {
           >
             <MaterialCommunityIcons name="book-open-variant" size={20} color={t.onGold} />
             <Bn size={15} bold color={t.onGold}>
-              {last ? 'পড়া চালিয়ে যান' : 'পড়া শুরু করুন'}
+              {last ? tr.home.continueReading : tr.common.startReading}
             </Bn>
           </Pressable>
         </View>
@@ -96,11 +98,11 @@ export default function Home() {
           <View style={styles.goalTitle}>
             <MaterialCommunityIcons name={goalMet ? 'check-circle' : 'target'} size={20} color={goalMet ? t.green : t.gold} />
             <Bn size={15} bold>
-              আজকের লক্ষ্য
+              {tr.home.goal}
             </Bn>
           </View>
           <Bn size={14} bold color={goalMet ? t.green : t.ink}>
-            {bnNum(Math.min(daily.todayPages, dailyGoal))} / {bnNum(dailyGoal)} পৃষ্ঠা
+            {tr.home.goalCount(Math.min(daily.todayPages, dailyGoal), dailyGoal)}
           </Bn>
         </View>
         <ProgressBar value={daily.todayPages / dailyGoal} color={goalMet ? t.green : t.gold} />
@@ -108,36 +110,36 @@ export default function Home() {
           <View style={styles.goalTitle}>
             <MaterialCommunityIcons name="fire" size={18} color={streak > 0 ? t.gold : t.borderStrong} />
             <Bn size={13} color={t.inkSoft}>
-              {streak > 0 ? `টানা ${bnNum(streak)} দিন পড়ছেন` : 'আজ পড়া শুরু করলে টানা দিনের হিসাব শুরু হবে'}
+              {streak > 0 ? tr.home.streak(streak) : tr.home.noStreak}
             </Bn>
           </View>
           {daily.todayAnswers > 0 ? (
             <Bn size={12} color={t.muted}>
-              আজ কুইজ: {bnNum(daily.todayAnswers)}টি
+              {tr.home.quizToday(daily.todayAnswers)}
             </Bn>
           ) : null}
         </View>
         <Bn size={12} color={t.muted}>
-          {goalMet ? 'মাশাআল্লাহ! আজকের লক্ষ্য পূরণ হয়েছে।' : 'অল্প অল্প করে প্রতিদিন পড়াই সবচেয়ে উপকারী।'}
+          {goalMet ? tr.home.goalMet : tr.home.goalNotMet}
         </Bn>
       </Card>
 
       <Card>
         <View style={styles.statRow}>
           <Bn size={14} color={t.inkSoft}>
-            পড়া পৃষ্ঠা
+            {tr.common.pagesRead}
           </Bn>
           <Bn size={14} bold>
-            {bnNum(visited.size)} / {bnNum(PAGE_COUNT)}
+            {tr.common.num(visited.size)} / {tr.common.num(PAGE_COUNT)}
           </Bn>
         </View>
         <ProgressBar value={visited.size / PAGE_COUNT} />
         <View style={styles.statRow}>
           <Bn size={14} color={t.inkSoft}>
-            সম্পন্ন পাঠ
+            {tr.common.lessonsDone}
           </Bn>
           <Bn size={14} bold>
-            {bnNum(completed.size)} / {bnNum(LESSONS.length)}
+            {tr.common.num(completed.size)} / {tr.common.num(LESSONS.length)}
           </Bn>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
@@ -149,7 +151,7 @@ export default function Home() {
                 key={l.id}
                 onPress={() => router.push({ pathname: '/lessons/[id]', params: { id: l.id } })}
                 accessibilityRole="button"
-                accessibilityLabel={`${l.label}${done ? ' — সম্পন্ন' : ''}`}
+                accessibilityLabel={done ? tr.home.lessonDone(l.label) : l.label}
                 style={[styles.chip, done && styles.chipDone, isNext && styles.chipNext]}
               >
                 {done ? <MaterialCommunityIcons name="check" size={14} color={t.green} /> : null}
@@ -163,7 +165,7 @@ export default function Home() {
       </Card>
 
       <View style={styles.menu}>
-        {MENU.map((m) => (
+        {menu(tr).map((m) => (
           <Pressable
             key={m.href}
             onPress={() => router.push(m.href)}

@@ -5,57 +5,26 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Ar, Bn } from '@/components/ui/Text';
 import { Button, type IconName } from '@/components/ui/kit';
-import { bnNum, radius, space, type Palette } from '@/constants/theme';
+import { radius, space, type Palette } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 
-interface Slide {
-  icon: IconName;
-  title: string;
-  lines: { icon?: IconName; dot?: boolean; text: string }[];
-  sample?: string;
-}
-
-const SLIDES: Slide[] = [
-  {
-    icon: 'gesture-tap',
-    title: 'আরবি চাপুন, উচ্চারণ শুনুন',
-    sample: 'بَ تَ ثَ',
-    lines: [
-      { icon: 'gesture-tap', text: 'বইয়ের প্রতিটি আরবি হরফ ও শব্দ চাপলে রেকর্ড করা সহীহ উচ্চারণ বাজবে।' },
-      { icon: 'replay', text: 'যতবার চাপবেন, ততবার শুরু থেকে বাজবে। শুনে নিজে বলুন।' },
-      { icon: 'play-circle-outline', text: '“সব শুনুন” চাপলে পৃষ্ঠার সব উচ্চারণ একটার পর একটা বাজবে।' },
-    ],
-  },
-  {
-    icon: 'volume-high',
-    title: 'অডিওর চিহ্নগুলো',
-    lines: [
-      { icon: 'play', text: 'পৃষ্ঠার নিচের প্লেয়ারে ওই পৃষ্ঠার বাংলা ব্যাখ্যা শোনা যায়।' },
-      {
-        dot: true,
-        text: 'হরফের কোণে ছোট ধূসর বিন্দু মানে ওই উচ্চারণের অডিও এখনো রেকর্ড হয়নি — তখন কোনো আওয়াজ বাজবে না, অন্য কিছুও বাজানো হবে না।',
-      },
-      { icon: 'speedometer-slow', text: 'নিচের গতি (০.৭৫×) ও পুনরাবৃত্তি (২×/৩×) বোতাম দিয়ে ধীরে বা বারবার শুনুন।' },
-    ],
-  },
-  {
-    icon: 'magnify-plus-outline',
-    title: 'লেখা বড় করুন, মূল বই দেখুন',
-    lines: [
-      { icon: 'format-size', text: 'উপরের “Tt” চিহ্নে চাপ দিয়ে লেখার আকার বদলান।' },
-      { icon: 'image-outline', text: 'ছবির চিহ্নে চাপ দিলে মূল বইয়ের পৃষ্ঠা দেখা যাবে; ছবিতে চাপ দিলে বড় করে দেখা যায়।' },
-      { icon: 'bookmark-outline', text: 'বুকমার্ক চিহ্নে পৃষ্ঠা সংরক্ষণ করুন — পরে সহজে খুঁজে পাবেন।' },
-    ],
-  },
+/** Icons for `tr.onboarding.slides`, line by line. 'dot' draws the grey "not recorded" dot instead. */
+const SLIDES: { icon: IconName; lines: (IconName | 'dot')[]; sample?: string }[] = [
+  { icon: 'gesture-tap', sample: 'بَ تَ ثَ', lines: ['gesture-tap', 'replay', 'play-circle-outline'] },
+  { icon: 'volume-high', lines: ['play', 'dot', 'speedometer-slow'] },
+  { icon: 'magnify-plus-outline', lines: ['format-size', 'image-outline', 'bookmark-outline'] },
 ];
 
 /** First-run introduction (also reachable from Settings). Calls onDone when finished or skipped. */
 export function Onboarding({ visible, onDone }: { visible: boolean; onDone: () => void }) {
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const insets = useSafeAreaInsets();
   const [i, setI] = useState(0);
   const slide = SLIDES[i];
+  const text = tr.onboarding.slides[i];
   const last = i === SLIDES.length - 1;
 
   const finish = () => {
@@ -68,12 +37,12 @@ export function Onboarding({ visible, onDone }: { visible: boolean; onDone: () =
       <View style={[styles.root, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.lg }]}>
         <View style={styles.top}>
           <Bn size={13} color={t.muted}>
-            {bnNum(i + 1)} / {bnNum(SLIDES.length)}
+            {tr.common.num(i + 1)} / {tr.common.num(SLIDES.length)}
           </Bn>
           {!last ? (
             <Pressable onPress={finish} accessibilityRole="button" hitSlop={10}>
               <Bn size={14} bold color={t.green}>
-                এড়িয়ে যান
+                {tr.onboarding.skip}
               </Bn>
             </Pressable>
           ) : null}
@@ -84,7 +53,7 @@ export function Onboarding({ visible, onDone }: { visible: boolean; onDone: () =
             <MaterialCommunityIcons name={slide.icon} size={48} color={t.onPrimary} />
           </View>
           <Bn size={22} bold align="center" color={t.greenDark}>
-            {slide.title}
+            {text.title}
           </Bn>
           {slide.sample ? (
             <Ar size={40} color={t.green}>
@@ -92,17 +61,17 @@ export function Onboarding({ visible, onDone }: { visible: boolean; onDone: () =
             </Ar>
           ) : null}
           <View style={styles.lines}>
-            {slide.lines.map((l) => (
-              <View key={l.text} style={styles.line}>
-                {l.dot ? (
+            {slide.lines.map((icon, k) => (
+              <View key={icon} style={styles.line}>
+                {icon === 'dot' ? (
                   <View style={styles.dotWrap}>
                     <View style={[styles.dot, { backgroundColor: t.pending }]} />
                   </View>
                 ) : (
-                  <MaterialCommunityIcons name={l.icon ?? 'circle-small'} size={22} color={t.green} />
+                  <MaterialCommunityIcons name={icon} size={22} color={t.green} />
                 )}
                 <Bn size={14.5} color={t.inkSoft} style={{ flex: 1 }}>
-                  {l.text}
+                  {text.lines[k]}
                 </Bn>
               </View>
             ))}
@@ -111,17 +80,17 @@ export function Onboarding({ visible, onDone }: { visible: boolean; onDone: () =
 
         <View style={styles.dots}>
           {SLIDES.map((s, k) => (
-            <View key={s.title} style={[styles.pager, k === i && { backgroundColor: t.green, width: 22 }]} />
+            <View key={s.icon} style={[styles.pager, k === i && { backgroundColor: t.green, width: 22 }]} />
           ))}
         </View>
         <View style={styles.actions}>
           {i > 0 ? (
             <View style={{ flex: 1 }}>
-              <Button label="আগের" icon="chevron-left" variant="ghost" onPress={() => setI(i - 1)} />
+              <Button label={tr.onboarding.previous} icon="chevron-left" variant="ghost" onPress={() => setI(i - 1)} />
             </View>
           ) : null}
           <View style={{ flex: 1 }}>
-            <Button label={last ? 'শুরু করুন' : 'পরের'} icon={last ? 'check' : 'chevron-right'} onPress={last ? finish : () => setI(i + 1)} />
+            <Button label={last ? tr.onboarding.finish : tr.onboarding.next} icon={last ? 'check' : 'chevron-right'} onPress={last ? finish : () => setI(i + 1)} />
           </View>
         </View>
       </View>

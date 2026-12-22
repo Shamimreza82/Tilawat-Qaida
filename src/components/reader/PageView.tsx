@@ -6,8 +6,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { ScanHotspots } from '@/components/reader/ScanHotspots';
 import { SectionView } from '@/components/reader/sections';
 import { Bn } from '@/components/ui/Text';
-import { bnNum, radius, space, type Palette } from '@/constants/theme';
+import { radius, space, type Palette } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 import { audio, useAudioState } from '@/services/audio';
 import { hasAudio, scanFor } from '@/services/content/assets';
 import { pendingClipsOnPage } from '@/services/content/items';
@@ -26,6 +27,7 @@ interface Props {
 
 function PageViewBase({ page, showScan, onOpenScan }: Props) {
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const lesson = getLesson(page.lessonId);
   const scanOnly = page.status === 'scan-only';
@@ -43,23 +45,23 @@ function PageViewBase({ page, showScan, onOpenScan }: Props) {
             <View style={styles.pendingRow}>
               <View style={[styles.pendingDot, { backgroundColor: t.pending }]} />
               <Bn size={11.5} color={t.muted}>
-                {bnNum(pending)}টি উচ্চারণের অডিও বাকি
+                {tr.common.clipsPending(pending)}
               </Bn>
             </View>
           ) : null}
         </View>
         {!scanOnly ? <PlayAll page={page} /> : null}
         <Bn size={13} bold color={t.green}>
-          পৃষ্ঠা {bnNum(page.printedPage)}
+          {tr.common.page(page.printedPage)}
         </Bn>
       </View>
 
       {scanOnly ? (
-        <Notice icon="progress-clock" text="এই পৃষ্ঠার ডিজিটাইজেশন চলছে — আপাতত মূল বইয়ের ছবি দেখানো হচ্ছে।" />
+        <Notice icon="progress-clock" text={tr.reader.scanOnlyNotice} />
       ) : page.status === 'draft' && page.unresolved.length > 0 && !showScan ? (
         <Notice
           icon="information-outline"
-          text="খসড়া: এই পৃষ্ঠার কিছু অংশ উস্তাদের যাচাইয়ের অপেক্ষায়। সন্দেহ হলে মূল পৃষ্ঠা দেখুন।"
+          text={tr.reader.draftNotice}
         />
       ) : null}
 
@@ -68,7 +70,7 @@ function PageViewBase({ page, showScan, onOpenScan }: Props) {
           <Pressable
             onPress={() => onOpenScan(page.printedPage)}
             accessibilityRole="imagebutton"
-            accessibilityLabel={`মূল বইয়ের পৃষ্ঠা ${bnNum(page.printedPage)} — বড় করে দেখতে চাপুন`}
+            accessibilityLabel={tr.reader.scanLabel(page.printedPage)}
           >
             <Image source={scan} style={styles.scan} contentFit="contain" transition={0} />
             {!scanOnly ? <ScanHotspots page={page} /> : null}
@@ -78,7 +80,7 @@ function PageViewBase({ page, showScan, onOpenScan }: Props) {
           </Pressable>
           {!scanOnly && hotspotsFor(page.id).length > 0 ? (
             <Bn size={12} color={t.muted} align="center">
-              ছবির আরবি লেখায় চাপ দিলে উচ্চারণ শোনা যাবে • অন্য জায়গায় চাপ দিলে বড় করে দেখুন
+              {tr.reader.hotspotHint}
             </Bn>
           ) : null}
         </>
@@ -99,6 +101,7 @@ function PageViewBase({ page, showScan, onOpenScan }: Props) {
  */
 function PlayAll({ page }: { page: BookPage }) {
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const items = useMemo(
     () => collectElements(page).map((e) => ({ audioId: e.audioId, elementId: e.id })),
@@ -112,13 +115,13 @@ function PlayAll({ page }: { page: BookPage }) {
     <Pressable
       onPress={() => (mine ? audio.stopClip() : audio.playSequence(items))}
       accessibilityRole="button"
-      accessibilityLabel={mine ? 'সব শোনা থামান' : 'এই পৃষ্ঠার সব উচ্চারণ ধারাবাহিকভাবে শুনুন'}
+      accessibilityLabel={mine ? tr.reader.stopAllLabel : tr.reader.playAllLabel}
       hitSlop={4}
       style={({ pressed }) => [styles.playAll, mine && { backgroundColor: t.green }, pressed && { opacity: 0.8 }]}
     >
       <MaterialCommunityIcons name={mine ? 'stop' : 'play-circle-outline'} size={18} color={mine ? t.onPrimary : t.green} />
       <Bn size={12.5} bold color={mine ? t.onPrimary : t.green}>
-        {mine ? `থামান ${bnNum(seq.index + 1)}/${bnNum(seq.total)}` : 'সব শুনুন'}
+        {mine ? tr.reader.stopAll(seq.index + 1, seq.total) : tr.reader.playAll}
       </Bn>
     </Pressable>
   );

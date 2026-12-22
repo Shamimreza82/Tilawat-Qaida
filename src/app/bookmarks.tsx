@@ -6,20 +6,20 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Bn } from '@/components/ui/Text';
 import { Button, Card, Empty, Screen } from '@/components/ui/kit';
-import { bnNum, fonts, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
+import { fonts, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { getBookmarks, setBookmarkNote, toggleBookmark } from '@/database/queries';
 import { useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
+import { useT } from '@/i18n';
 import { getLesson, getPage, printedFromId } from '@/services/content/pages';
 import type { PageId } from '@/types/content';
 
-/** Ready-made labels; the learner can also type their own. */
-const LABELS = ['আমার দুর্বল হরফ', 'আবার পড়ব', 'উস্তাদকে জিজ্ঞেস করব', 'মুখস্থ করব'];
 const MAX_NOTE = 80;
 
 export default function Bookmarks() {
   const db = useSQLiteContext();
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const marks = useUserQuery(getBookmarks, []);
   const [editing, setEditing] = useState<PageId | null>(null);
@@ -29,7 +29,7 @@ export default function Bookmarks() {
   if (marks.length === 0) {
     return (
       <Screen>
-        <Empty icon="bookmark-outline" text={'কোনো বুকমার্ক নেই।\nপড়ার সময় উপরের বুকমার্ক চিহ্নে চাপুন।'} />
+        <Empty icon="bookmark-outline" text={tr.bookmarks.empty} />
       </Screen>
     );
   }
@@ -52,7 +52,7 @@ export default function Bookmarks() {
     <Screen>
       {notes.length > 0 ? (
         <View style={styles.chips}>
-          <Chip label="সব" on={active === null} onPress={() => setFilter(null)} />
+          <Chip label={tr.bookmarks.all} on={active === null} onPress={() => setFilter(null)} />
           {notes.map((n) => (
             <Chip key={n} label={n} on={active === n} onPress={() => setFilter(active === n ? null : n)} />
           ))}
@@ -69,13 +69,13 @@ export default function Bookmarks() {
               <Pressable
                 onPress={() => router.push({ pathname: '/reader/[page]', params: { page: String(n) } })}
                 accessibilityRole="button"
-                accessibilityLabel={`পৃষ্ঠা ${bnNum(n)} খুলুন`}
+                accessibilityLabel={tr.common.openPage(n)}
                 style={styles.open}
               >
                 <MaterialCommunityIcons name="bookmark" size={22} color={t.green} />
                 <View style={{ flex: 1 }}>
                   <Bn size={15.5} bold>
-                    পৃষ্ঠা {bnNum(n)}
+                    {tr.common.page(n)}
                   </Bn>
                   <Bn size={13} color={t.muted}>
                     {lesson?.label}
@@ -92,10 +92,10 @@ export default function Bookmarks() {
               </Pressable>
               <IconBtn
                 icon={isEditing ? 'close' : 'tag-edit-outline'}
-                label={isEditing ? 'নোট লেখা বাতিল' : `পৃষ্ঠা ${bnNum(n)}-এ নোট লিখুন`}
+                label={isEditing ? tr.bookmarks.cancelNote : tr.bookmarks.writeNote(n)}
                 onPress={() => (isEditing ? setEditing(null) : startEdit(m.page_id, m.note))}
               />
-              <IconBtn icon="delete-outline" label={`পৃষ্ঠা ${bnNum(n)} বুকমার্ক থেকে সরান`} onPress={() => toggleBookmark(db, m.page_id)} />
+              <IconBtn icon="delete-outline" label={tr.bookmarks.remove(n)} onPress={() => toggleBookmark(db, m.page_id)} />
             </View>
 
             {isEditing ? (
@@ -103,27 +103,28 @@ export default function Bookmarks() {
                 <TextInput
                   value={draft}
                   onChangeText={setDraft}
-                  placeholder="নিজের নোট লিখুন…"
+                  placeholder={tr.bookmarks.placeholder}
                   placeholderTextColor={t.muted}
                   maxLength={MAX_NOTE}
                   autoFocus
                   returnKeyType="done"
                   onSubmitEditing={() => save(m.page_id, draft)}
                   style={styles.input}
-                  accessibilityLabel="বুকমার্কের নোট"
+                  accessibilityLabel={tr.bookmarks.noteLabel}
                 />
                 <View style={styles.chips}>
-                  {LABELS.map((l) => (
+                  {/* Ready-made labels; the learner can also type their own. Saved notes are never translated. */}
+                  {tr.bookmarks.labels.map((l) => (
                     <Chip key={l} label={l} on={draft === l} onPress={() => setDraft(l)} />
                   ))}
                 </View>
                 <View style={{ flexDirection: 'row', gap: space.sm }}>
                   <View style={{ flex: 1 }}>
-                    <Button label="সংরক্ষণ" icon="check" onPress={() => save(m.page_id, draft)} />
+                    <Button label={tr.bookmarks.save} icon="check" onPress={() => save(m.page_id, draft)} />
                   </View>
                   {m.note ? (
                     <View style={{ flex: 1 }}>
-                      <Button label="নোট মুছুন" icon="tag-remove-outline" variant="ghost" onPress={() => save(m.page_id, '')} />
+                      <Button label={tr.bookmarks.deleteNote} icon="tag-remove-outline" variant="ghost" onPress={() => save(m.page_id, '')} />
                     </View>
                   ) : null}
                 </View>

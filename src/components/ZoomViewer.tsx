@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Bn } from '@/components/ui/Text';
 import { colors, space } from '@/constants/theme';
+import { useT } from '@/i18n';
 
 const MIN = 1;
 const MAX = 5;
@@ -35,6 +36,7 @@ export function ZoomViewer({
   label: string;
 }) {
   const insets = useSafeAreaInsets();
+  const tr = useT();
   const { width, height } = useWindowDimensions();
 
   const scale = useSharedValue(1);
@@ -116,13 +118,13 @@ export function ZoomViewer({
         <Bn size={15} bold color={colors.white}>
           {title}
         </Bn>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="বন্ধ করুন" style={styles.close}>
+        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={tr.common.close} style={styles.close}>
           <MaterialCommunityIcons name="close" size={26} color={colors.white} />
         </Pressable>
       </View>
       <View style={[styles.hint, { paddingBottom: insets.bottom + space.md }]} pointerEvents="none">
         <Bn size={12} color="#ddd" align="center">
-          দুই আঙুলে বড়-ছোট করুন • দুইবার চাপ দিলে জুম
+          {tr.viewer.zoomHint}
         </Bn>
       </View>
     </View>

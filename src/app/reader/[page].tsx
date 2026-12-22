@@ -12,10 +12,11 @@ import { PageView } from '@/components/reader/PageView';
 import { ReaderContext } from '@/components/reader/sections';
 import { LessonEndCard } from '@/components/reader/LessonEndCard';
 import { Bn } from '@/components/ui/Text';
-import { bnNum, MAX_CONTENT_WIDTH, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
+import { MAX_CONTENT_WIDTH, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { isBookmarked, recordPracticeTap, recordVisit, toggleBookmark } from '@/database/queries';
 import { CLIP_RATES, CLIP_REPEATS, FONT_SCALES, useSettings, useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
+import { useT } from '@/i18n';
 import { audio } from '@/services/audio';
 import { FIRST_PAGE, LAST_PAGE, LESSONS, PAGE_NUMBERS, getPage, isValidPage } from '@/services/content/pages';
 import type { Element } from '@/types/content';
@@ -36,6 +37,7 @@ export default function Reader() {
   const db = useSQLiteContext();
   const insets = useSafeAreaInsets();
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const { fontScale, setFontScale, viewMode, setViewMode, clipRate, setClipRate, clipRepeat, setClipRepeat } = useSettings();
 
@@ -140,22 +142,22 @@ export default function Reader() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen
         options={{
-          title: `পৃষ্ঠা ${bnNum(current)} / ${bnNum(LAST_PAGE)}`,
+          title: tr.reader.pageOf(current, LAST_PAGE),
           headerRight: () => (
             <View style={styles.headerActions}>
               <HeaderIcon
                 icon="format-size"
-                label={`লেখার আকার (${bnNum(Math.round(fontScale * 100))}%)`}
+                label={tr.reader.fontSize(Math.round(fontScale * 100))}
                 onPress={cycleFont}
               />
               <HeaderIcon
                 icon={showScan ? 'text-box-outline' : 'image-outline'}
-                label={showScan ? 'ডিজিটাল পৃষ্ঠা দেখুন' : 'মূল বইয়ের ছবি দেখুন'}
+                label={showScan ? tr.reader.showDigital : tr.reader.showScan}
                 onPress={() => setViewMode(showScan ? 'native' : 'scan')}
               />
               <HeaderIcon
                 icon={bookmarked ? 'bookmark' : 'bookmark-outline'}
-                label={bookmarked ? 'বুকমার্ক সরান' : 'বুকমার্ক করুন'}
+                label={bookmarked ? tr.reader.bookmarkRemove : tr.reader.bookmarkAdd}
                 onPress={() => toggleBookmark(db, page.id)}
                 active={bookmarked}
               />
@@ -188,12 +190,12 @@ export default function Reader() {
               <Pressable
                 onPress={loadEarlier}
                 accessibilityRole="button"
-                accessibilityLabel="আগের পৃষ্ঠাগুলো দেখুন"
+                accessibilityLabel={tr.reader.earlierPages}
                 style={({ pressed }) => [styles.loadEarlier, pressed && { opacity: 0.7 }]}
               >
                 <MaterialCommunityIcons name="chevron-double-up" size={20} color={t.greenDark} />
                 <Bn size={13.5} bold color={t.greenDark}>
-                  আগের পৃষ্ঠাগুলো দেখুন
+                  {tr.reader.earlierPages}
                 </Bn>
               </Pressable>
             ) : undefined
@@ -220,37 +222,37 @@ export default function Reader() {
           <>
             {playerOpen ? <ClipPlayerStrip onExpand={() => setPlayerShrunk(false)} /> : null}
             <View style={styles.nav}>
-              <NavButton icon="chevron-up" label="আগের পৃষ্ঠা" disabled={current <= FIRST_PAGE} onPress={() => goTo(current - 1)} />
+              <NavButton icon="chevron-up" label={tr.reader.previousPage} disabled={current <= FIRST_PAGE} onPress={() => goTo(current - 1)} />
               <AidToggle
                 icon="speedometer-slow"
-                text={`${bnNum(clipRate)}×`}
+                text={`${tr.common.num(clipRate)}×`}
                 on={clipRate !== 1}
-                label={`উচ্চারণের গতি ${bnNum(clipRate)}× — বদলাতে চাপুন`}
+                label={tr.audio.speedLabel(clipRate)}
                 onPress={() => setClipRate(CLIP_RATES[(CLIP_RATES.indexOf(clipRate as (typeof CLIP_RATES)[number]) + 1) % CLIP_RATES.length])}
               />
               <Pressable
                 onPress={() => router.push('/contents')}
                 accessibilityRole="button"
-                accessibilityLabel="সূচিপত্র"
+                accessibilityLabel={tr.screens.contents}
                 style={styles.indicator}
               >
                 <Bn size={14} bold color={t.greenDark}>
-                  পৃষ্ঠা {bnNum(current)} / {bnNum(LAST_PAGE)}
+                  {tr.reader.pageOf(current, LAST_PAGE)}
                 </Bn>
                 <Bn size={11.5} color={t.muted}>
-                  {page.status === 'scan-only' ? 'মূল ছবি' : page.status === 'draft' ? 'ডিজিটাল (খসড়া)' : 'ডিজিটাল'}
+                  {page.status === 'scan-only' ? tr.reader.statusScan : page.status === 'draft' ? tr.reader.statusDraft : tr.reader.statusDigital}
                 </Bn>
               </Pressable>
               <AidToggle
                 icon="repeat"
-                text={`${bnNum(clipRepeat)}×`}
+                text={`${tr.common.num(clipRepeat)}×`}
                 on={clipRepeat !== 1}
-                label={`প্রতিটি উচ্চারণ ${bnNum(clipRepeat)} বার বাজবে — বদলাতে চাপুন`}
+                label={tr.audio.repeatLabel(clipRepeat)}
                 onPress={() =>
                   setClipRepeat(CLIP_REPEATS[(CLIP_REPEATS.indexOf(clipRepeat as (typeof CLIP_REPEATS)[number]) + 1) % CLIP_REPEATS.length])
                 }
               />
-              <NavButton icon="chevron-down" label="পরের পৃষ্ঠা" disabled={current >= LAST_PAGE} onPress={() => goTo(current + 1)} />
+              <NavButton icon="chevron-down" label={tr.reader.nextPage} disabled={current >= LAST_PAGE} onPress={() => goTo(current + 1)} />
             </View>
             <ExplanationPlayer />
           </>

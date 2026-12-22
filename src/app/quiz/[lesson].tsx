@@ -7,9 +7,10 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { ArabicTappable } from '@/components/arabic/ArabicTappable';
 import { Ar, Bn } from '@/components/ui/Text';
 import { Button, Card, Empty, ProgressBar, Screen, SectionTitle } from '@/components/ui/kit';
-import { bnNum, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
+import { MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { getQuizStats, recordQuizAnswer, type QuizStat } from '@/database/queries';
 import { useSettings, useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 import { audio, useAudioState } from '@/services/audio';
 import { hasAudio } from '@/services/content/assets';
 import { lessonItems } from '@/services/content/items';
@@ -25,6 +26,7 @@ export default function Quiz() {
   const { lesson: lessonId } = useLocalSearchParams<{ lesson: string }>();
   const db = useSQLiteContext();
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const { fontScale } = useSettings();
   const lesson = getLesson(lessonId);
@@ -103,16 +105,16 @@ export default function Quiz() {
   if (!lesson || !canQuiz(pool)) {
     return (
       <Screen>
-        <Stack.Screen options={{ title: 'শুনে চিনুন' }} />
+        <Stack.Screen options={{ title: tr.screens.quiz }} />
         <Empty
           icon="microphone-off"
-          text="এই পাঠের যথেষ্ট অডিও এখনো রেকর্ড হয়নি। অন্তত দুটি রেকর্ড করা উচ্চারণ থাকলে কুইজ খেলা যাবে।"
+          text={tr.quiz.notEnough}
         />
       </Screen>
     );
   }
 
-  const title = `শুনে চিনুন — ${lesson.label}`;
+  const title = tr.quiz.title(lesson.label);
 
   if (finished) {
     const total = questions.length;
@@ -122,17 +124,17 @@ export default function Quiz() {
         <Card style={{ alignItems: 'center' }}>
           <MaterialCommunityIcons name={score === total ? 'trophy-outline' : 'star-circle-outline'} size={48} color={t.gold} />
           <Bn size={20} bold align="center">
-            {bnNum(total)}টির মধ্যে {bnNum(score)}টি সঠিক
+            {tr.quiz.result(score, total)}
           </Bn>
           <ProgressBar value={score / total} color={t.green} />
           <Bn size={13} color={t.muted} align="center">
-            {score === total ? 'মাশাআল্লাহ! সবগুলো সঠিক হয়েছে।' : 'ভুলগুলো আবার শুনুন, তারপর আরেকবার চেষ্টা করুন।'}
+            {score === total ? tr.quiz.allRight : tr.quiz.tryAgain}
           </Bn>
         </Card>
 
         {missed.length > 0 ? (
           <>
-            <SectionTitle>যেগুলো ভুল হয়েছে — চেপে শুনুন</SectionTitle>
+            <SectionTitle>{tr.quiz.missed}</SectionTitle>
             <View style={styles.missed}>
               {missed.map((el) => (
                 <ArabicTappable key={el.audioId} el={el} size={Math.round(28 * fontScale)} variant="inline" />
@@ -141,8 +143,8 @@ export default function Quiz() {
           </>
         ) : null}
 
-        <Button label="আবার খেলুন" icon="refresh" onPress={() => setRound((r) => r + 1)} />
-        <Button label="ফিরে যান" icon="arrow-left" variant="ghost" onPress={() => router.back()} />
+        <Button label={tr.quiz.playAgain} icon="refresh" onPress={() => setRound((r) => r + 1)} />
+        <Button label={tr.common.back} icon="arrow-left" variant="ghost" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -162,14 +164,14 @@ export default function Quiz() {
       <Stack.Screen options={{ title }} />
       <View style={{ gap: 4 }}>
         <Bn size={13} color={t.muted}>
-          প্রশ্ন {bnNum(index + 1)} / {bnNum(questions!.length)} • সঠিক {bnNum(score)}
+          {tr.quiz.status(index + 1, questions!.length, score)}
         </Bn>
         <ProgressBar value={index / questions!.length} color={t.green} />
       </View>
 
       <Card style={{ alignItems: 'center', gap: space.md }}>
         <Bn size={15} bold align="center">
-          শুনুন, তারপর সঠিকটি বেছে নিন
+          {tr.quiz.prompt}
         </Bn>
         <ListenButton onPress={playTarget} />
       </Card>
@@ -210,13 +212,13 @@ export default function Quiz() {
       {chosen ? (
         <>
           <Bn size={14} bold align="center" color={chosen.audioId === q.target.audioId ? t.green : t.danger}>
-            {chosen.audioId === q.target.audioId ? 'সঠিক হয়েছে!' : 'হয়নি — সবুজটি সঠিক। আবার শুনে নিন।'}
+            {chosen.audioId === q.target.audioId ? tr.quiz.right : tr.quiz.wrong}
           </Bn>
           <Bn size={12} color={t.muted} align="center">
-            তুলনা করতে যেকোনো উত্তরে চাপ দিয়ে শুনুন।
+            {tr.quiz.compare}
           </Bn>
           <Button
-            label={index + 1 < questions!.length ? 'পরের প্রশ্ন' : 'ফলাফল দেখুন'}
+            label={index + 1 < questions!.length ? tr.quiz.next : tr.quiz.results}
             icon="arrow-right"
             onPress={next}
           />
@@ -228,13 +230,14 @@ export default function Quiz() {
 
 function ListenButton({ onPress }: { onPress: () => void }) {
   const t = useTheme();
+  const tr = useT();
   const styles = useMemo(() => createStyles(t), [t]);
   const playing = useAudioState((s) => s.clip.status === 'playing');
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel="আবার শুনুন" style={styles.listen}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={tr.quiz.listenAgain} style={styles.listen}>
       <MaterialCommunityIcons name={playing ? 'volume-high' : 'volume-medium'} size={40} color={t.onPrimary} />
       <Bn size={12.5} bold color={t.onPrimary}>
-        আবার শুনুন
+        {tr.quiz.listenAgain}
       </Bn>
     </Pressable>
   );

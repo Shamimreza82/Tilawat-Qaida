@@ -9,9 +9,10 @@ import { ArabicTappable } from '@/components/arabic/ArabicTappable';
 import { PendingToast } from '@/components/audio/PendingToast';
 import { Bn } from '@/components/ui/Text';
 import { Card, Empty, Screen, SectionTitle } from '@/components/ui/kit';
-import { bnNum, MIN_TOUCH, radius, space } from '@/constants/theme';
+import { MIN_TOUCH, radius, space } from '@/constants/theme';
 import { recordPracticeTap } from '@/database/queries';
 import { useSettings, useTheme } from '@/hooks/useSettings';
+import { useT } from '@/i18n';
 import { audio } from '@/services/audio';
 import { getLesson, getPage, isCurated, pagesOfLesson } from '@/services/content/pages';
 import { collectElements } from '@/services/content/walk';
@@ -26,6 +27,7 @@ export default function Practice() {
   const db = useSQLiteContext();
   const insets = useSafeAreaInsets();
   const t = useTheme();
+  const tr = useT();
   const { fontScale } = useSettings();
   const lesson = getLesson(lessonId);
 
@@ -63,7 +65,7 @@ export default function Practice() {
       audio.playClip(el.audioId);
       onTap(el);
     },
-    [all, onTap],
+    [all, onTap, setIndex],
   );
 
   useEffect(() => () => audio.stopClip(), []);
@@ -71,29 +73,29 @@ export default function Practice() {
   if (!lesson || all.length === 0) {
     return (
       <Screen>
-        <Empty icon="progress-clock" text="এই পাঠের ডিজিটাল পৃষ্ঠা এখনো তৈরি হয়নি।" />
+        <Empty icon="progress-clock" text={tr.practice.empty} />
       </Screen>
     );
   }
 
   return (
     <View style={{ flex: 1 }}>
-      <Stack.Screen options={{ title: `অনুশীলন — ${lesson.label}` }} />
+      <Stack.Screen options={{ title: tr.practice.title(lesson.label) }} />
       <Screen>
         {focus ? (
           <Card style={styles.focusCard}>
             <Bn size={12.5} color={t.muted} align="center">
-              {bnNum(index + 1)} / {bnNum(all.length)}
+              {tr.common.num(index + 1)} / {tr.common.num(all.length)}
             </Bn>
             <View style={styles.focusItem}>
               <ArabicTappable key={focus.id} el={focus} size={Math.round(64 * fontScale)} variant="inline" onTap={onTap} />
             </View>
             <View style={styles.focusNav}>
-              <RoundBtn icon="chevron-right" label="আগেরটি" onPress={() => playFocus(Math.max(0, index - 1))} disabled={index === 0} />
-              <RoundBtn icon="shuffle-variant" label="এলোমেলো" onPress={() => playFocus(Math.floor(Math.random() * all.length))} />
+              <RoundBtn icon="chevron-right" label={tr.practice.previous} onPress={() => playFocus(Math.max(0, index - 1))} disabled={index === 0} />
+              <RoundBtn icon="shuffle-variant" label={tr.practice.shuffle} onPress={() => playFocus(Math.floor(Math.random() * all.length))} />
               <RoundBtn
                 icon="chevron-left"
-                label="পরেরটি"
+                label={tr.practice.next}
                 onPress={() => playFocus(Math.min(all.length - 1, index + 1))}
                 disabled={index === all.length - 1}
               />
@@ -103,7 +105,7 @@ export default function Practice() {
 
         {groups.map((g) => (
           <View key={g.page} style={{ gap: space.sm }}>
-            <SectionTitle>পৃষ্ঠা {bnNum(g.page)}</SectionTitle>
+            <SectionTitle>{tr.common.page(g.page)}</SectionTitle>
             <View style={styles.chips}>
               {g.items.map((el) => (
                 <ArabicTappable
