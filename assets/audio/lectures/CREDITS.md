@@ -1,5 +1,11 @@
 # Lecture audio credits
 
+**Removed 2026-12-22.** All Urdu lectures below were taken out of the app at the app owner's request: the
+`.m4a` files and the `lectures` entries in `content/lessons.json` are gone (they remain in git history).
+This file stays as the permission record that other `CREDITS.md` history notes point to, since per-item
+clips were once cut from these lectures. The lecture player (`LecturePlayer`, the `lecture` audio channel)
+is still in the code and shows nothing while no lesson lists a lecture.
+
 - `lecture__lesson-01.m4a` — audio from **Qamar Apps**, *Noorani Qaida – Indian Edition, Lesson 01*
   (https://www.youtube.com/@Qamarapps/courses). Used with permission of the channel owner, as confirmed
   by the app owner (2026-12-18). Supplementary lesson lecture only; not a per-item clip and not a

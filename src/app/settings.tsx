@@ -215,6 +215,7 @@ export default function Settings() {
         <Bn size={14} align="center">
           আস-সিরাত তিলাওয়াত কায়দা — ইন্টারঅ্যাকটিভ সংস্করণ
         </Bn>
+        <Info label="মূল বইয়ের প্রকাশক" value="As-Sirat Publications" />
         <Info label="সংস্করণ" value={bnNum(Constants.expoConfig?.version ?? '1.0.0')} />
         <Button label="অভিভাবক ও শিক্ষকের নির্দেশিকা" icon="account-supervisor-outline" variant="ghost" onPress={() => router.push('/about')} />
         <Bn size={12} color={t.muted}>

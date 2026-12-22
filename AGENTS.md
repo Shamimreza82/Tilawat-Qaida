@@ -1,6 +1,6 @@
 # AGENTS.md
 
-*As Sirat Tilawat Qaida* — an offline Expo SDK 58 / React Native 0.88 (React 19.3) app, Android-primary and iOS-ready, with no backend or login. It digitizes the printed Bengali *Tilawat Qaida* (pages 5–54); the printed book is the source of truth. Read `docs/APP_ARCHITECTURE.md` and `docs/CONTENT_SCHEMA.md` before structural changes.
+*As Sirat Tilawat Qaida* — an offline Expo SDK 58 / React Native 0.88 (React 19.3) app, Android-primary and iOS-ready, with no backend or login. It digitizes the printed Bengali *Tilawat Qaida* in the **As-Sirat Publications** edition (pages 5–54; As-Sirat Publications is a sister organisation of As-Sirat Welfare Foundation); that printed edition is the source of truth. Read `docs/APP_ARCHITECTURE.md` and `docs/CONTENT_SCHEMA.md` before structural changes.
 
 ## Commands
 

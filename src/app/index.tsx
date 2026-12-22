@@ -1,8 +1,10 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { AppLogo } from '@/components/AppLogo';
+import { CoverStart } from '@/components/CoverStart';
 import { Onboarding } from '@/components/Onboarding';
 import { Ar, Bn } from '@/components/ui/Text';
 import { Card, ProgressBar, Screen, type IconName } from '@/components/ui/kit';
@@ -12,6 +14,9 @@ import { useSettings, useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
 import { FIRST_PAGE, LESSONS, PAGE_COUNT, getLesson, getPage, printedFromId } from '@/services/content/pages';
 import { computeStreak } from '@/services/progress/daily';
+
+/** The cover start screen shows once per app launch; coming back to Home later skips it. */
+let coverShown = false;
 
 type MenuHref = '/contents' | '/lessons' | '/practice' | '/bookmarks' | '/progress' | '/settings' | '/about';
 
@@ -33,6 +38,11 @@ export default function Home() {
   const completed = useUserQuery(getCompletedLessons, new Set());
   const daily = useUserQuery(getDailyActivity, { todayPages: 0, todayAnswers: 0, activeDays: [] });
   const { ready, onboarded, setOnboarded, dailyGoal } = useSettings();
+  const [showCover, setShowCover] = useState(!coverShown);
+  const closeCover = () => {
+    coverShown = true;
+    setShowCover(false);
+  };
   const streak = computeStreak(daily.activeDays);
   const goalMet = daily.todayPages >= dailyGoal;
   const nextLesson = LESSONS.find((l) => !completed.has(l.id));
@@ -43,15 +53,21 @@ export default function Home() {
   return (
     <Screen padTop>
       <View style={styles.hero}>
-        <Ar size={34} bold color={t.greenDark}>
-          قاعدة التلاوة
-        </Ar>
-        <Bn size={24} bold color={t.green} align="center">
-          আস-সিরাত তিলাওয়াত কায়দা
-        </Bn>
-        <Bn size={13.5} color={t.inkSoft} align="center">
-          বইয়ের প্রতিটি হরফ চাপুন — সহীহ উচ্চারণ শুনুন
-        </Bn>
+        <View style={styles.heroText}>
+          <AppLogo />
+          <Ar size={30} bold color={t.greenDark}>
+            قاعدة التلاوة
+          </Ar>
+          <Bn size={21} bold color={t.green} align="center">
+            আস-সিরাত তিলাওয়াত কায়দা
+          </Bn>
+          <Bn size={12} color={t.muted} align="center">
+            As-Sirat Publications
+          </Bn>
+          <Bn size={13} color={t.inkSoft} align="center">
+            বইয়ের প্রতিটি হরফ চাপুন — সহীহ উচ্চারণ শুনুন
+          </Bn>
+        </View>
       </View>
 
       <Card style={styles.continue}>
@@ -163,14 +179,24 @@ export default function Home() {
         ))}
       </View>
 
-      <Onboarding visible={ready && !onboarded} onDone={() => setOnboarded(true)} />
+      <CoverStart
+        visible={showCover}
+        lastPage={last}
+        onStart={closeCover}
+        onContinue={() => {
+          closeCover();
+          router.push({ pathname: '/reader/[page]', params: { page: String(last ?? FIRST_PAGE) } });
+        }}
+      />
+      <Onboarding visible={ready && !onboarded && !showCover} onDone={() => setOnboarded(true)} />
     </Screen>
   );
 }
 
 const createStyles = (t: Palette) =>
   StyleSheet.create({
-    hero: { alignItems: 'center', gap: 2, paddingVertical: space.md },
+    hero: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md },
+    heroText: { flex: 1, alignItems: 'center', gap: 2 },
     continue: { backgroundColor: t.heroBg, borderColor: t.green, gap: 2 },
     continueBtn: {
       flexDirection: 'row',

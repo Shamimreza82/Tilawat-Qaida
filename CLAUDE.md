@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 *As Sirat Tilawat Qaida* is an offline Expo (SDK 58) / React Native app for Android (iOS-ready) that digitizes the printed Bengali
-*Tilawat Qaida* book (printed pages 5–54). It has no backend and no login. Every Arabic item is tappable
+*Tilawat Qaida* book, As-Sirat Publications edition (printed pages 5–54). It has no backend and no login. Every Arabic item is tappable
 and plays a Qari recording, and every page has a Bengali explanation recording. The printed book is the
 source of truth. Read `docs/APP_ARCHITECTURE.md` and `docs/CONTENT_SCHEMA.md` before making structural changes.
 

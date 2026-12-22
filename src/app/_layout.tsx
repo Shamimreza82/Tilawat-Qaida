@@ -75,6 +75,10 @@ function AppShell() {
           name="scan/[page]"
           options={{ presentation: 'fullScreenModal', headerShown: false, contentStyle: { backgroundColor: '#111' } }}
         />
+        <Stack.Screen
+          name="cover/[side]"
+          options={{ presentation: 'fullScreenModal', headerShown: false, contentStyle: { backgroundColor: '#111' } }}
+        />
         <Stack.Screen name="practice/index" options={{ title: 'অনুশীলন' }} />
         <Stack.Screen name="practice/[lesson]" options={{ title: 'অনুশীলন' }} />
         <Stack.Screen name="quiz/[lesson]" options={{ title: 'শুনে চিনুন' }} />

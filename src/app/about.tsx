@@ -1,13 +1,16 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
+import { AppLogo } from '@/components/AppLogo';
 import { Onboarding } from '@/components/Onboarding';
 import { Ar, Bn } from '@/components/ui/Text';
 import { Button, Card, Screen, SectionTitle, type IconName } from '@/components/ui/kit';
-import { bnNum, space } from '@/constants/theme';
+import { bnNum, radius, space } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
+import { COVER_ASPECT, COVERS } from '@/services/content/assets';
 import { LESSONS } from '@/services/content/pages';
 
 const TIPS: { icon: IconName; text: string }[] = [
@@ -25,13 +28,50 @@ export default function About() {
 
   return (
     <Screen>
+      <View style={{ alignItems: 'center', gap: space.xs, paddingVertical: space.sm }}>
+        <AppLogo size={104} />
+        <Bn size={19} bold color={t.green} align="center">
+          আস-সিরাত তিলাওয়াত কায়দা
+        </Bn>
+      </View>
+
+      <SectionTitle>মূল বই</SectionTitle>
+      <View style={{ flexDirection: 'row', gap: space.md }}>
+        {(['front', 'back'] as const).map((side) => (
+          <Pressable
+            key={side}
+            onPress={() => router.push({ pathname: '/cover/[side]', params: { side } })}
+            accessibilityRole="imagebutton"
+            accessibilityLabel={`মূল বইয়ের ${COVERS[side].label} — বড় করে দেখুন`}
+            style={({ pressed }) => [{ flex: 1, alignItems: 'center', gap: space.xs }, pressed && { opacity: 0.85 }]}
+          >
+            <Image
+              source={COVERS[side].source}
+              style={{ width: '100%', aspectRatio: COVER_ASPECT, borderRadius: radius.sm, borderWidth: 1, borderColor: t.border }}
+              contentFit="cover"
+              transition={0}
+            />
+            <Bn size={13} color={t.inkSoft}>
+              {COVERS[side].label}
+            </Bn>
+          </Pressable>
+        ))}
+      </View>
+
       <Card>
         <Ar size={28} color={t.greenDark}>
           قاعدة التلاوة
         </Ar>
         <Bn size={14} color={t.inkSoft} align="center">
-          ছাপা “তিলাওয়াত কায়দা” বইয়ের (পৃষ্ঠা {bnNum(LESSONS[0].startPage)}–{bnNum(LESSONS.at(-1)!.endPage)}) ডিজিটাল সংস্করণ।
-          প্রতিটি আরবি হরফ ও শব্দ চাপলে রেকর্ড করা উচ্চারণ শোনা যায়, আর প্রতিটি পৃষ্ঠার বাংলা ব্যাখ্যা শোনার ব্যবস্থা আছে।
+          As-Sirat Publications প্রকাশিত ছাপা “তিলাওয়াত কায়দা” বইয়ের (পৃষ্ঠা {bnNum(LESSONS[0].startPage)}–
+          {bnNum(LESSONS.at(-1)!.endPage)}) ডিজিটাল সংস্করণ। প্রতিটি আরবি হরফ ও শব্দ চাপলে রেকর্ড করা উচ্চারণ শোনা যায়, আর প্রতিটি
+          পৃষ্ঠার বাংলা ব্যাখ্যা শোনার ব্যবস্থা আছে।
+        </Bn>
+        <Bn size={13} bold color={t.greenDark} align="center">
+          প্রকাশক: As-Sirat Publications
+        </Bn>
+        <Bn size={12} color={t.muted} align="center">
+          A sister organisation of As-Sirat Welfare Foundation.
         </Bn>
       </Card>
 
