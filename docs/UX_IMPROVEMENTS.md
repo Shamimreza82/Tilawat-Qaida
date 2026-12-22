@@ -85,8 +85,8 @@ background playback intentionally disabled.
     the reader; `app.json` orientation is now `default` (takes effect in the next native build).
 13. Share progress summary as text (offline, no backend). — ✅ system share sheet on the Progress screen.
 14. About / parent info page explaining the curriculum and how to study with a teacher. — ✅ `src/app/about.tsx`.
-15. Bengali/English UI language toggle (if English-medium learners are expected). — ⏸ not done: needs a
-    decision that English-medium learners are a target, and every UI string translated.
+15. Bengali/English UI language toggle (if English-medium learners are expected). — ✅ asked on first launch and
+    changeable in Settings; covers the interface and the book text (`APP_ARCHITECTURE.md §12`).
 
 ## Constraints to respect
 - No TTS or substitute audio; keep missing-recording states honest.

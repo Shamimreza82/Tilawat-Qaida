@@ -17,6 +17,7 @@ npx jest -t "rapid re-taps"                                  # filter by test na
 
 npm run content:build        # regenerate content/generated/* and docs/audio/curated-arabic-recording-list.csv
 npm run content:validate     # verify content; required before a content change is done
+npm run content:translations # add new book lines to content/translations/en.json; `-- --sheet` also writes the review sheet
 npm run content:extract      # Python 3: re-extract DOCX → content/_extracted, regenerate analysis docs
 npm run audio:import -- --dir <folder> --dry-run   # preview WAV → m4a import mapping; writes nothing
 npm run audio:import -- --dir <folder>             # import recordings (needs ffmpeg); rebuilds registry
@@ -36,6 +37,7 @@ npm run audio:import -- --take <file.wav> --set curated   # split one long take 
 - **Never set `status: 'verified'`** — only the Qari/proofreader can sign off; curated pages stay `draft`.
 - **Honest audio**: no TTS and no substitute/fallback clips. A missing recording is *pending* and the UI shows that state.
 - `content/` is read-only and bundled. SQLite (`src/database/`) stores only learner state (progress, bookmarks, settings, practice taps).
+- **English is a separate draft**: `content/translations/en.json` holds one English line per Bengali line, with `{1}` for its Arabic pieces (`docs/CONTENT_SCHEMA.md §7`). Translate only what is printed. Never set `reviewed: true`; only the Qari/proofreader can.
 - Arabic text always uses `writingDirection: 'rtl'` and never `letterSpacing` (it breaks Arabic joining).
 
 ### Authoring pages
@@ -67,7 +69,8 @@ scripts/build-content-index.ts ─► content/generated/*.ts           (generate
 - **Pure data access**: `src/services/content/pages.ts` must not `require()` assets — Node scripts and Jest import it. App-only asset resolution lives in `assets.ts` via the generated Metro `require()` maps.
 - **Audio**: `src/services/audio/AudioService.ts` is a platform-independent, unit-tested state machine with `clip` and `explanation` channels behind a mockable `PlayerDriver`. `src/services/audio/index.ts` owns the single app-wide expo-audio instance and `useAudioState`/`useClipStatus` (`useSyncExternalStore`). Components never create their own player. Behavior rules are in the header comment of `AudioService.ts` and `APP_ARCHITECTURE.md §6` (re-tap restarts, stale tokens dropped, tap pauses explanation without auto-resume, background pauses all audio).
 - **Database**: `src/database/schema.ts` migrates via `PRAGMA user_version`; append to `MIGRATIONS`, never edit existing entries. All reads/writes go through `src/database/queries.ts`, which notifies subscribers; `useUserQuery` re-runs queries on learner-state change.
-- **UI/fonts**: bundled Noto Naskh Arabic and Noto Serif Bengali (`src/constants/theme.ts`). UI text is Bengali; `bnNum()` converts digits to Bengali numerals.
+- **UI/fonts**: bundled Noto Naskh Arabic and Noto Serif Bengali (`src/constants/theme.ts`). UI text is
+  Bengali or English: add every string to both `src/i18n/bn.ts` and `en.ts` and read it with `useT()`; format numbers with `tr.common.num()`.
 - **Web/Expo quirks**: `metro.config.js` bundles `wasm` as an asset and sets COEP/COOP middleware for `expo-sqlite` on web. `app.json` blocks microphone/storage permissions and disables audio recording/background playback.
 
 ## Expo & native builds

@@ -4,12 +4,14 @@
  * adds a line with empty English for every untranslated one. Never changes or deletes English text.
  *
  * Run: npm run content:translations
+ *      npm run content:translations -- --sheet   also writes docs/ENGLISH_TRANSLATION_REVIEW.html for the reviewer
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { LESSONS, PAGE_NUMBERS, getPage } from '../src/services/content/pages';
 import { checkEntry, lessonLines, pageLines, type Translations } from '../src/services/content/translate';
+import { reviewRows, reviewSheet } from './review-sheet';
 
 const FILE = path.resolve(__dirname, '..', 'content', 'translations', 'en.json');
 
@@ -29,3 +31,9 @@ for (const l of source) {
   for (const p of problems) console.log(`  ✗ ${l.key}: ${p}`);
 }
 for (const k of unused) console.log(`  ? ${k}: no such line in the book (move its English or remove it by hand)`);
+
+if (process.argv.includes('--sheet')) {
+  const rows = reviewRows();
+  fs.writeFileSync(path.resolve(__dirname, '..', 'docs', 'ENGLISH_TRANSLATION_REVIEW.html'), reviewSheet(rows));
+  console.log(`review sheet: ${rows.length} rows`);
+}

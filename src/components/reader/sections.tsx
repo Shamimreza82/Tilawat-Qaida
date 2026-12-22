@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useRef } from 'react';
+import { createContext, useContext, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import { ArabicTappable } from '@/components/arabic/ArabicTappable';
@@ -7,6 +7,7 @@ import { arabicSize, MIN_TOUCH, radius, space, type Palette } from '@/constants/
 import { useTheme } from '@/hooks/useSettings';
 import { useT } from '@/i18n';
 import { arabicOnly, groupRtl, isBreak } from '@/services/content/runs';
+import { CELL_PADDING, fitTable } from '@/services/content/tableFit';
 import type {
   Element,
   GridSection,
@@ -29,10 +30,19 @@ function useThemedStyles() {
 // ---------------------------------------------------------------------------
 // Runs (mixed Bengali / Arabic lines)
 
-export function Runs({ runs, size = 16, bold, align = 'left' }: { runs: Run[]; size?: number; bold?: boolean; align?: 'left' | 'center' }) {
+interface RunsProps {
+  runs: Run[];
+  size?: number;
+  bold?: boolean;
+  align?: 'left' | 'center';
+  /** Scale of the Bengali/English text when it differs from the reader's (tables). Arabic is not affected. */
+  textScale?: number;
+}
+
+export function Runs({ runs, size = 16, bold, align = 'left', textScale }: RunsProps) {
   const { scale, onTap } = useReader();
   const styles = useThemedStyles();
-  const bnSize = Math.round(size * scale);
+  const bnSize = Math.round(size * (textScale ?? scale));
   // Pure-Arabic content reads right-to-left.
   const rtl = arabicOnly(runs);
   const render = (r: Run, i: number) => {
@@ -173,17 +183,29 @@ function GroupsView({ s }: { s: GroupRowsSection }) {
 // ---------------------------------------------------------------------------
 // Table
 
+const HEADER_SIZE = 15;
+const CELL_SIZE = 13.5;
+
 function TableView({ s }: { s: TableSection }) {
   const t = useTheme();
   const styles = useThemedStyles();
+  const { scale } = useReader();
+  const [width, setWidth] = useState(0);
   const widths = s.widths ?? (s.rows[0]?.cells.map(() => 1) || []);
+  const fit = useMemo(
+    () =>
+      width > 0
+        ? fitTable([...(s.header ? [s.header] : []), ...s.rows.map((r) => r.cells)], s.header ? HEADER_SIZE : CELL_SIZE, scale, width)
+        : null,
+    [s, scale, width],
+  );
   const renderCell = (cell: Run[], key: number, header = false, rowWidths = widths) => (
-    <View key={key} style={[styles.tableCell, { flex: rowWidths[key] ?? 1 }, header && styles.tableHead]}>
-      <Runs runs={cell} size={header ? 15 : 13.5} bold={header} align={arabicOnly(cell) || header ? 'center' : 'left'} />
+    <View key={key} style={[styles.tableCell, { flex: rowWidths[key] ?? 1, minWidth: fit?.minWidths[key] }, header && styles.tableHead]}>
+      <Runs runs={cell} size={header ? HEADER_SIZE : CELL_SIZE} textScale={fit?.scale} bold={header} align={arabicOnly(cell) || header ? 'center' : 'left'} />
     </View>
   );
   return (
-    <View style={styles.grid}>
+    <View style={styles.grid} onLayout={(e) => setWidth(Math.floor(e.nativeEvent.layout.width) - 2)}>
       {s.header ? <View style={styles.tableRow}>{s.header.map((h, i) => renderCell(h, i, true))}</View> : null}
       {s.rows.map((row, r) => (
         <View
@@ -319,7 +341,7 @@ const createStyles = (t: Palette) =>
 
     tableRow: { flexDirection: 'row', borderBottomWidth: hair, borderBottomColor: t.borderStrong },
     tableCell: {
-      paddingHorizontal: 6,
+      paddingHorizontal: CELL_PADDING / 2,
       paddingVertical: 6,
       borderRightWidth: hair,
       borderRightColor: t.border,

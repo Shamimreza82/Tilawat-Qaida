@@ -26,6 +26,7 @@ npx jest -t "rapid re-taps"                                  # tests whose name 
 
 npm run content:build        # regenerate content/generated/* and docs/audio/curated-arabic-recording-list.csv
 npm run content:validate     # content checks; must pass before a page change is done
+npm run content:translations # add new book lines to content/translations/en.json; `-- --sheet` also writes the review sheet
 npm run content:extract      # Python: re-extract DOCX → content/_extracted, regenerate the analysis docs
 ```
 
@@ -45,6 +46,7 @@ Run `content:build` after adding or removing a page file in `content/pages/` or 
   and the UI shows that state.
 - **Book content is read-only and bundled** (`content/`). SQLite (`src/database/`) stores only learner
   state: progress, bookmarks, settings and practice taps.
+- **English is a separate draft**: `content/translations/en.json` holds one English line per Bengali line, with `{1}` for its Arabic pieces (`docs/CONTENT_SCHEMA.md §7`). Translate only what is printed. Never set `reviewed: true`; only the Qari/proofreader can.
 - Arabic text always uses `writingDirection: 'rtl'` and never `letterSpacing`, because letter spacing
   breaks Arabic joining.
 
@@ -104,7 +106,7 @@ content/generated/{curated-pages,scans,audio-registry,hotspots}.ts    (generated
 - Routes live in `src/app/`; the screens are registered in `_layout.tsx`. The reader
   (`reader/[page].tsx`) is a vertical, virtualized list of pages. `scan/[page]` is a full-screen scan modal.
 - Fonts are bundled Noto Naskh Arabic and Noto Serif Bengali (`src/constants/theme.ts`). UI text is
-  Bengali; `bnNum()` converts digits to Bengali numerals.
+  Bengali or English: add every string to both `src/i18n/bn.ts` and `en.ts` and read it with `useT()`; format numbers with `tr.common.num()`.
 
 ### Generated docs
 `docs/AUDIO_REQUIREMENTS.md`, `PAGE_MAPPING.md`, `UNRESOLVED_CONTENT.md` and `BOOK_CONTENT_INVENTORY.md` are

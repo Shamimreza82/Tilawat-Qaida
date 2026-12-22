@@ -547,7 +547,7 @@
     },
     "p009.finger.say.c3#2": {
       "bn": "নিচে হাত রেখে উভয়টার\nদিকে দেখে উচ্চারণ",
-      "en": "With your finger below: look at both and pronounce"
+      "en": "With your finger below: look at both and say the sound"
     },
     "p009.finger.answer.c1#1": {
       "bn": "হরফের নাম কি ?",
@@ -567,7 +567,7 @@
     },
     "p009.finger.answer.c3#1": {
       "bn": "উচ্চারণ কি ?",
-      "en": "What is the pronunciation?"
+      "en": "How does it sound?"
     },
     "p009.finger.answer.c3#2": {
       "bn": "আ",
@@ -959,7 +959,7 @@
     },
     "p021.test-days.r1.c2#1": {
       "bn": "কার্যদিবস",
-      "en": "Working days"
+      "en": "Work days"
     },
     "p021.test-days.r1.c3#1": {
       "bn": "২য় ও ৩য় শ্রেণি : ৩৪ দিন",
@@ -1583,7 +1583,7 @@
     },
     "p031.test-days.r1.c2#1": {
       "bn": "কার্যদিবস",
-      "en": "Working days"
+      "en": "Work days"
     },
     "p031.test-days.r1.c3#1": {
       "bn": "নার্সারি ও ১ম শ্রেণি : ৩২ দিন",

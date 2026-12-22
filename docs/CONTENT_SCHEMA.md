@@ -68,7 +68,7 @@ type Section =
 ## 4. User state (SQLite, `src/database`)
 | Table | Columns | Purpose |
 |---|---|---|
-| `kv` | `key TEXT PK, value TEXT` | settings (font scale, view mode, theme, clip speed/repeat, daily goal, onboarded), `last_page` |
+| `kv` | `key TEXT PK, value TEXT` | settings (language, font scale, view mode, theme, clip speed/repeat, daily goal, onboarded), `last_page` |
 | `page_visits` | `page_id TEXT PK, first_opened_at INT, last_opened_at INT, open_count INT` | progress, recent pages |
 | `bookmarks` | `page_id TEXT PK, created_at INT, note TEXT` (v2) | saved pages and the learner's label |
 | `lesson_completion` | `lesson_id TEXT PK, completed_at INT` | learner marks a lesson as done |
@@ -109,3 +109,18 @@ registry, the clip is **pending**. To add a recording:
 1. Name it after its ID (`ar.harakat.ba.fatha` → `ar__harakat__ba__fatha.m4a`).
 2. Put it in the folder for its kind (see `AUDIO_REQUIREMENTS.md §3`).
 3. Run `npm run content:build`, then `npm run content:validate`.
+
+## 7. English translation
+`content/translations/en.json` is `{ reviewed, lines }`. Each entry of `lines` is one printed line:
+`"p008.makharij.m15.c2#2": { "bn": "{1} …", "en": "{1} …" }`.
+- **Key:** `<slot>#<line>`, where the line number counts the forced breaks in that slot. Slots: `<sectionId>`,
+  `<sectionId>.caption`, `<sectionId>.h<col>`, `<rowId>`, `<rowId>.c<col>`, `lesson.<id>.label`, `lesson.<id>.topic<n>`,
+  `lesson.<id>.lecture<n>.title|credit|note`.
+- **`{1}`, `{2}` …** stand for the line's Arabic pieces. The English uses each exactly once, in any order.
+- **`bn`** is a copy of the Bengali line. If the page changes, the entry no longer matches: the app shows the
+  Bengali and `content:validate` fails until the English is checked again and `bn` is updated.
+- **`reviewed`** stays `false` until the Qari or proofreader approves the English. Only they can decide that.
+
+`npm run content:translations` adds new lines with empty English and never changes existing English; with
+`-- --sheet` it also writes `docs/ENGLISH_TRANSLATION_REVIEW.html`, the reviewer's sheet. `content:validate` fails on
+a missing, outdated or unknown entry, changed Arabic, or Bengali left in the English.
