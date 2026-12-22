@@ -1,5 +1,5 @@
 /**
- * Printed page ৮ — মাখরাজ: the 17 points of articulation.
+ * Page ৪ (printed page ৮ on the scan) — মাখরাজ: the 17 points of articulation.
  * Source: DOCX page 4 / PDF page 4. Status: draft.
  * Table columns are kept in the printed left-to-right order: ক্রমিক | বিবরণ | হরফ.
  * The extra lines for makhraj 15 (و / ب / م), printed between বিবরণ and হরফ, are placed in the বিবরণ cell.
@@ -56,7 +56,7 @@ function makharijTable(): TableSection {
 
 const page: BookPage = {
   id: 'p008',
-  printedPage: 8,
+  printedPage: 4,
   lessonId: 'lesson-01',
   status: 'draft',
   explanationAudioId: 'exp.p008',

@@ -1,5 +1,5 @@
 /**
- * Printed page ১২ — তৃতীয় পাঠ: each letter with its makhraj label and 12 drills (غ خ ق ك ج ش).
+ * Page ১৩ (printed page ১২ on the scan) — চতুর্থ পাঠ: each letter with its makhraj label and 12 drills (غ خ ق ك ج ش).
  * Source: DOCX page 8 / PDF page 8. Status: draft.
  * The book prints two 3×4 blocks side by side; the right block is read first. Each block becomes its
  * label + a 3-column grid, cells in reading order. Drill pairs are one item each (Q-003).
@@ -48,7 +48,7 @@ const BLOCKS: [slug: string, label: string, cells: string[]][] = [
 
 const page: BookPage = {
   id: 'p012',
-  printedPage: 12,
+  printedPage: 13,
   lessonId: 'lesson-03',
   status: 'draft',
   explanationAudioId: 'exp.p012',

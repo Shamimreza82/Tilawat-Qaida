@@ -1,5 +1,5 @@
 /**
- * Printed page ৪৪ — একাদশ পাঠ: the 5 cases where ر is read পুর (rules 2–5) and the first 2 cases where it is read বারিক.
+ * Page ৪০ (printed page ৪৪ on the scan) — একাদশ পাঠ: the 5 cases where ر is read পুর (rules 2–5) and the first 2 cases where it is read বারিক.
  * Source: DOCX page 40 / PDF page 40. Status: draft.
  * - The হরফে মুস্তা’লিয়াহ list in rule 4 is tappable letters. Words with a printed stop circle are tappable
  * -   without it. Rows of 5 are 3 + 2 on a phone, same reading order.
@@ -11,7 +11,7 @@ const el_p044_pur4 = scope('p044.pur4');
 
 const page: BookPage = {
   id: 'p044',
-  printedPage: 44,
+  printedPage: 40,
   lessonId: 'lesson-11',
   status: 'draft',
   explanationAudioId: 'exp.p044',

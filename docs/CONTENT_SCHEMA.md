@@ -21,8 +21,8 @@ taken from the raw DOCX. Once a page is curated, the curated list is authoritati
 type PageStatus = 'scan-only' | 'draft' | 'verified';
 
 interface BookPage {
-  id: PageId;                 // "p009" — printed page, zero-padded
-  printedPage: number;        // 9
+  id: PageId;                 // "p009" — permanent page name, not the page number (§5)
+  printedPage: number;        // 5 — position of the ID in pageOrder
   lessonId: LessonId;         // "lesson-02" (content/lessons.json)
   status: PageStatus;         // scan-only: not curated yet; draft: curated, awaiting Qari sign-off
   explanationAudioId: AudioId;// "exp.p009"
@@ -81,7 +81,7 @@ Times are Unix ms; `day` is the learner's local calendar day, `YYYY-MM-DD`. The 
 entries of `MIGRATIONS` after the stored version. All writes go through `src/database/queries.ts`. Book content is never stored here.
 
 ## 5. Stable IDs
-- **Page:** `pNNN` (printed page).
+- **Page:** `pNNN`. Page IDs (`pNNN`) are permanent names from the earlier edition, **not** page numbers: `pageOrder` in `content/lessons.json` sets the order and the numbers 1–50 (`p017` is page 7). Convert with `pageId()` / `printedFromId()`; never parse the ID. Likewise `lesson-04` is the 3rd lesson and `lesson-03` the 4th.
 - **Section:** `pNNN.<slug>`, written by hand in the page file (e.g. `p009.fatha-grid`). Never renumbered.
 - **Element:** `<sectionId>/<audioId>`; a repeat of the same item in one section gets `~2`, `~3`.
   Reordering a section therefore never moves audio or practice history to the wrong item.

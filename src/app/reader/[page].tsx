@@ -25,7 +25,7 @@ const PREPEND = 3;
 // Prepending pages while the learner scrolls up relies on `maintainVisibleContentPosition` to keep the
 // current page in place. react-native-web does not implement it: each prepend leaves the list at offset 0,
 // which fires `onStartReached` again, until every page down to the first is loaded and the reader shows
-// page 5 whatever page was asked for. On web, earlier pages load from a button at the top instead.
+// page 1 whatever page was asked for. On web, earlier pages load from a button at the top instead.
 const AUTO_PREPEND = Platform.OS !== 'web';
 
 export default function Reader() {

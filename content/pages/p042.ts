@@ -1,5 +1,5 @@
 /**
- * Printed page ৪২ — দশম পাঠ: মীম সাকিন — ইখফায়ে শাফাভী, ইদগামে শাফাভী, ইযহারে শাফাভী; the letters table; examples.
+ * Page ৩৮ (printed page ৪২ on the scan) — দশম পাঠ: মীম সাকিন — ইখফায়ে শাফাভী, ইদগামে শাফাভী, ইযহারে শাফাভী; the letters table; examples.
  * Source: DOCX page 38 / PDF page 38. Status: draft.
  * - In the table the single letters ب and م are tappable; the Arabic comma between them is shown only.
  * - Examples are printed 3 to a row; on a phone 2 to a row, same reading order.
@@ -31,7 +31,7 @@ const el_p042_idgham = scope('p042.idgham');
 
 const page: BookPage = {
   id: 'p042',
-  printedPage: 42,
+  printedPage: 38,
   lessonId: 'lesson-10',
   status: 'draft',
   explanationAudioId: 'exp.p042',

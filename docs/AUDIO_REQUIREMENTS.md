@@ -55,60 +55,60 @@ recording no longer matches — on purpose, so a recording of the wrong text can
 
 Hash-based IDs for pages that are not hand-curated yet are **provisional**: curating a page can split or
 merge segments. Record in this order so audio arrives where it is used first:
-1. All `ar.letter.*` and `ar.harakat.*` (used from page 5 on).
-2. Page explanations for pages 5–10.
+1. All `ar.letter.*` and `ar.harakat.*` (used from page 1 on).
+2. Page explanations for pages 1–6.
 3. Drill/word/verse clips page by page, after that page is marked curated in `DEVELOPMENT_PLAN.md`.
 
 ## 5. Recordings per page
 | Page | Explanation ID | Arabic clips on page (occurrences) | Unique clips on page |
 |---|---|---|---|
-| 5 | `exp.p005` | 37 | 37 |
-| 6 | `exp.p006` | 33 | 33 |
-| 7 | `exp.p007` | 74 | 30 |
-| 8 | `exp.p008` | 33 | 30 |
-| 9 | `exp.p009` | 33 | 30 |
-| 10 | `exp.p010` | 140 | 84 |
-| 11 | `exp.p011` | 48 | 48 |
-| 12 | `exp.p012` | 72 | 72 |
-| 13 | `exp.p013` | 72 | 72 |
-| 14 | `exp.p014` | 72 | 72 |
-| 15 | `exp.p015` | 72 | 72 |
-| 16 | `exp.p016` | 61 | 61 |
-| 17 | `exp.p017` | 54 | 38 |
-| 18 | `exp.p018` | 70 | 50 |
-| 19 | `exp.p019` | 13 | 13 |
-| 20 | `exp.p020` | 55 | 55 |
-| 21 | `exp.p021` | 23 | 23 |
-| 22 | `exp.p022` | 62 | 61 |
-| 23 | `exp.p023` | 64 | 63 |
-| 24 | `exp.p024` | 93 | 86 |
-| 25 | `exp.p025` | 58 | 58 |
-| 26 | `exp.p026` | 87 | 87 |
-| 27 | `exp.p027` | 53 | 53 |
-| 28 | `exp.p028` | 67 | 67 |
-| 29 | `exp.p029` | 40 | 40 |
-| 30 | `exp.p030` | 42 | 41 |
-| 31 | `exp.p031` | 0 | 0 |
-| 32 | `exp.p032` | 27 | 27 |
-| 33 | `exp.p033` | 28 | 28 |
-| 34 | `exp.p034` | 40 | 40 |
-| 35 | `exp.p035` | 24 | 24 |
-| 36 | `exp.p036` | 39 | 39 |
-| 37 | `exp.p037` | 124 | 124 |
-| 38 | `exp.p038` | 35 | 33 |
-| 39 | `exp.p039` | 30 | 30 |
-| 40 | `exp.p040` | 29 | 29 |
-| 41 | `exp.p041` | 17 | 17 |
-| 42 | `exp.p042` | 22 | 16 |
-| 43 | `exp.p043` | 19 | 17 |
-| 44 | `exp.p044` | 35 | 32 |
-| 45 | `exp.p045` | 20 | 20 |
-| 46 | `exp.p046` | 21 | 21 |
-| 47 | `exp.p047` | 33 | 33 |
-| 48 | `exp.p048` | 23 | 23 |
-| 49 | `exp.p049` | 25 | 25 |
-| 50 | `exp.p050` | 8 | 8 |
-| 51 | `exp.p051` | 12 | 12 |
-| 52 | `exp.p052` | 35 | 27 |
-| 53 | `exp.p053` | 39 | 27 |
-| 54 | `exp.p054` | 42 | 30 |
+| 1 | `exp.p005` | 37 | 37 |
+| 2 | `exp.p006` | 33 | 33 |
+| 3 | `exp.p007` | 74 | 30 |
+| 4 | `exp.p008` | 33 | 30 |
+| 5 | `exp.p009` | 33 | 30 |
+| 6 | `exp.p010` | 140 | 84 |
+| 7 | `exp.p017` | 54 | 38 |
+| 8 | `exp.p018` | 70 | 50 |
+| 9 | `exp.p019` | 13 | 13 |
+| 10 | `exp.p020` | 55 | 55 |
+| 11 | `exp.p021` | 23 | 23 |
+| 12 | `exp.p011` | 48 | 48 |
+| 13 | `exp.p012` | 72 | 72 |
+| 14 | `exp.p013` | 72 | 72 |
+| 15 | `exp.p014` | 72 | 72 |
+| 16 | `exp.p015` | 72 | 72 |
+| 17 | `exp.p016` | 61 | 61 |
+| 18 | `exp.p022` | 62 | 61 |
+| 19 | `exp.p023` | 64 | 63 |
+| 20 | `exp.p024` | 93 | 86 |
+| 21 | `exp.p025` | 58 | 58 |
+| 22 | `exp.p026` | 87 | 87 |
+| 23 | `exp.p027` | 53 | 53 |
+| 24 | `exp.p028` | 67 | 67 |
+| 25 | `exp.p029` | 40 | 40 |
+| 26 | `exp.p030` | 42 | 41 |
+| 27 | `exp.p031` | 0 | 0 |
+| 28 | `exp.p032` | 27 | 27 |
+| 29 | `exp.p033` | 28 | 28 |
+| 30 | `exp.p034` | 40 | 40 |
+| 31 | `exp.p035` | 24 | 24 |
+| 32 | `exp.p036` | 39 | 39 |
+| 33 | `exp.p037` | 124 | 124 |
+| 34 | `exp.p038` | 35 | 33 |
+| 35 | `exp.p039` | 30 | 30 |
+| 36 | `exp.p040` | 29 | 29 |
+| 37 | `exp.p041` | 17 | 17 |
+| 38 | `exp.p042` | 22 | 16 |
+| 39 | `exp.p043` | 19 | 17 |
+| 40 | `exp.p044` | 35 | 32 |
+| 41 | `exp.p045` | 20 | 20 |
+| 42 | `exp.p046` | 21 | 21 |
+| 43 | `exp.p047` | 33 | 33 |
+| 44 | `exp.p048` | 23 | 23 |
+| 45 | `exp.p049` | 25 | 25 |
+| 46 | `exp.p050` | 8 | 8 |
+| 47 | `exp.p051` | 12 | 12 |
+| 48 | `exp.p052` | 35 | 27 |
+| 49 | `exp.p053` | 39 | 27 |
+| 50 | `exp.p054` | 42 | 30 |

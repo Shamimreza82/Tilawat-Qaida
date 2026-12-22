@@ -1,5 +1,5 @@
 /**
- * Printed page ৩৪ — অষ্টম পাঠ: মাদ্দে আরেজী, মাদ্দে মুনফাসিল, হরফে মুক্বাত্তিআত and how to read them.
+ * Page ৩০ (printed page ৩৪ on the scan) — অষ্টম পাঠ: মাদ্দে আরেজী, মাদ্দে মুনফাসিল, হরফে মুক্বাত্তিআত and how to read them.
  * Source: DOCX page 30 / PDF page 30. Status: draft.
  * - Words with a printed stop circle are tappable without it; the circle is shown beside them.
  * - Phrases are printed 4 to a row; on a phone 3 to a row, same reading order.
@@ -39,7 +39,7 @@ const muqattaat: TableSection = {
 
 const page: BookPage = {
   id: 'p034',
-  printedPage: 34,
+  printedPage: 30,
   lessonId: 'lesson-08',
   status: 'draft',
   explanationAudioId: 'exp.p034',

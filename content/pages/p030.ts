@@ -1,5 +1,5 @@
 /**
- * Printed page ৩০ — সপ্তম পাঠ: how to read اَللّٰهُ — পুর (heavy) and বারিক (light), with examples; reading lines.
+ * Page ২৬ (printed page ৩০ on the scan) — সপ্তম পাঠ: how to read اَللّٰهُ — পুর (heavy) and বারিক (light), with examples; reading lines.
  * Source: DOCX page 26 / PDF page 26. Status: draft.
  * - Examples are printed 5 to a row; on a phone 2 to a row, same reading order.
  * - The reading lines keep the printed ◆ separators; each segment is one tappable item.
@@ -14,7 +14,7 @@ const allah2 = scope(INTRO)('اَللّٰهُ');
 
 const page: BookPage = {
   id: 'p030',
-  printedPage: 30,
+  printedPage: 26,
   lessonId: 'lesson-07',
   status: 'draft',
   explanationAudioId: 'exp.p030',

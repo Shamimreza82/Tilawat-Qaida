@@ -1,7 +1,7 @@
 # As Sirat Tilawat Qaida
 
 An offline Android app (iOS-ready, also builds for the web) that turns the printed Bengali **Tilawat Qaida**
-(তিলাওয়াত কায়দা · قاعدة التلاوة) book, in the **As-Sirat Publications** edition (printed pages 5–54), into an
+(তিলাওয়াত কায়দা · قاعدة التلاوة) book, in the **As-Sirat Publications** edition (pages 1–50), into an
 interactive reader. As-Sirat Publications is a sister organisation of As-Sirat Welfare Foundation. The app
 follows this edition only; other Tilawat Qaida editions can differ in text and page order. You can tap any Arabic letter, word or line to hear a
 Qari's recording. Each page also has a Bengali explanation, shown in the app as a recording.
@@ -70,7 +70,7 @@ src/
   database/     SQLite schema (migrations) and queries; learner state only
   constants/    theme and fonts
 content/
-  pages/        one hand-curated file per printed page (p005.ts … p054.ts)
+  pages/        one hand-curated file per page (p005.ts … p054.ts; IDs, not page numbers)
   lessons.json  lesson map and page ownership
   _extracted/   text extracted from the DOCX (generated; do not edit)
   generated/    indexes, audio registry and asset maps (generated; do not edit)

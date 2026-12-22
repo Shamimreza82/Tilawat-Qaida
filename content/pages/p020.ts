@@ -1,5 +1,5 @@
 /**
- * Printed page ২০ — চতুর্থ পাঠ: যুক্তাক্ষর (reading joined letters without harakat).
+ * Page ১০ (printed page ২০ on the scan) — তৃতীয় পাঠ: যুক্তাক্ষর (reading joined letters without harakat).
  * Source: DOCX page 16 / PDF page 16. Status: draft.
  * - The word table is printed as two 3-column blocks; the right block is read first (as on page ১৬).
  * - Each of the five long lines is one tappable item (it has no printed separators).
@@ -13,7 +13,7 @@ const footEl = scope(FOOT);
 
 const page: BookPage = {
   id: 'p020',
-  printedPage: 20,
+  printedPage: 10,
   lessonId: 'lesson-04',
   status: 'draft',
   explanationAudioId: 'exp.p020',

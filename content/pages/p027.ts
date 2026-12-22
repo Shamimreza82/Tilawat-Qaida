@@ -1,5 +1,5 @@
 /**
- * Printed page ২৭ — ষষ্ঠ পাঠ: ক্বলক্বলাহ (qalqala) ق ط ب ج د; drills with the printed ↑/↓ marks; words; reading lines.
+ * Page ২৩ (printed page ২৭ on the scan) — ষষ্ঠ পাঠ: ক্বলক্বলাহ (qalqala) ق ط ب ج د; drills with the printed ↑/↓ marks; words; reading lines.
  * Source: DOCX page 23 / PDF page 23. Status: draft.
  * - The ↑/↓ marks are kept beside each syllable as printed (they are not explained in the text).
  * - Words are printed 5 to a row; on a phone 3 to a row, same reading order.
@@ -40,7 +40,7 @@ const qalqala: TableSection = {
 
 const page: BookPage = {
   id: 'p027',
-  printedPage: 27,
+  printedPage: 23,
   lessonId: 'lesson-06',
   status: 'draft',
   explanationAudioId: 'exp.p027',

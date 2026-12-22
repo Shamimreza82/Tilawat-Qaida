@@ -9,7 +9,7 @@ import { Bn } from '@/components/ui/Text';
 import { bnNum, MAX_CONTENT_WIDTH, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { CLIP_RATES, CLIP_REPEATS, useSettings, useTheme } from '@/hooks/useSettings';
 import { audio, useAudioState } from '@/services/audio';
-import { getPage } from '@/services/content/pages';
+import { getPage, printedFromId } from '@/services/content/pages';
 import { collectElements } from '@/services/content/walk';
 
 type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
@@ -36,7 +36,7 @@ export function ClipPlayer({ onShrink, onStop }: { onShrink: () => void; onStop:
   const pageId = elementId?.split('.')[0];
   const items = useMemo(
     () =>
-      pageId ? collectElements(getPage(Number(pageId.slice(1)))).map((e) => ({ audioId: e.audioId, elementId: e.id })) : [],
+      pageId ? collectElements(getPage(printedFromId(pageId))).map((e) => ({ audioId: e.audioId, elementId: e.id })) : [],
     [pageId],
   );
   const hasPrev = useAudioState(() => audio.clipNeighbour(-1, items) !== null);

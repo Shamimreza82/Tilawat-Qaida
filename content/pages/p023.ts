@@ -1,5 +1,5 @@
 /**
- * Printed page ২৩ — পঞ্চম পাঠ: the 28 letters with ـِىْ; মাদের হরকত (khara zabar, khara zer, ulta pesh).
+ * Page ১৯ (printed page ২৩ on the scan) — পঞ্চম পাঠ: the 28 letters with ـِىْ; মাদের হরকত (khara zabar, khara zer, ulta pesh).
  * Source: DOCX page 19 / PDF page 19. Status: draft.
  * - The three mark shapes in the definition are display-only; every printed cell is tappable.
  * - دٰ is printed twice in the mark grid (rows 1 and 3); kept as printed (the second gets id ~2).
@@ -9,7 +9,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p023',
-  printedPage: 23,
+  printedPage: 19,
   lessonId: 'lesson-05',
   status: 'draft',
   explanationAudioId: 'exp.p023',

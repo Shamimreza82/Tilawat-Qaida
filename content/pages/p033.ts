@@ -1,5 +1,5 @@
 /**
- * Printed page ৩৩ — অষ্টম পাঠ: মাদ্দে বদল, মাদ্দে লীন, stopping on round ة, মাদ্দে এওয়াজ.
+ * Page ২৯ (printed page ৩৩ on the scan) — অষ্টম পাঠ: মাদ্দে বদল, মাদ্দে লীন, stopping on round ة, মাদ্দে এওয়াজ.
  * Source: DOCX page 29 / PDF page 29. Status: draft.
  * - Words printed with a stop circle (نَوْمُ ○) are tappable without the circle, which is shown beside
  * -   them as printed (stopTable); the recording is read with the stop.
@@ -9,7 +9,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p033',
-  printedPage: 33,
+  printedPage: 29,
   lessonId: 'lesson-08',
   status: 'draft',
   explanationAudioId: 'exp.p033',

@@ -1,5 +1,5 @@
 /**
- * Printed page ২৫ — পঞ্চম পাঠ: পাঠ অনুশীলনী, অনুশীলনী; then ষষ্ঠ পাঠ (জযম) begins on the same page.
+ * Page ২১ (printed page ২৫ on the scan) — পঞ্চম পাঠ: পাঠ অনুশীলনী, অনুশীলনী; then ষষ্ঠ পাঠ (জযম) begins on the same page.
  * Source: DOCX page 21 / PDF page 21. Status: draft.
  * - The page is shared by lessons 5 and 6; it belongs to lesson 5 (lessons.json pageOwner).
  * - Practice words are printed 6 to a row; on a phone 3 to a row, same reading order.
@@ -11,7 +11,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p025',
-  printedPage: 25,
+  printedPage: 21,
   lessonId: 'lesson-05',
   status: 'draft',
   explanationAudioId: 'exp.p025',

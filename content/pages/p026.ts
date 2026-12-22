@@ -1,5 +1,5 @@
 /**
- * Printed page ২৬ — ষষ্ঠ পাঠ: the sukun drills continued; sukun syllables and words; letters without a haraka.
+ * Page ২২ (printed page ২৬ on the scan) — ষষ্ঠ পাঠ: the sukun drills continued; sukun syllables and words; letters without a haraka.
  * Source: DOCX page 22 / PDF page 22. Status: draft.
  * - Drills are one letter (اَ اِ اُ) per row; the 9-to-a-row syllables are split 5 + 4 per printed row;
  * -   words 3 to a row and the phrases 2 to a row (printed 5 and 4). Reading order is unchanged.
@@ -9,7 +9,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p026',
-  printedPage: 26,
+  printedPage: 22,
   lessonId: 'lesson-06',
   status: 'draft',
   explanationAudioId: 'exp.p026',

@@ -2,11 +2,11 @@
 /**
  * Content checks. Run: npm run content:validate  (after npm run content:build)
  *
- *  1. Every printed page 5–54 resolves to a page and has a scan.
+ *  1. Every page in pageOrder appears once, has the right number and has a scan.
  *  2. Lessons: ranges valid, every page owned by a lesson, labels printed on their start page.
  *  3. Curated pages: unique element IDs; each audioId matches its text (same algorithm as build_docs.py).
  *  4. NO INVENTED TEXT: every Arabic/Bengali string on a curated page occurs in that page's
- *     extracted DOCX text (NFC, whitespace-collapsed).
+ *     extracted DOCX text or in content/new-edition-text.json (NFC, whitespace-collapsed).
  *  5. Reports how many clips are recorded vs pending (pending is allowed, never faked).
  *  6. The curated recording list is in book reading order (the recording sheets and audio:import rely on it).
  */
@@ -31,25 +31,33 @@ const warn: string[] = [];
 const fail = (m: string) => errors.push(m);
 
 type Box = { text: string };
-const extracted: { printedPage: number; boxes: Box[] }[] = JSON.parse(
+const extracted: { id: string; boxes: Box[] }[] = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'content', '_extracted', 'pages.json'), 'utf8'),
 );
 const squash = (s: string) => nfc(s).replace(/\s+/g, ' ').trim();
-const pageText = new Map(extracted.map((p) => [p.printedPage, squash(p.boxes.map((b) => b.text).join(' \n '))]));
+// The extraction is of the earlier edition, so it is matched by page ID, never by page number.
+const newEdition: Record<string, string | string[]> = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'content', 'new-edition-text.json'), 'utf8'),
+);
+const pageText = new Map(
+  extracted.map((p) => [p.id, squash([...p.boxes.map((b) => b.text), ...(newEdition[p.id] ?? [])].join(' \n '))]),
+);
 
 // 1. Pages + scans
+if (new Set(PAGE_NUMBERS.map(pageId)).size !== extracted.length) fail('pageOrder does not list every page exactly once');
 for (const n of PAGE_NUMBERS) {
   const p = getPage(n);
+  if (p.printedPage !== n) fail(`${p.id}: printedPage ${p.printedPage}, but it is page ${n} in pageOrder`);
   if (p.id !== pageId(n)) fail(`page ${n}: id ${p.id}`);
   if (!fs.existsSync(path.join(ROOT, 'assets', 'book-pages', `${pageId(n)}.webp`))) fail(`page ${n}: scan missing`);
-  if (!pageText.has(n)) fail(`page ${n}: no extracted text`);
+  if (!pageText.has(pageId(n))) fail(`page ${n}: no extracted text`);
 }
 
 // 2. Lessons
 for (const l of LESSONS) {
   if (l.startPage > l.endPage) fail(`${l.id}: start > end`);
   if (!PAGE_NUMBERS.includes(l.startPage) || !PAGE_NUMBERS.includes(l.endPage)) fail(`${l.id}: out of range`);
-  if (!pageText.get(l.startPage)?.includes(squash(l.label))) fail(`${l.id}: label "${l.label}" not on page ${l.startPage}`);
+  if (!pageText.get(pageId(l.startPage))?.includes(squash(l.label))) fail(`${l.id}: label "${l.label}" not on page ${l.startPage}`);
 }
 for (const n of PAGE_NUMBERS) lessonIdForPage(n); // throws if a page has no lesson
 
@@ -82,7 +90,7 @@ for (const n of curatedPageNumbers()) {
     audioIds.add(e.audioId);
   }
 
-  const text = pageText.get(n) ?? '';
+  const text = pageText.get(page.id) ?? '';
   for (const t of collectTexts(page)) {
     const s = squash(t.text);
     if (!s || /^[\s\-–—:]+$/.test(s)) continue; // line breaks / printed dashes

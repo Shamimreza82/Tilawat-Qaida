@@ -1,5 +1,5 @@
 /**
- * Printed page ৫৪ — দ্বাদশ পাঠ: ১১টি সূরা, continued — kawthar, maun, quraysh, fil.
+ * Page ৫০ (printed page ৫৪ on the scan) — দ্বাদশ পাঠ: ১১টি সূরা, continued — kawthar, maun, quraysh, fil.
  * Source: DOCX page 50 / PDF page 50. Status: draft.
  * - Each surah: header (آيات count | name | ركوع count; the name is tappable), بسم الله, then the ayat as
  * -   running text (flow). One tappable item per ayah; the ayah sign with its number and any pause or ruku
@@ -10,7 +10,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p054',
-  printedPage: 54,
+  printedPage: 50,
   lessonId: 'lesson-12',
   status: 'draft',
   explanationAudioId: 'exp.p054',

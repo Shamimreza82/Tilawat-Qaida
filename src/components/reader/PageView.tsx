@@ -29,7 +29,7 @@ function PageViewBase({ page, showScan, onOpenScan }: Props) {
   const styles = useMemo(() => createStyles(t), [t]);
   const lesson = getLesson(page.lessonId);
   const scanOnly = page.status === 'scan-only';
-  const scan = scanFor(page.printedPage);
+  const scan = scanFor(page.id);
   const pending = useMemo(() => (scanOnly ? 0 : pendingClipsOnPage(page, hasAudio)), [page, scanOnly]);
 
   return (
@@ -76,7 +76,7 @@ function PageViewBase({ page, showScan, onOpenScan }: Props) {
               <MaterialCommunityIcons name="magnify-plus-outline" size={18} color={t.white} />
             </View>
           </Pressable>
-          {!scanOnly && hotspotsFor(page.printedPage).length > 0 ? (
+          {!scanOnly && hotspotsFor(page.id).length > 0 ? (
             <Bn size={12} color={t.muted} align="center">
               ছবির আরবি লেখায় চাপ দিলে উচ্চারণ শোনা যাবে • অন্য জায়গায় চাপ দিলে বড় করে দেখুন
             </Bn>

@@ -1,5 +1,5 @@
 /**
- * Printed page ৯ — দ্বিতীয় পাঠ: হরকত (الحركات); spelling method; fatha with 28 letters.
+ * Page ৫ (printed page ৯ on the scan) — দ্বিতীয় পাঠ: হরকত (الحركات); spelling method; fatha with 28 letters.
  * Source: DOCX page 5 / PDF page 5. Status: draft.
  * The "finger" table keeps the printed left-to-right column order: হরফ | হরকত | নিচে.
  */
@@ -49,7 +49,7 @@ const hamzaEl = scope(HAMZA);
 
 const page: BookPage = {
   id: 'p009',
-  printedPage: 9,
+  printedPage: 5,
   lessonId: 'lesson-02',
   status: 'draft',
   explanationAudioId: 'exp.p009',

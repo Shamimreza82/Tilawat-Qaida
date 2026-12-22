@@ -1,5 +1,5 @@
 /**
- * Printed page ১৭ — চতুর্থ পাঠ: মুরাক্কাব (joined letters); letter heads; the 22 letters joined with alif.
+ * Page ৭ (printed page ১৭ on the scan) — তৃতীয় পাঠ: মুরাক্কাব (joined letters); letter heads; the 22 letters joined with alif.
  * Source: DOCX page 13 / PDF page 13. Status: draft.
  * - The 11 letter heads and the 11 alif shapes are display-only (shapes, not sounds); the letters named
  *   in the head labels and the 22 joined forms are tappable. What a joined form plays is open (Q-002).
@@ -61,13 +61,13 @@ const exampleEl = scope(EXAMPLE);
 
 const page: BookPage = {
   id: 'p017',
-  printedPage: 17,
+  printedPage: 7,
   lessonId: 'lesson-04',
   status: 'draft',
   explanationAudioId: 'exp.p017',
   unresolved: ['Q-002'],
   sections: [
-    banner('p017.lesson', 'চতুর্থ পাঠ'),
+    banner('p017.lesson', 'তৃতীয় পাঠ'),
     banner('p017.title', 'মুরাক্কাব (যুক্তাক্ষর)', 'حروف الهجاء المركبة'),
     {
       id: 'p017.intro',

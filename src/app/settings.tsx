@@ -10,7 +10,7 @@ import { bnNum, MIN_TOUCH, radius, space, type Palette, type ThemeName } from '@
 import { resetProgress } from '@/database/queries';
 import { CLIP_RATES, CLIP_REPEATS, FONT_SCALES, THEMES, useSettings, useTheme, type ViewMode } from '@/hooks/useSettings';
 import { hasAudio } from '@/services/content/assets';
-import { MISSING_FRONT_PAGES, PAGE_NUMBERS, curatedPageNumbers, getPage } from '@/services/content/pages';
+import { PAGE_NUMBERS, curatedPageNumbers, getPage } from '@/services/content/pages';
 import { collectElements } from '@/services/content/walk';
 import { DAILY_GOALS } from '@/services/progress/daily';
 
@@ -201,9 +201,6 @@ export default function Settings() {
         <Bn size={12.5} color={t.inkSoft}>
           ডিজিটাল পৃষ্ঠাগুলো এখনো খসড়া — উস্তাদ/ক্বারী সাহেবের যাচাইয়ের অপেক্ষায়। যেসব অডিও রেকর্ড হয়নি, সেগুলোর জায়গায় অন্য কোনো
           আওয়াজ বাজানো হয় না।
-        </Bn>
-        <Bn size={12.5} color={t.inkSoft}>
-          মূল বইয়ের পৃষ্ঠা {MISSING_FRONT_PAGES.map(bnNum).join(', ')} উৎস ফাইলে নেই।
         </Bn>
       </Card>
 

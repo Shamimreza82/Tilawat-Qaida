@@ -9,19 +9,30 @@ import type { BookPage, Lesson, LessonId, PageId } from '@/types/content';
 export const FIRST_PAGE: number = lessonsJson.firstPage;
 export const LAST_PAGE: number = lessonsJson.lastPage;
 export const PAGE_COUNT = LAST_PAGE - FIRST_PAGE + 1;
-export const MISSING_FRONT_PAGES: number[] = lessonsJson.missingFrontPages;
 
 export const LESSONS: Lesson[] = lessonsJson.lessons;
 const PAGE_OWNER: Record<string, string> = lessonsJson.pageOwner;
 
 export const PAGE_NUMBERS: number[] = Array.from({ length: PAGE_COUNT }, (_, i) => FIRST_PAGE + i);
 
-export const pageId = (printed: number): PageId => `p${String(printed).padStart(3, '0')}`;
-export const printedFromId = (id: string): number => Number(id.slice(1));
+/** Page IDs in book order. An ID is a permanent name, not the page number: p017 is page 7. */
+const PAGE_ORDER = lessonsJson.pageOrder as PageId[];
+const NUMBER_BY_ID = new Map<string, number>(PAGE_ORDER.map((id, i) => [id, FIRST_PAGE + i]));
+
+export const pageId = (printed: number): PageId => {
+  const id = PAGE_ORDER[printed - FIRST_PAGE];
+  if (!id) throw new Error(`No page ${printed}`);
+  return id;
+};
+export const printedFromId = (id: string): number => {
+  const n = NUMBER_BY_ID.get(id);
+  if (n === undefined) throw new Error(`Unknown page ID ${id}`);
+  return n;
+};
 
 export const isValidPage = (n: number) => Number.isInteger(n) && n >= FIRST_PAGE && n <= LAST_PAGE;
 
-/** The lesson a page belongs to. Shared pages (25, 37, 43) go to the lesson at the top of the page. */
+/** The lesson a page belongs to. Shared pages (21, 33, 39) go to the lesson at the top of the page. */
 export function lessonIdForPage(printed: number): LessonId {
   const owner = PAGE_OWNER[String(printed)];
   if (owner) return owner;
@@ -40,7 +51,7 @@ const scanOnlyCache = new Map<number, BookPage>();
 
 /** Curated page if digitized; otherwise a scan-only page (shows the original scan). */
 export function getPage(printed: number): BookPage {
-  const curated = CURATED_PAGES[printed];
+  const curated = CURATED_PAGES[pageId(printed)];
   if (curated) return curated;
   let p = scanOnlyCache.get(printed);
   if (!p) {
@@ -58,8 +69,8 @@ export function getPage(printed: number): BookPage {
   return p;
 }
 
-export const isCurated = (printed: number) => printed in CURATED_PAGES;
-export const curatedPageNumbers = () => Object.keys(CURATED_PAGES).map(Number).sort((a, b) => a - b);
+export const isCurated = (printed: number) => isValidPage(printed) && pageId(printed) in CURATED_PAGES;
+export const curatedPageNumbers = () => Object.keys(CURATED_PAGES).map(printedFromId).sort((a, b) => a - b);
 
 /** Pages of a lesson (inclusive range). */
 export function pagesOfLesson(id: LessonId): number[] {

@@ -1,5 +1,5 @@
 /**
- * Printed page ৩৭ — অষ্টম পাঠ: অনুশীলনী; then নবম পাঠ (নুন সাকিন ও তানভীন) begins on the same page.
+ * Page ৩৩ (printed page ৩৭ on the scan) — অষ্টম পাঠ: অনুশীলনী; then নবম পাঠ (নুন সাকিন ও তানভীন) begins on the same page.
  * Source: DOCX page 33 / PDF page 33. Status: draft.
  * - The page is shared by lessons 8 and 9; it belongs to lesson 8 (lessons.json pageOwner).
  * - Tanwin drills are printed 9 to a row (3 letters × ًا ٍ ٌ); on a phone one letter per row.
@@ -10,7 +10,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p037',
-  printedPage: 37,
+  printedPage: 33,
   lessonId: 'lesson-08',
   status: 'draft',
   explanationAudioId: 'exp.p037',

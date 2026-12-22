@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 *As Sirat Tilawat Qaida* is an offline Expo (SDK 58) / React Native app for Android (iOS-ready) that digitizes the printed Bengali
-*Tilawat Qaida* book, As-Sirat Publications edition (printed pages 5–54). It has no backend and no login. Every Arabic item is tappable
+*Tilawat Qaida* book, As-Sirat Publications edition (pages 1–50). It has no backend and no login. Every Arabic item is tappable
 and plays a Qari recording, and every page has a Bengali explanation recording. The printed book is the
 source of truth. Read `docs/APP_ARCHITECTURE.md` and `docs/CONTENT_SCHEMA.md` before making structural changes.
 
@@ -71,8 +71,10 @@ content/generated/{curated-pages,scans,audio-registry,hotspots}.ts    (generated
 - Grids list cells in **reading order** (right-to-left, top-to-bottom) and render with `row-reverse`.
 - Pages that are not curated have no file. `getPage()` in `src/services/content/pages.ts` returns a
   synthesized `scan-only` page, which the reader shows as the original scan.
-- Lessons and page ownership come from `content/lessons.json`. Pages 25, 37 and 43 are shared by two
+- Lessons and page ownership come from `content/lessons.json`. Pages 21, 33 and 39 are shared by two
   lessons; `pageOwner` assigns each one to the lesson at the top of the page.
+- Page IDs (`pNNN`) are permanent names from the earlier edition, **not** page numbers: `pageOrder` in `content/lessons.json` sets the order and the numbers 1–50 (`p017` is page 7). Convert with `pageId()` / `printedFromId()`; never parse the ID. Likewise `lesson-04` is the 3rd lesson and `lesson-03` the 4th.
+- New-edition wording that is not in the extraction goes in `content/new-edition-text.json`, copied from the PDF.
 
 ### Stable IDs and audio
 - Section IDs are `pNNN.<slug>` and are never renumbered. Element IDs are `<sectionId>/<audioId>`, with
@@ -116,4 +118,4 @@ Follow `docs/DEVELOPMENT_PLAN.md`:
 2. Run `content:build`, then `content:validate`.
 3. Update that page's row in the per-page checklist.
 
-All pages 5–54 are curated (5–10 in the initial scaffold, 11–54 in Phase 5); every one is still `draft`.
+All 50 pages (`p005`–`p054`) are curated; every one is still `draft`.

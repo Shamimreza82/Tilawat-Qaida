@@ -3,7 +3,7 @@
  * Content is data; it is never generated or paraphrased at runtime.
  */
 
-/** "p009" — printed page number, zero-padded to 3 digits. */
+/** "p009" — permanent page name (the earlier edition's page number), not the current page number. See pageOrder in content/lessons.json. */
 export type PageId = `p${string}`;
 /** "intro", "lesson-01" … "lesson-12", "salat-duas" — see content/lessons.json. */
 export type LessonId = string;
@@ -108,6 +108,7 @@ export type PageStatus = 'scan-only' | 'draft' | 'verified';
 
 export interface BookPage {
   id: PageId;
+  /** Page number in the book: the position of `id` in pageOrder. */
   printedPage: number;
   lessonId: LessonId;
   status: PageStatus;

@@ -1,5 +1,5 @@
 /**
- * Printed page ৫৩ — দ্বাদশ পাঠ: ১১টি সূরা, continued — ikhlas, lahab, nasr, kafirun.
+ * Page ৪৯ (printed page ৫৩ on the scan) — দ্বাদশ পাঠ: ১১টি সূরা, continued — ikhlas, lahab, nasr, kafirun.
  * Source: DOCX page 49 / PDF page 49. Status: draft.
  * - Each surah: header (آيات count | name | ركوع count; the name is tappable), بسم الله, then the ayat as
  * -   running text (flow). One tappable item per ayah; the ayah sign with its number and any pause or ruku
@@ -10,7 +10,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p053',
-  printedPage: 53,
+  printedPage: 49,
   lessonId: 'lesson-12',
   status: 'draft',
   explanationAudioId: 'exp.p053',

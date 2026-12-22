@@ -1,5 +1,5 @@
 /**
- * Printed page ৫২ — দ্বাদশ পাঠ: ১১টি সূরা — fatiha, nas, falaq.
+ * Page ৪৮ (printed page ৫২ on the scan) — দ্বাদশ পাঠ: ১১টি সূরা — fatiha, nas, falaq.
  * Source: DOCX page 48 / PDF page 48. Status: draft.
  * - Each surah: header (آيات count | name | ركوع count; the name is tappable), بسم الله, then the ayat as
  * -   running text (flow). One tappable item per ayah; the ayah sign with its number and any pause or ruku
@@ -10,7 +10,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p052',
-  printedPage: 52,
+  printedPage: 48,
   lessonId: 'lesson-12',
   status: 'draft',
   explanationAudioId: 'exp.p052',

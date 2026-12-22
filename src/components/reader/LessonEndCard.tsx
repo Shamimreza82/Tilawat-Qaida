@@ -28,7 +28,7 @@ export function LessonEndCard({ lesson, onGoTo }: { lesson: Lesson; onGoTo: (pag
   const done = completed.has(lesson.id);
 
   const next = LESSONS[LESSONS.findIndex((l) => l.id === lesson.id) + 1];
-  // Lessons can share a page (25, 37, 43): the next lesson then already started on this page.
+  // Lessons can share a page (21, 33, 39): the next lesson then already started on this page.
   const target = next ? Math.min(LAST_PAGE, Math.max(next.startPage, lesson.endPage + 1)) : null;
   const quiz = useMemo(() => canQuiz(quizPool(lessonItems(lesson.id).map((i) => i.el), hasAudio)), [lesson.id]);
 

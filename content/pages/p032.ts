@@ -1,5 +1,5 @@
 /**
- * Printed page ৩২ — অষ্টম পাঠ: মাদের বিবরণ — the 10 kinds of madd (1, 3 and 4 alif); মাদ্দে ত্ববাঈ with examples.
+ * Page ২৮ (printed page ৩২ on the scan) — অষ্টম পাঠ: মাদের বিবরণ — the 10 kinds of madd (1, 3 and 4 alif); মাদ্দে ত্ববাঈ with examples.
  * Source: DOCX page 28 / PDF page 28. Status: draft.
  * - The type tables keep the printed columns (Bengali name | Arabic name); the Arabic names are tappable,
  * -   as in the book-wide recording list. The ◉ bullets before them are decoration and are left out.
@@ -41,7 +41,7 @@ function typeTable(id: string, rows: [string, string][]): TableSection {
 
 const page: BookPage = {
   id: 'p032',
-  printedPage: 32,
+  printedPage: 28,
   lessonId: 'lesson-08',
   status: 'draft',
   explanationAudioId: 'exp.p032',

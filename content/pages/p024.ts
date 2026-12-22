@@ -1,5 +1,5 @@
 /**
- * Printed page ২৪ — পঞ্চম পাঠ: লীনের হরফ (soft letters) ـَوْ ـَىْ; the 28 letters as lin pairs; the contrast table.
+ * Page ২০ (printed page ২৪ on the scan) — পঞ্চম পাঠ: লীনের হরফ (soft letters) ـَوْ ـَىْ; the 28 letters as lin pairs; the contrast table.
  * Source: DOCX page 20 / PDF page 20. Status: draft.
  * - Each printed lin cell (e.g. بَوْ بَىْ) is one tappable item, like the drill pairs on p016 (Q-003).
  * - The book prints the lin pairs 5 to a row; on a phone they are 3 to a row, same reading order.
@@ -11,7 +11,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p024',
-  printedPage: 24,
+  printedPage: 20,
   lessonId: 'lesson-05',
   status: 'draft',
   explanationAudioId: 'exp.p024',

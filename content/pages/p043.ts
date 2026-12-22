@@ -1,5 +1,5 @@
 /**
- * Printed page ৪৩ — দশম পাঠ: ইযহারে শাফাভী and অনুশীলনী; then একাদশ পাঠ (ر পড়ার নিয়ম) begins on the same page.
+ * Page ৩৯ (printed page ৪৩ on the scan) — দশম পাঠ: ইযহারে শাফাভী and অনুশীলনী; then একাদশ পাঠ (ر পড়ার নিয়ম) begins on the same page.
  * Source: DOCX page 39 / PDF page 39. Status: draft.
  * - The page is shared by lessons 10 and 11; it belongs to lesson 10 (lessons.json pageOwner).
  * - Words are printed 5 (and 7) to a row; on a phone 3 (and 4) to a row, same reading order.
@@ -9,7 +9,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p043',
-  printedPage: 43,
+  printedPage: 39,
   lessonId: 'lesson-10',
   status: 'draft',
   explanationAudioId: 'exp.p043',

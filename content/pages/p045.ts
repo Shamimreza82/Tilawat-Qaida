@@ -1,5 +1,5 @@
 /**
- * Printed page ৪৫ — একাদশ পাঠ: the last 2 cases where ر is read বারিক; ইমালাহ (مَجْرٖهَا, display only here); পাঠ অনুশীলনী.
+ * Page ৪১ (printed page ৪৫ on the scan) — একাদশ পাঠ: the last 2 cases where ر is read বারিক; ইমালাহ (مَجْرٖهَا, display only here); পাঠ অনুশীলনী.
  * Source: DOCX page 41 / PDF page 41. Status: draft.
  * - The reading lines are one running text (flow); every printed mark is shown after its phrase.
  */
@@ -8,7 +8,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p045',
-  printedPage: 45,
+  printedPage: 41,
   lessonId: 'lesson-11',
   status: 'draft',
   explanationAudioId: 'exp.p045',

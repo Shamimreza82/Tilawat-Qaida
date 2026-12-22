@@ -1,5 +1,5 @@
 /**
- * Printed page ১৮ — চতুর্থ পাঠ: the 22 letters joined with و and with ى.
+ * Page ৮ (printed page ১৮ on the scan) — তৃতীয় পাঠ: the 22 letters joined with و and with ى.
  * Source: DOCX page 14 / PDF page 14. Status: draft.
  * Same layout as page ১৭: the 10 shapes are display-only, one row each; the joined forms are tappable
  * (what they play is open, Q-002). ى is kept as U+0649 as printed (U-011, Q-004).
@@ -19,7 +19,7 @@ function shapeTable(id: string, rows: [string, string][]): TableSection {
 
 const page: BookPage = {
   id: 'p018',
-  printedPage: 18,
+  printedPage: 8,
   lessonId: 'lesson-04',
   status: 'draft',
   explanationAudioId: 'exp.p018',

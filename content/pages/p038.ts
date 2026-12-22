@@ -1,5 +1,5 @@
 /**
- * Printed page ৩৮ — নবম পাঠ: the 4 ways of reading নুন সাকিন and তানভীন; ইক্বলাব and ইদগামে বা-গুন্নাহ with examples.
+ * Page ৩৪ (printed page ৩৮ on the scan) — নবম পাঠ: the 4 ways of reading নুন সাকিন and তানভীন; ইক্বলাব and ইদগামে বা-গুন্নাহ with examples.
  * Source: DOCX page 34 / PDF page 34. Status: draft.
  * - Letter lists (ي م و ن …) are tappable letters; other Arabic inside Bengali lines (اقلاب …) is display only.
  * - Examples are printed 4 to a row; on a phone 2 to a row, same reading order.
@@ -13,7 +13,7 @@ const el_p038_ba_ghunnah = scope('p038.ba-ghunnah');
 
 const page: BookPage = {
   id: 'p038',
-  printedPage: 38,
+  printedPage: 34,
   lessonId: 'lesson-09',
   status: 'draft',
   explanationAudioId: 'exp.p038',

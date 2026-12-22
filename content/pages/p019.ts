@@ -1,5 +1,5 @@
 /**
- * Printed page ১৯ — চতুর্থ পাঠ: নকশার মাধ্যমে মুরাক্কাব (the 13- and 9-letter patterns).
+ * Page ৯ (printed page ১৯ on the scan) — তৃতীয় পাঠ: নকশার মাধ্যমে মুরাক্কাব (the 13- and 9-letter patterns).
  * Source: DOCX page 15 / PDF page 15. Status: draft.
  * The book draws each head with a pointer line to its label; here each head and its label share a
  * table row (top to bottom as the labels are printed). The heads are display-only shapes; the three
@@ -23,7 +23,7 @@ function heads(id: string, rows: [head: string | null, label: Run[]][]): TableSe
 
 const page: BookPage = {
   id: 'p019',
-  printedPage: 19,
+  printedPage: 9,
   lessonId: 'lesson-04',
   status: 'draft',
   explanationAudioId: 'exp.p019',

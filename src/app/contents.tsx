@@ -7,7 +7,7 @@ import { Ar, Bn } from '@/components/ui/Text';
 import { Empty, Row, Screen } from '@/components/ui/kit';
 import { bnNum, enNum, fonts, MIN_TOUCH, radius, space } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
-import { FIRST_PAGE, LAST_PAGE, LESSONS, MISSING_FRONT_PAGES, isValidPage } from '@/services/content/pages';
+import { FIRST_PAGE, LAST_PAGE, LESSONS, isValidPage } from '@/services/content/pages';
 
 /** Table of contents: search lessons, jump to a page number, or open a lesson at its start page. */
 export default function Contents() {
@@ -107,11 +107,6 @@ export default function Contents() {
           />
         ))
       )}
-      {!trimmed ? (
-        <Bn size={12} color={t.muted} align="center">
-          মূল বইয়ের পৃষ্ঠা {MISSING_FRONT_PAGES.map(bnNum).join(', ')} (প্রচ্ছদ/ভূমিকা) উৎস ফাইলে নেই।
-        </Bn>
-      ) : null}
     </Screen>
   );
 }

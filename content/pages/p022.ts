@@ -1,5 +1,5 @@
 /**
- * Printed page ২২ — পঞ্চম পাঠ: মাদের হরফ (madd letters) ا و ى; the 28 letters with ـَا and ـُوْ.
+ * Page ১৮ (printed page ২২ on the scan) — পঞ্চম পাঠ: মাদের হরফ (madd letters) ا و ى; the 28 letters with ـَا and ـُوْ.
  * Source: DOCX page 18 / PDF page 18. Status: draft.
  * - The mark shapes ـَا ـُوْ ـِىْ are shown as printed but not tappable (they are signs, not sounds);
  * -   the three madd letters in the intro and every syllable in the grids are tappable.
@@ -13,7 +13,7 @@ const introEl = scope(INTRO);
 
 const page: BookPage = {
   id: 'p022',
-  printedPage: 22,
+  printedPage: 18,
   lessonId: 'lesson-05',
   status: 'draft',
   explanationAudioId: 'exp.p022',

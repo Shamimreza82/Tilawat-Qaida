@@ -116,6 +116,16 @@ def load():
     pages = json.loads((EXTRACTED / "pages.json").read_text(encoding="utf8"))
     comments = json.loads((EXTRACTED / "comments.json").read_text(encoding="utf8"))
     lessons = json.loads((ROOT / "content" / "lessons.json").read_text(encoding="utf8"))
+    # The extraction carries the earlier edition's page numbers (scanPage). The book order and the
+    # current numbers come from pageOrder; comments keep their order, so U-IDs never change.
+    number = {pid: lessons["firstPage"] + i for i, pid in enumerate(lessons["pageOrder"])}
+    for p in pages:
+        p["scanPage"], p["printedPage"] = p["printedPage"], number[p["id"]]
+    for c in comments:
+        c["scanPage"] = c["printedPage"]
+        c["id"] = f"p{c['scanPage']:03d}"
+        c["printedPage"] = number[c["id"]]
+    pages.sort(key=lambda p: p["printedPage"])
     return pages, comments, lessons
 
 
@@ -148,7 +158,7 @@ def build_page_mapping(pages, comments, lessons) -> str:
         l = lesson_for(n, lessons)
         starts = [x["label"] for x in lessons["lessons"] if x["startPage"] == n]
         c = cmap.get(n, {})
-        rows.append(f"| {n} ({bn(n)}) | {p['pdfPage']} | {p['docxPage']} | `{p['id']}` | {l['label']} | "
+        rows.append(f"| {n} ({bn(n)}) | {p['scanPage']} | {p['pdfPage']} | {p['docxPage']} | `{p['id']}` | {l['label']} | "
                     f"{', '.join(starts) or '—'} | `assets/book-pages/{p['id']}.webp` | "
                     f"{len(c.get('confirmedCorrections', []))} | {len(c.get('unresolved', []))} |")
     toc = "\n".join(
@@ -160,21 +170,22 @@ def build_page_mapping(pages, comments, lessons) -> str:
 ## Sources
 | Source | File | Pages |
 |---|---|---|
-| Original scan (source of truth) | `docs/Sourch docs/00015296c21c9f9adca014713f2f2cbc.PDF` | 50 (image-only, no text layer) |
+| New edition (source of the page order and numbers) | PDF of 2026-12-21, not in the repository | 50 (pages 1–50, no text layer) |
+| Original scan, earlier edition (source of the text) | `docs/Sourch docs/00015296c21c9f9adca014713f2f2cbc.PDF` | 50 (image-only, no text layer) |
 | Editable transcription | `docs/Sourch docs/Tilawat_Qaida_Compared_and_Corrected.docx` | 50 (positioned text boxes over the scan + 1 reviewer comment per page) |
 
-PDF page *k* = DOCX page *k* = printed page *k + 4*. Printed pages **1–4 are not present in either source** (see `UNRESOLVED_CONTENT.md`, U-000).
+Pages follow the new edition's order and numbers (`pageOrder` in `content/lessons.json`). In the earlier edition's scan and DOCX, PDF page *k* = DOCX page *k* = scan page *k + 4*; its pages 1–4 are in neither source (see `UNRESOLVED_CONTENT.md`, U-000). The page ID keeps the scan page number: `p017` is now page 7. Scan images still show the earlier page numbers and the earlier titles of lessons 3 and 4.
 
 ## Table of contents (book order)
 | Lesson | Arabic title | Start page | End page | Topics (verbatim headings) |
 |---|---|---|---|---|
 {toc}
 
-Pages 25, 37 and 43 are shared: the earlier lesson ends and the next one starts on the same page.
+Pages 21, 33 and 39 are shared: the earlier lesson ends and the next one starts on the same page.
 
 ## Page-by-page mapping
-| Printed page | PDF page | DOCX page | Page ID | Lesson | Lesson starts here | Scan asset | DOCX confirmed corrections | Unresolved items |
-|---|---|---|---|---|---|---|---|---|
+| Page | Scan page (earlier edition) | Scan PDF page | DOCX page | Page ID | Lesson | Lesson starts here | Scan asset | DOCX confirmed corrections | Unresolved items |
+|---|---|---|---|---|---|---|---|---|---|
 {chr(10).join(rows)}
 """
 
@@ -205,10 +216,10 @@ def build_inventory(pages, lessons, seg_index) -> str:
 
 {GENERATED}
 ## Summary
-- **Pages in sources:** 50 (printed 5–54). Printed pages 1–4 missing (cover/front matter).
-- **Lessons:** 12 numbered lessons (প্রথম–দ্বাদশ পাঠ) + an unnumbered alphabet page (p5) + an unnumbered *সালাতের দু‘আসমূহ* section (pp. 50–51).
-- **Model tests:** প্রথম মডেল টেস্ট (p21, after lessons 1–4), ২য় মডেল টেস্ট (p31, after lessons 5–7).
-- **Suras (lesson 12):** al-Fatiha, an-Nas, al-Falaq (p52); al-Ikhlas, al-Lahab, an-Nasr, al-Kafirun (p53); al-Kawthar, al-Ma'un, Quraysh, al-Fil (p54).
+- **Pages in sources:** 50, numbered 1–50 as in the new edition (5–54 in the earlier edition's scan, whose pages 1–4 are missing).
+- **Lessons:** 12 numbered lessons (প্রথম–দ্বাদশ পাঠ) + an unnumbered alphabet page (page 1) + an unnumbered *সালাতের দু‘আসমূহ* section (pages 46–47).
+- **Model tests:** প্রথম মডেল টেস্ট (page 11, at the end of lesson 3; the book says it covers lessons 1–4), ২য় মডেল টেস্ট (page 27, after lessons 5–7).
+- **Suras (lesson 12):** al-Fatiha, an-Nas, al-Falaq (page 48); al-Ikhlas, al-Lahab, an-Nasr, al-Kafirun (page 49); al-Kawthar, al-Ma'un, Quraysh, al-Fil (page 50).
 - **Text boxes transcribed:** {sum(len(p['boxes']) for p in pages)} (incl. running headers/page numbers).
 - **Arabic tappable segments (occurrences):** letters {total['letter']}, letter+haraka {total['harakat']}, drills/pairs {total['drill']}, words/joined forms {total['word']}, verse phrases {total['verse']}.
 - **Unique Arabic segments (= recordings needed):** {len(seg_index)} — letters {uniq['letter']}, letter+haraka {uniq['harakat']}, drills {uniq['drill']}, words {uniq['word']}, verse phrases {uniq['verse']}.
@@ -220,20 +231,20 @@ Segment kinds are a mechanical first pass (by letter count / word count). Hand-c
 ## Lesson structure
 | Lesson | Pages | What the learner does |
 |---|---|---|
-| আরবী ২৯ হরফ (p5) | 5 | Bismillah + two duas; the alphabet grid (30 cells incl. ے). |
-| ১ম পাঠ | 6–8 | Letters in 8 writing groups; name differences (4 pairs); 7 heavy letters; exercise (name/write/dot); 17 makharij table. |
-| ২য় পাঠ | 9–10 | Harakat: spelling method (finger on letter / haraka / below); 28 letters × fatha, kasra, damma; writing exercise. |
-| ৩য় পাঠ | 11–16 | 12 harakat combinations for every letter grouped by makhraj; pronunciation contrasts of similar letters. |
-| ৪র্থ পাঠ | 17–21 | Murakkab (joined letters): heads of letters, joining with ا / و / ى, 13- and 9-letter patterns, joined words, reading drill, exercise, model test 1. |
-| ৫ম পাঠ | 22–25 | Madd letters, madd harakat (standing fatha/kasra, inverted damma), leen letters, comparison, drill, exercise. |
-| ৬ষ্ঠ পাঠ | 25–27 | Sukun/jazm, reading with jazm, qalqalah (ق ط ب ج د), drills. |
-| ৭ম পাঠ | 28–31 | Tashdid, wajib ghunnah, the word Allah (heavy/light), drills, exercise, model test 2. |
-| ৮ম পাঠ | 32–37 | The 10 kinds of madd with examples, drill, exercise. |
-| ৯ম পাঠ | 37–41 | Nun sakin & tanwin: iqlab, idgham (with/without ghunnah), izhar, ikhfa; drills; exercise. |
-| ১০ম পাঠ | 42–43 | Mim sakin: ikhfa shafawi, idgham shafawi, izhar shafawi; exercise. |
-| ১১শ পাঠ | 43–49 | Rules for ر (heavy/light); long Quranic reading practice pages 45–49. |
-| সালাতের দু‘আসমূহ | 50–51 | Prayer duas with Bengali meaning (takbir … dua qunut). |
-| ১২শ পাঠ | 52–54 | 11 short suras. |
+| আরবী ২৯ হরফ | 1 | Bismillah + two duas; the alphabet grid (30 cells incl. ے). |
+| ১ম পাঠ | 2–4 | Letters in 8 writing groups; name differences (4 pairs); 7 heavy letters; exercise (name/write/dot); 17 makharij table. |
+| ২য় পাঠ | 5–6 | Harakat: spelling method (finger on letter / haraka / below); 28 letters × fatha, kasra, damma; writing exercise. |
+| ৩য় পাঠ | 7–11 | Murakkab (joined letters): heads of letters, joining with ا / و / ى, 13- and 9-letter patterns, joined words, reading drill, exercise, model test 1. |
+| ৪র্থ পাঠ | 12–17 | 12 harakat combinations for every letter grouped by makhraj; pronunciation contrasts of similar letters. |
+| ৫ম পাঠ | 18–21 | Madd letters, madd harakat (standing fatha/kasra, inverted damma), leen letters, comparison, drill, exercise. |
+| ৬ষ্ঠ পাঠ | 21–23 | Sukun/jazm, reading with jazm, qalqalah (ق ط ب ج د), drills. |
+| ৭ম পাঠ | 24–27 | Tashdid, wajib ghunnah, the word Allah (heavy/light), drills, exercise, model test 2. |
+| ৮ম পাঠ | 28–33 | The 10 kinds of madd with examples, drill, exercise. |
+| ৯ম পাঠ | 33–37 | Nun sakin & tanwin: iqlab, idgham (with/without ghunnah), izhar, ikhfa; drills; exercise. |
+| ১০ম পাঠ | 38–39 | Mim sakin: ikhfa shafawi, idgham shafawi, izhar shafawi; exercise. |
+| ১১শ পাঠ | 39–45 | Rules for ر (heavy/light); long Quranic reading practice pages 41–45. |
+| সালাতের দু‘আসমূহ | 46–47 | Prayer duas with Bengali meaning (takbir … dua qunut). |
+| ১২শ পাঠ | 48–50 | 11 short suras. |
 
 ## Page-by-page counts
 | Page | Lesson | Letters | Letter+haraka | Drills | Words | Verse phrases | Bengali blocks | Exercise/test headings | First headings on page |
@@ -249,7 +260,7 @@ def build_unresolved(comments) -> str:
         for item in c["unresolved"]:
             k += 1
             item = nfc(item).replace("|", "/").replace("\n", " ")
-            rows.append(f"| U-{k:03d} | {c['printedPage']} | {item} | Open | | |")
+            rows.append(f"| U-{k:03d} | {c['printedPage']} (`{c['id']}`) | {item} | Open | | |")
     return f"""# Unresolved Content — needs human verification
 
 {GENERATED}
@@ -264,15 +275,15 @@ small "যাচাই চলছে" (verification pending) marker.
 ## A. Project-level questions (raised during analysis)
 | ID | Page | Question | Status | Decision | Verified by |
 |---|---|---|---|---|---|
-| U-000 | 1–4 | Printed pages 1–4 (cover, title, preface/contents) are absent from both the PDF and the DOCX. Does the book have content there that must be in the app? | Open | App starts at p5 for now (client decision 2026-12-15). | |
-| Q-001 | 5 | The heading says *আরবী ২৯ হরফ* but the grid shows 30 cells: both ي and ے (yeh barree). Keep exactly as printed? What should the learner hear when tapping ے? | Open | Kept as printed. | |
-| Q-002 | 17–20 | Joined forms without harakat (e.g. با, بو, بى, خب): should a tap play the spelled-out letter names (e.g. "বা আলিফ") or a reading? | Open | Spelled-out letter names (client decision 2026-12-19). | |
-| Q-003 | 11–16 | Drill pairs such as هَ هِ: one recording for the pair, or each syllable separately? (App supports either; recording list currently assumes one clip per printed cell.) | Open | | |
+| U-000 | — | Pages 1–4 of the earlier edition (cover, title, preface/contents) are absent from both the PDF and the DOCX. Does the book have content there that must be in the app? | Open | App starts at the alphabet page (`p005`, now page 1; client decision 2026-12-15). | |
+| Q-001 | 1 | The heading says *আরবী ২৯ হরফ* but the grid shows 30 cells: both ي and ے (yeh barree). Keep exactly as printed? What should the learner hear when tapping ے? | Open | Kept as printed. | |
+| Q-002 | 7–10 | Joined forms without harakat (e.g. با, بو, بى, خب): should a tap play the spelled-out letter names (e.g. "বা আলিফ") or a reading? | Open | Spelled-out letter names (client decision 2026-12-19). | |
+| Q-003 | 12–17 | Drill pairs such as هَ هِ: one recording for the pair, or each syllable separately? (App supports either; recording list currently assumes one clip per printed cell.) | Open | | |
 | Q-004 | all | The book uses three yeh glyphs (ي U+064A, ى U+0649, ی U+06CC) as printed. They are kept distinct in text; the recording list treats them as the same sound for single letters. Confirm. | Open | | |
 | Q-005 | all | Font: the DOCX uses fonts named "Qaida Naskh Literal" / "Qaida Verse". Their licence is unknown, so the app uses Noto Naskh Arabic (OFL), which covers all 67 Arabic codepoints the book uses, including the IndoPak marks. A Qari should still confirm on-device rendering of every page. | Font chosen; device check open | | |
-| Q-006 | 50–51 | The prayer-dua pages are not numbered as a lesson. Should they appear as their own entry in the contents (as now)? | Open | | |
-| Q-007 | 20 | Raised while curating (2026-12-15): in the word table the scan seems to read differently from the DOCX text in three cells: مقطع (scan looks like مفطع, one dot on the second letter), تبليك (scan looks like تمليك) and والؤ (scan seems to show a mim before the hamza-on-waw, والمؤ). The DOCX reviewer had already confirmed جخث and والؤ against an enlarged crop. The app keeps the DOCX text. | Open | | |
-| Q-008 | 41, 45–54 | Raised while curating (2026-12-15): on the reading-line, dua and surah pages a phrase that continues onto the next printed line is one tappable item (one recording), and each surah has one item per ayah. On page 41 no separator is printed between عَلَى الْاَرْضِ (end of line 4) and مَثَلًا لِّبَنِيٓ اِسْرَآءِيلَ (start of line 5), so they are one item although they look like two separate phrases. Confirm the units, or say where to split. | Open | One item per printed phrase / ayah. | |
+| Q-006 | 46–47 | The prayer-dua pages are not numbered as a lesson. Should they appear as their own entry in the contents (as now)? | Open | | |
+| Q-007 | 10 | Raised while curating (2026-12-15): in the word table the scan seems to read differently from the DOCX text in three cells: مقطع (scan looks like مفطع, one dot on the second letter), تبليك (scan looks like تمليك) and والؤ (scan seems to show a mim before the hamza-on-waw, والمؤ). The DOCX reviewer had already confirmed جخث and والؤ against an enlarged crop. The app keeps the DOCX text. | Open | | |
+| Q-008 | 37, 41–50 | Raised while curating (2026-12-15): on the reading-line, dua and surah pages a phrase that continues onto the next printed line is one tappable item (one recording), and each surah has one item per ayah. On page 37 no separator is printed between عَلَى الْاَرْضِ (end of line 4) and مَثَلًا لِّبَنِيٓ اِسْرَآءِيلَ (start of line 5), so they are one item although they look like two separate phrases. Confirm the units, or say where to split. | Open | One item per printed phrase / ayah. | |
 
 ## B. Unresolved scan details recorded by the DOCX reviewer (per page)
 Coordinates are in source-scan pixels as written by the reviewer.
@@ -341,8 +352,8 @@ recording no longer matches — on purpose, so a recording of the wrong text can
 
 Hash-based IDs for pages that are not hand-curated yet are **provisional**: curating a page can split or
 merge segments. Record in this order so audio arrives where it is used first:
-1. All `ar.letter.*` and `ar.harakat.*` (used from page 5 on).
-2. Page explanations for pages 5–10.
+1. All `ar.letter.*` and `ar.harakat.*` (used from page 1 on).
+2. Page explanations for pages 1–6.
 3. Drill/word/verse clips page by page, after that page is marked curated in `DEVELOPMENT_PLAN.md`.
 
 ## 5. Recordings per page

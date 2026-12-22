@@ -8,17 +8,17 @@ import p007 from '../pages/p007';
 import p008 from '../pages/p008';
 import p009 from '../pages/p009';
 import p010 from '../pages/p010';
+import p017 from '../pages/p017';
+import p018 from '../pages/p018';
+import p019 from '../pages/p019';
+import p020 from '../pages/p020';
+import p021 from '../pages/p021';
 import p011 from '../pages/p011';
 import p012 from '../pages/p012';
 import p013 from '../pages/p013';
 import p014 from '../pages/p014';
 import p015 from '../pages/p015';
 import p016 from '../pages/p016';
-import p017 from '../pages/p017';
-import p018 from '../pages/p018';
-import p019 from '../pages/p019';
-import p020 from '../pages/p020';
-import p021 from '../pages/p021';
 import p022 from '../pages/p022';
 import p023 from '../pages/p023';
 import p024 from '../pages/p024';
@@ -53,55 +53,55 @@ import p052 from '../pages/p052';
 import p053 from '../pages/p053';
 import p054 from '../pages/p054';
 
-export const CURATED_PAGES: Record<number, BookPage> = {
-  5: p005,
-  6: p006,
-  7: p007,
-  8: p008,
-  9: p009,
-  10: p010,
-  11: p011,
-  12: p012,
-  13: p013,
-  14: p014,
-  15: p015,
-  16: p016,
-  17: p017,
-  18: p018,
-  19: p019,
-  20: p020,
-  21: p021,
-  22: p022,
-  23: p023,
-  24: p024,
-  25: p025,
-  26: p026,
-  27: p027,
-  28: p028,
-  29: p029,
-  30: p030,
-  31: p031,
-  32: p032,
-  33: p033,
-  34: p034,
-  35: p035,
-  36: p036,
-  37: p037,
-  38: p038,
-  39: p039,
-  40: p040,
-  41: p041,
-  42: p042,
-  43: p043,
-  44: p044,
-  45: p045,
-  46: p046,
-  47: p047,
-  48: p048,
-  49: p049,
-  50: p050,
-  51: p051,
-  52: p052,
-  53: p053,
-  54: p054,
+export const CURATED_PAGES: Record<string, BookPage> = {
+  p005,
+  p006,
+  p007,
+  p008,
+  p009,
+  p010,
+  p017,
+  p018,
+  p019,
+  p020,
+  p021,
+  p011,
+  p012,
+  p013,
+  p014,
+  p015,
+  p016,
+  p022,
+  p023,
+  p024,
+  p025,
+  p026,
+  p027,
+  p028,
+  p029,
+  p030,
+  p031,
+  p032,
+  p033,
+  p034,
+  p035,
+  p036,
+  p037,
+  p038,
+  p039,
+  p040,
+  p041,
+  p042,
+  p043,
+  p044,
+  p045,
+  p046,
+  p047,
+  p048,
+  p049,
+  p050,
+  p051,
+  p052,
+  p053,
+  p054,
 };

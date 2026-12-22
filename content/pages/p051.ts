@@ -1,5 +1,5 @@
 /**
- * Printed page ৫১ — সালাতের দু‘আসমূহ: তাশাহ্হুদ, দরূদে ইবরাহীম, দু‘আ মা‘ছুরাহ্, দু‘আ কুনুত.
+ * Page ৪৭ (printed page ৫১ on the scan) — সালাতের দু‘আসমূহ: তাশাহ্হুদ, দরূদে ইবরাহীম, দু‘আ মা‘ছুরাহ্, দু‘আ কুনুত.
  * Source: DOCX page 47 / PDF page 47. Status: draft.
  * - No separators are printed, so each dua is one tappable item over its printed lines (flow).
  */
@@ -8,7 +8,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p051',
-  printedPage: 51,
+  printedPage: 47,
   lessonId: 'salat-duas',
   status: 'draft',
   explanationAudioId: 'exp.p051',

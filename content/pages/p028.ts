@@ -1,5 +1,5 @@
 /**
- * Printed page ২৮ — সপ্তম পাঠ: তাশদীদ (shadda); shadda drills; words.
+ * Page ২৪ (printed page ২৮ on the scan) — সপ্তম পাঠ: তাশদীদ (shadda); shadda drills; words.
  * Source: DOCX page 24 / PDF page 24. Status: draft.
  * - Drills are printed 9 to a row (3 letters × اَ اِ اُ); on a phone one letter per row. The vowel on the
  * -   shadda letter differs between printed rows (e.g. اَخَّ اِخِّ اُخُّ, اَصِّ); kept exactly as printed.
@@ -13,7 +13,7 @@ const introEl = scope(INTRO);
 
 const page: BookPage = {
   id: 'p028',
-  printedPage: 28,
+  printedPage: 24,
   lessonId: 'lesson-07',
   status: 'draft',
   explanationAudioId: 'exp.p028',

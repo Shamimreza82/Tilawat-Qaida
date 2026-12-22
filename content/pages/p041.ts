@@ -1,5 +1,5 @@
 /**
- * Printed page ৪১ — নবম পাঠ: পাঠ অনুশীলনী (reading lines) and অনুশীলনী (questions).
+ * Page ৩৭ (printed page ৪১ on the scan) — নবম পাঠ: পাঠ অনুশীলনী (reading lines) and অনুশীলনী (questions).
  * Source: DOCX page 37 / PDF page 37. Status: draft.
  * - The reading lines are one running text (flow): a phrase that continues onto the next printed line is
  * -   one tappable item, e.g. جَزَآءًۢ بِمَا كَانُوا يَكْسِبُونَ. See Q-008 for a line end with no separator.
@@ -9,7 +9,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p041',
-  printedPage: 41,
+  printedPage: 37,
   lessonId: 'lesson-09',
   status: 'draft',
   explanationAudioId: 'exp.p041',

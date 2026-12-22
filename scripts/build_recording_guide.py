@@ -20,6 +20,7 @@ import argparse
 import csv
 import datetime as dt
 import html
+import json
 import shutil
 import subprocess
 import sys
@@ -28,6 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CURATED = ROOT / "docs" / "audio" / "curated-arabic-recording-list.csv"
+LESSONS = ROOT / "content" / "lessons.json"
 EXPLAIN = ROOT / "docs" / "audio" / "explanation-recording-list.csv"
 OUT_NAME = "AUDIO_RECORDING_GUIDE_BN"
 FONTS = ROOT / "assets" / "fonts"
@@ -85,11 +87,16 @@ def first_page(row: dict[str, str]) -> int:
     return int(row["pages"].split()[0])
 
 
+def take_name(page: int) -> str:
+    """A take is named after the page ID (p017.wav for page 7), so it never clashes with an earlier take."""
+    return json.loads(LESSONS.read_text(encoding="utf8"))["pageOrder"][page - 1] + ".wav"
+
+
 def import_cmd(page: int, n: int, start: int | None = None) -> str:
     # --start counts rows in the whole list, which is only right together with --force (full sheets).
     pin = f"--force --start {start} " if start is not None else ""
     return (
-        f"npm run audio:import -- --take E:/recordings/p{page:03d}.wav --set curated "
+        f"npm run audio:import -- --take E:/recordings/{take_name(page)} --set curated "
         f"{pin}--limit {n} --min-silence 0.8 --dry-run"
     )
 
@@ -139,10 +146,10 @@ def main() -> None:
     expl_done = sum(1 for r in expl if r["status"] == "recorded")
     scripts_written = sum(1 for r in expl if r.get("script_status", "") not in ("", "not written"))
 
-    # Sessions: pages 5–10 first as a test, then ~SESSION_TARGET items each, in book order.
+    # Sessions: pages 1–6 first as a test, then ~SESSION_TARGET items each, in book order.
     sessions: list[list[int]] = []
-    test = [p for p in sheet_pages if p <= 10]
-    rest = [p for p in sheet_pages if p > 10]
+    test = [p for p in sheet_pages if p <= 6]
+    rest = [p for p in sheet_pages if p > 6]
     if test:
         sessions.append(test)
     cur: list[int] = []
@@ -221,7 +228,7 @@ td.num {{ text-align: center; }}
       f"এর মধ্যে <b>{bn(approved)}টি</b> কারী সাহেব অনুমোদন করেছেন। সবগুলো শুনে যাচাই করতে হবে (অনুচ্ছেদ ৭)।</li>")
     if complete_pages:
         w(f"<li>যেসব পৃষ্ঠার সব আরবি ক্লিপ আছে, সেগুলোর শিট নেই: পৃষ্ঠা {', '.join(bn(p) for p in complete_pages)}।</li>")
-    no_new = [p for p in range(5, 55) if p not in pages]
+    no_new = [p for p in range(1, 51) if p not in pages]
     if no_new:
         w(f"<li>পৃষ্ঠা {', '.join(bn(p) for p in no_new)}-এর শিট নেই: সেখানের সব আইটেম আগের পৃষ্ঠাতেই আছে, "
           "আর সেই রেকর্ডিংই সেখানে বাজে।</li>")
@@ -280,7 +287,7 @@ td.num {{ text-align: center; }}
     w(block1)
 
     w("<h3>প্রস্তাবিত সেশন ও ক্রম</h3><ul>")
-    w(f"<li>প্রথম সেশনটি পরীক্ষা: শুধু পৃষ্ঠা ৫–১০-এর {'সব' if full else 'বাকি'} আইটেমগুলো রেকর্ড করুন। "
+    w(f"<li>প্রথম সেশনটি পরীক্ষা: শুধু পৃষ্ঠা ১–৬-এর {'সব' if full else 'বাকি'} আইটেমগুলো রেকর্ড করুন। "
       "সেগুলো ইমপোর্ট করে ফোনে অ্যাপ পরীক্ষা করুন, তারপর বাকিগুলো।</li>")
     if full:
         w("<li>প্রতিটি শিটের কমান্ডে তালিকায় তার নিজের সারি (<code>--start</code>) দেওয়া আছে, তাই কোনো শিট পরে করলেও "
@@ -331,7 +338,7 @@ td.num {{ text-align: center; }}
 """
     if full:
         first = sheet_pages[0]
-        swaps = FULL_SWAPS + [(import_cmd(5, 4), import_cmd(first, len(sheet(first)), sheet(first)[0][0]))]
+        swaps = FULL_SWAPS + [(import_cmd(1, 4), import_cmd(first, len(sheet(first)), sheet(first)[0][0]))]
         for a, b in swaps:
             assert a in block2, a[:60]
             block2 = block2.replace(a, b)
@@ -351,7 +358,7 @@ td.num {{ text-align: center; }}
         np_ = len(items)
         if np_:
             lo, hi = items[0][0], items[-1][0]
-            w(f"<tr><td>পৃষ্ঠা {bn(p)} · p{p:03d}.wav</td><td class='num'>{bn(np_)}</td><td class='num'>{bn(nr)}</td>"
+            w(f"<tr><td>পৃষ্ঠা {bn(p)} · {take_name(p)}</td><td class='num'>{bn(np_)}</td><td class='num'>{bn(nr)}</td>"
               f"<td class='num'>{bn(lo)}–{bn(hi)}</td><td></td><td>{'' }</td><td></td><td></td></tr>")
         else:
             w(f"<tr><td>পৃষ্ঠা {bn(p)} · শিট নেই</td><td class='num'>০</td><td class='num'>{bn(nr)}</td>"
@@ -365,7 +372,7 @@ td.num {{ text-align: center; }}
         nr = 0 if full else len(pages[p]["recorded"])
         w('<div class="page">')
         w(f'<div class="sheet-head"><span class="l">পর্ব গ · পৃষ্ঠা {bn(p)}</span>'
-          f'<span class="r">{bn(n)}টি আইটেম · সেভ করুন p{p:03d}.wav</span></div>')
+          f'<span class="r">{bn(n)}টি আইটেম · সেভ করুন {take_name(p)}</span></div>')
         extra = f" · এই পৃষ্ঠার আরও {bn(nr)}টি আগে থেকে আছে, সেগুলো এখানে নেই" if nr else ""
         w(f'<div class="sheet-sub">নম্বর অনুযায়ী পড়ুন (বইয়ের ক্রম: ডান থেকে বাঁয়ে, সারি ধরে), প্রতিটি একবার, এক টানে, প্রতিটির পর প্রায় ২ সেকেন্ড বিরতি, আর কিছু বলবেন না{extra}<br>'
           f"ইমপোর্ট: <code>{esc(import_cmd(p, n, items[0][0] if full else None))}</code></div>")

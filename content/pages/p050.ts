@@ -1,5 +1,5 @@
 /**
- * Printed page ৫০ — সালাতের দু‘আসমূহ: তাকবীরে তাহরীমাহ্, ছানা, রুকু and সিজদার তাসবীহ্ and the duas between, with meanings.
+ * Page ৪৬ (printed page ৫০ on the scan) — সালাতের দু‘আসমূহ: তাকবীরে তাহরীমাহ্, ছানা, রুকু and সিজদার তাসবীহ্ and the duas between, with meanings.
  * Source: DOCX page 46 / PDF page 46. Status: draft.
  * - Each dua is one tappable item; ছানা is two, one per printed line (its meaning box sits between them in the
  * -   source, so the joined text cannot be checked). Its meaning follows as printed.
@@ -9,7 +9,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p050',
-  printedPage: 50,
+  printedPage: 46,
   lessonId: 'salat-duas',
   status: 'draft',
   explanationAudioId: 'exp.p050',

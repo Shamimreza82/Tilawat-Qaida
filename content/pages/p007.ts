@@ -1,5 +1,5 @@
 /**
- * Printed page ৭ — মোটা হরফ ৭টি and the first অনুশীলনী (exercise).
+ * Page ৩ (printed page ৭ on the scan) — মোটা হরফ ৭টি and the first অনুশীলনী (exercise).
  * Source: DOCX page 3 / PDF page 3. Status: draft.
  * Exercise 1: the last printed row has 4 letters and an empty left cell (checked against the scan).
  */
@@ -8,7 +8,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p007',
-  printedPage: 7,
+  printedPage: 3,
   lessonId: 'lesson-01',
   status: 'draft',
   explanationAudioId: 'exp.p007',

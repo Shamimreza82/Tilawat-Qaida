@@ -1,5 +1,5 @@
 /**
- * Printed page ৩৬ — অষ্টম পাঠ: মাদ্দে মুত্তাসিল; পাঠ অনুশীলনী (reading lines).
+ * Page ৩২ (printed page ৩৬ on the scan) — অষ্টম পাঠ: মাদ্দে মুত্তাসিল; পাঠ অনুশীলনী (reading lines).
  * Source: DOCX page 32 / PDF page 32. Status: draft.
  * - Words are printed 4 to a row; on a phone 3 to a row, same reading order.
  * - The reading lines mix • and the verse-end circle ○; each gap shows the mark printed there (marks).
@@ -9,7 +9,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p036',
-  printedPage: 36,
+  printedPage: 32,
   lessonId: 'lesson-08',
   status: 'draft',
   explanationAudioId: 'exp.p036',

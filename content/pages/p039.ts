@@ -1,5 +1,5 @@
 /**
- * Printed page ৩৯ — নবম পাঠ: ইযহারে মুতলাক্ব, ইদগামে বেলা গুন্নাহ, ইযহার with examples.
+ * Page ৩৫ (printed page ৩৯ on the scan) — নবম পাঠ: ইযহারে মুতলাক্ব, ইদগামে বেলা গুন্নাহ, ইযহার with examples.
  * Source: DOCX page 35 / PDF page 35. Status: draft.
  * - Examples are printed 4 to a row; on a phone 2 to a row, same reading order.
  */
@@ -11,7 +11,7 @@ const el_p039_izhar = scope('p039.izhar');
 
 const page: BookPage = {
   id: 'p039',
-  printedPage: 39,
+  printedPage: 35,
   lessonId: 'lesson-09',
   status: 'draft',
   explanationAudioId: 'exp.p039',

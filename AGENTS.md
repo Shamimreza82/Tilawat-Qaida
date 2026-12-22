@@ -1,6 +1,6 @@
 # AGENTS.md
 
-*As Sirat Tilawat Qaida* — an offline Expo SDK 58 / React Native 0.88 (React 19.3) app, Android-primary and iOS-ready, with no backend or login. It digitizes the printed Bengali *Tilawat Qaida* in the **As-Sirat Publications** edition (pages 5–54; As-Sirat Publications is a sister organisation of As-Sirat Welfare Foundation); that printed edition is the source of truth. Read `docs/APP_ARCHITECTURE.md` and `docs/CONTENT_SCHEMA.md` before structural changes.
+*As Sirat Tilawat Qaida* — an offline Expo SDK 58 / React Native 0.88 (React 19.3) app, Android-primary and iOS-ready, with no backend or login. It digitizes the printed Bengali *Tilawat Qaida* in the **As-Sirat Publications** edition (pages 1–50; As-Sirat Publications is a sister organisation of As-Sirat Welfare Foundation); that printed edition is the source of truth. Read `docs/APP_ARCHITECTURE.md` and `docs/CONTENT_SCHEMA.md` before structural changes.
 
 ## Commands
 
@@ -43,7 +43,9 @@ npm run audio:import -- --take <file.wav> --set curated   # split one long take 
 - Each `content/pages/pNNN.ts` default-exports a `BookPage`; non-curated pages resolve to a synthesized `scan-only` page via `getPage()` in `src/services/content/pages.ts`.
 - Use helpers in `src/services/content/authoring.ts` (`scope`, `grid`, `arRuns`, `verse`, `banner`, `bn`, `arText`, `heading`, `para`) instead of hand-writing IDs/audio IDs; `p009.ts` is the reference example.
 - Grid cells are listed in reading order (right-to-left, top-to-bottom) and rendered with `row-reverse`.
-- Lessons and page ownership come from `content/lessons.json`; pages 25, 37, 43 are shared by two lessons and `pageOwner` assigns each to the lesson at the top of the page.
+- Lessons and page ownership come from `content/lessons.json`; pages 21, 33, 39 are shared by two lessons and `pageOwner` assigns each to the lesson at the top of the page.
+- Page IDs (`pNNN`) are permanent names from the earlier edition, **not** page numbers: `pageOrder` in `content/lessons.json` sets the order and the numbers 1–50 (`p017` is page 7). Convert with `pageId()` / `printedFromId()`; never parse the ID. Likewise `lesson-04` is the 3rd lesson and `lesson-03` the 4th.
+- New-edition wording that is not in the extraction goes in `content/new-edition-text.json`, copied from the PDF.
 
 ## Generated files & content pipeline
 

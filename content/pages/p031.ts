@@ -1,5 +1,5 @@
 /**
- * Printed page ৩১ — সপ্তম পাঠ: অনুশীলনী (22 review questions for lessons 5–7) and ২য় মডেল টেস্ট.
+ * Page ২৭ (printed page ৩১ on the scan) — সপ্তম পাঠ: অনুশীলনী (22 review questions for lessons 5–7) and ২য় মডেল টেস্ট.
  * Source: DOCX page 27 / PDF page 27. Status: draft.
  * - The model-test table keeps the printed left-to-right columns: number | subject | content; the
  * -   working-days line is printed above it (২য় ও ৩য় শ্রেণি on the left, নার্সারি ও ১ম শ্রেণি on the right).
@@ -31,7 +31,7 @@ const modelTest: TableSection = {
 
 const page: BookPage = {
   id: 'p031',
-  printedPage: 31,
+  printedPage: 27,
   lessonId: 'lesson-07',
   status: 'draft',
   explanationAudioId: 'exp.p031',

@@ -1,5 +1,5 @@
 /**
- * Printed page ৬ — প্রথম পাঠ: the 29 letters in 8 writing groups; name differences.
+ * Page ২ (printed page ৬ on the scan) — প্রথম পাঠ: the 29 letters in 8 writing groups; name differences.
  * Source: DOCX page 2 / PDF page 2. Status: draft.
  */
 import { banner, grid, heading, bn, letters, para, scope } from '@/services/content/authoring';
@@ -19,7 +19,7 @@ function groups(id: string, rows: [label: string, items: string][]): GroupRowsSe
 
 const page: BookPage = {
   id: 'p006',
-  printedPage: 6,
+  printedPage: 2,
   lessonId: 'lesson-01',
   status: 'draft',
   explanationAudioId: 'exp.p006',

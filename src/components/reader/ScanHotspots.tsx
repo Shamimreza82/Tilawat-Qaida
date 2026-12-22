@@ -14,7 +14,7 @@ import type { BookPage, Element } from '@/types/content';
  */
 export function ScanHotspots({ page }: { page: BookPage }) {
   const byId = useMemo(() => new Map(collectElements(page).map((e) => [e.id, e])), [page]);
-  const spots = hotspotsFor(page.printedPage);
+  const spots = hotspotsFor(page.id);
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
       {spots.map((s) => {

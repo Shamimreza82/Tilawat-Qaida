@@ -1,5 +1,5 @@
 /**
- * Printed page ২১ — চতুর্থ পাঠ: পাঠ অনুশীলনী (word practice), অনুশীলনী (questions), প্রথম মডেল টেস্ট.
+ * Page ১১ (printed page ২১ on the scan) — তৃতীয় পাঠ: পাঠ অনুশীলনী (word practice), অনুশীলনী (questions), প্রথম মডেল টেস্ট.
  * Source: DOCX page 17 / PDF page 17. Status: draft.
  * - The 20 practice words are printed 8 to a row; on a phone they are 4 to a row, same reading order.
  * - Questions keep the printed ■ bullets. The model-test table keeps the printed left-to-right columns:
@@ -56,7 +56,7 @@ const modelTest: TableSection = {
 
 const page: BookPage = {
   id: 'p021',
-  printedPage: 21,
+  printedPage: 11,
   lessonId: 'lesson-04',
   status: 'draft',
   explanationAudioId: 'exp.p021',

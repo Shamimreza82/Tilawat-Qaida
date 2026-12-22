@@ -1,5 +1,5 @@
 /**
- * Printed page ২৯ — সপ্তম পাঠ: letters before a shadda that are not read; ওয়াজিব গুন্নাহ (نّ مّ) and its words.
+ * Page ২৫ (printed page ২৯ on the scan) — সপ্তম পাঠ: letters before a shadda that are not read; ওয়াজিব গুন্নাহ (نّ مّ) and its words.
  * Source: DOCX page 25 / PDF page 25. Status: draft.
  * - Phrases are printed 4–5 to a row; on a phone 2 to a row (gunnah words 3 to a row), same reading order.
  */
@@ -13,7 +13,7 @@ const mim = introEl('مّ');
 
 const page: BookPage = {
   id: 'p029',
-  printedPage: 29,
+  printedPage: 25,
   lessonId: 'lesson-07',
   status: 'draft',
   explanationAudioId: 'exp.p029',

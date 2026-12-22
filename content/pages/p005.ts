@@ -1,5 +1,5 @@
 /**
- * Printed page ৫ — opening duas and the 29 letters (حروف الهجاء المفردة).
+ * Page ১ (printed page ৫ on the scan) — opening duas and the 29 letters (حروف الهجاء المفردة).
  * Source: DOCX page 1 / PDF page 1. Text copied verbatim from content/_extracted/pages.json
  * (DOCX confirmed corrections already applied). Status: draft — awaiting Qari sign-off.
  */
@@ -8,7 +8,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p005',
-  printedPage: 5,
+  printedPage: 1,
   lessonId: 'intro',
   status: 'draft',
   explanationAudioId: 'exp.p005',

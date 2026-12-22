@@ -1,5 +1,5 @@
 /**
- * Printed page ১৬ — তৃতীয় পাঠ: উচ্চারণের পার্থক্য (letters that sound alike) and contrast drills.
+ * Page ১৭ (printed page ১৬ on the scan) — চতুর্থ পাঠ: উচ্চারণের পার্থক্য (letters that sound alike) and contrast drills.
  * Source: DOCX page 12 / PDF page 12. Status: draft.
  * The book prints two description columns (right column read first) and then two 3×7 drill blocks
  * (right block first). Each description row is the letter (tappable) and its printed Bengali hint.
@@ -48,7 +48,7 @@ function describe(id: string, rows: [string, string][]): TableSection {
 
 const page: BookPage = {
   id: 'p016',
-  printedPage: 16,
+  printedPage: 17,
   lessonId: 'lesson-03',
   status: 'draft',
   explanationAudioId: 'exp.p016',

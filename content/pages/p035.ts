@@ -1,5 +1,5 @@
 /**
- * Printed page ৩৫ — অষ্টম পাঠ: মাদ্দে লাযিম (হারফী মুখাফফাফ, হারফী মুছাক্কাল, কালমী মুখাফফাফ, কালমী মুছাক্কাল).
+ * Page ৩১ (printed page ৩৫ on the scan) — অষ্টম পাঠ: মাদ্দে লাযিম (হারফী মুখাফফাফ, হারফী মুছাক্কাল, কালমী মুখাফফাফ, কালমী মুছাক্কাল).
  * Source: DOCX page 31 / PDF page 31. Status: draft.
  * - The madd sign ٓ inside the definitions is shown as printed (display only).
  * - آٰلْـٰٔنَ is printed beside its definition; here it follows it. Words: 2 to a row on a phone (printed 4).
@@ -9,7 +9,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p035',
-  printedPage: 35,
+  printedPage: 31,
   lessonId: 'lesson-08',
   status: 'draft',
   explanationAudioId: 'exp.p035',

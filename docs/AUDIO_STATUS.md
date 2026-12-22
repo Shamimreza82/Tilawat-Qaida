@@ -15,7 +15,7 @@ The audio code works as designed. The app has no audio files to play.
 - The app never falls back to text-to-speech or a substitute clip. An ID missing from the registry is
   **pending**: Arabic items show a dotted "pending" look, and the explanation bar is hidden.
 
-## 3. What is needed (all pages 5–54 are curated)
+## 3. What is needed (all 50 pages are curated)
 
 | What | Count | Who records | List |
 |---|---|---|---|

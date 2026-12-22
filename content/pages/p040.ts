@@ -1,5 +1,5 @@
 /**
- * Printed page ৪০ — নবম পাঠ: ইখফা with examples and the note on heavy and light গুন্নাহ.
+ * Page ৩৬ (printed page ৪০ on the scan) — নবম পাঠ: ইখফা with examples and the note on heavy and light গুন্নাহ.
  * Source: DOCX page 36 / PDF page 36. Status: draft.
  * - Examples are printed 3 to a row; on a phone 2 to a row. Words with a printed stop circle are tappable
  * -   without it; the circle is shown beside them (stopTable).
@@ -11,7 +11,7 @@ const el_p040_ikhfa = scope('p040.ikhfa');
 
 const page: BookPage = {
   id: 'p040',
-  printedPage: 40,
+  printedPage: 36,
   lessonId: 'lesson-09',
   status: 'draft',
   explanationAudioId: 'exp.p040',

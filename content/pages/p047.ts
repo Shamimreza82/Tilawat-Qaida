@@ -1,5 +1,5 @@
 /**
- * Printed page ৪৭ — একাদশ পাঠ: পাঠ অনুশীলনী, continued (Quranic reading lines).
+ * Page ৪৩ (printed page ৪৭ on the scan) — একাদশ পাঠ: পাঠ অনুশীলনী, continued (Quranic reading lines).
  * Source: DOCX page 43 / PDF page 43. Status: draft.
  * - The lines are one running text (flow): a phrase that continues onto the next printed line is one
  * -   tappable item, and every printed mark (○ ◆ ▪) is shown after its phrase.
@@ -9,7 +9,7 @@ import type { BookPage } from '@/types/content';
 
 const page: BookPage = {
   id: 'p047',
-  printedPage: 47,
+  printedPage: 43,
   lessonId: 'lesson-11',
   status: 'draft',
   explanationAudioId: 'exp.p047',

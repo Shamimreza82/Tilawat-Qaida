@@ -1,5 +1,5 @@
 /**
- * Printed page ১১ — তৃতীয় পাঠ: each letter with its makhraj label and 12 drills (ء ه ع ح).
+ * Page ১২ (printed page ১১ on the scan) — চতুর্থ পাঠ: each letter with its makhraj label and 12 drills (ء ه ع ح).
  * Source: DOCX page 7 / PDF page 7. Status: draft.
  * The book prints two 3×4 blocks side by side; the right block is read first. Each block becomes its
  * label + a 3-column grid, cells in reading order. Drill pairs are one item each (Q-003).
@@ -37,13 +37,13 @@ const BLOCKS: [slug: string, label: string, cells: string[]][] = [
 
 const page: BookPage = {
   id: 'p011',
-  printedPage: 11,
+  printedPage: 12,
   lessonId: 'lesson-03',
   status: 'draft',
   explanationAudioId: 'exp.p011',
   unresolved: ['U-009', 'Q-003'],
   sections: [
-    banner('p011.lesson', 'তৃতীয় পাঠ'),
+    banner('p011.lesson', 'চতুর্থ পাঠ'),
     banner('p011.title', 'মাখরাজের নিয়মে আরবী ২৯ হরফের উচ্চারণ'),
     para('p011.subtitle', '(প্রতিটি হরফ দিয়ে ১২ উচ্চারণ)'),
     ...BLOCKS.flatMap(([slug, label, cells]) => labelledGrid(`p011.${slug}`, label, 3, cells, { size: 'lg' })),

@@ -1,5 +1,5 @@
 /**
- * Printed page ১০ — kasra and damma with 28 letters; notebook arrangement exercise.
+ * Page ৬ (printed page ১০ on the scan) — kasra and damma with 28 letters; notebook arrangement exercise.
  * Source: DOCX page 6 / PDF page 6. Status: draft.
  * The book prints the same 28-letter order as page ৯ with a different haraka; the cells are built
  * from that printed order + the printed haraka, and content:validate checks every cell against the
@@ -26,7 +26,7 @@ const SAMPLE = ROWS.flatMap((row) => [DAMMA, KASRA, FATHA].flatMap((m) => row.ma
 
 const page: BookPage = {
   id: 'p010',
-  printedPage: 10,
+  printedPage: 6,
   lessonId: 'lesson-02',
   status: 'draft',
   explanationAudioId: 'exp.p010',
