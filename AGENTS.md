@@ -69,7 +69,7 @@ scripts/build-content-index.ts ─► content/generated/*.ts           (generate
 - **Pure data access**: `src/services/content/pages.ts` must not `require()` assets — Node scripts and Jest import it. App-only asset resolution lives in `assets.ts` via the generated Metro `require()` maps.
 - **Audio**: `src/services/audio/AudioService.ts` is a platform-independent, unit-tested state machine with `clip` and `explanation` channels behind a mockable `PlayerDriver`. `src/services/audio/index.ts` owns the single app-wide expo-audio instance and `useAudioState`/`useClipStatus` (`useSyncExternalStore`). Components never create their own player. Behavior rules are in the header comment of `AudioService.ts` and `APP_ARCHITECTURE.md §6` (re-tap restarts, stale tokens dropped, tap pauses explanation without auto-resume, background pauses all audio).
 - **Database**: `src/database/schema.ts` migrates via `PRAGMA user_version`; append to `MIGRATIONS`, never edit existing entries. All reads/writes go through `src/database/queries.ts`, which notifies subscribers; `useUserQuery` re-runs queries on learner-state change.
-- **UI/fonts**: bundled Noto Naskh Arabic and Noto Serif Bengali (`src/constants/theme.ts`). UI text is
+- **UI/fonts**: bundled Noto Naskh Arabic, Noto Serif Bengali and Nunito (English mode) (`src/constants/theme.ts`). UI text is
   Bengali or English: add every string to both `src/i18n/bn.ts` and `en.ts` and read it with `useT()`; format numbers with `tr.common.num()`.
 - **Web/Expo quirks**: `metro.config.js` bundles `wasm` as an asset and sets COEP/COOP middleware for `expo-sqlite` on web. `app.json` blocks microphone/storage permissions and disables audio recording/background playback.
 

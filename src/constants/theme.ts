@@ -1,3 +1,5 @@
+import type { Language } from '@/i18n/languages';
+
 /**
  * Brand palette: teal green and gold on a mint-white ground, taken from the CSS variables of the
  * brand's reference site, smia.as-siratwf.org (named in the comments). Values marked "derived" have
@@ -102,13 +104,28 @@ export const fonts = {
   arabicBold: 'NotoNaskhArabic-Bold',
   bengali: 'NotoSerifBengali',
   bengaliBold: 'NotoSerifBengali-Bold',
+  english: 'Nunito',
+  englishBold: 'Nunito-Bold',
 } as const;
+
+/** Nunito has no Bengali letters (or danda), so text containing any keeps the Bengali font. */
+const BENGALI = /[\u0964\u0965\u0980-\u09FF]/;
+const hasBengali = (text: unknown): boolean =>
+  Array.isArray(text) ? text.some(hasBengali) : typeof text === 'string' && BENGALI.test(text);
+
+/** Font for non-Arabic text: Nunito in English mode, Noto Serif Bengali otherwise. `text` may be React children. */
+export const textFont = (lang: Language, bold = false, text?: unknown): string =>
+  lang === 'en' && !hasBengali(text)
+    ? bold ? fonts.englishBold : fonts.english
+    : bold ? fonts.bengaliBold : fonts.bengali;
 
 export const fontFiles = {
   [fonts.arabic]: require('../../assets/fonts/NotoNaskhArabic-Regular.ttf'),
   [fonts.arabicBold]: require('../../assets/fonts/NotoNaskhArabic-Bold.ttf'),
   [fonts.bengali]: require('../../assets/fonts/NotoSerifBengali-Regular.ttf'),
   [fonts.bengaliBold]: require('../../assets/fonts/NotoSerifBengali-Bold.ttf'),
+  [fonts.english]: require('../../assets/fonts/Nunito-Regular.ttf'),
+  [fonts.englishBold]: require('../../assets/fonts/Nunito-Bold.ttf'),
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;

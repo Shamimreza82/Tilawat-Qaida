@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Bn } from '@/components/ui/Text';
 import { Button, Card, Empty, Screen } from '@/components/ui/kit';
-import { fonts, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
+import { MIN_TOUCH, radius, space, textFont, type Palette } from '@/constants/theme';
 import { getBookmarks, setBookmarkNote, toggleBookmark } from '@/database/queries';
 import { useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
@@ -111,7 +111,7 @@ export default function Bookmarks() {
                   autoFocus
                   returnKeyType="done"
                   onSubmitEditing={() => save(m.page_id, draft)}
-                  style={styles.input}
+                  style={[styles.input, { fontFamily: textFont(lang, false, draft || tr.bookmarks.placeholder) }]}
                   accessibilityLabel={tr.bookmarks.noteLabel}
                 />
                 <View style={styles.chips}>
@@ -192,7 +192,6 @@ const createStyles = (t: Palette) =>
       borderColor: t.borderStrong,
       borderRadius: radius.md,
       paddingHorizontal: space.md,
-      fontFamily: fonts.bengali,
       fontSize: 15,
       color: t.ink,
       backgroundColor: t.card,

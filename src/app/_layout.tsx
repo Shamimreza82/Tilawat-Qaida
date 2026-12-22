@@ -9,10 +9,10 @@ import { AppState, Pressable } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { LanguageScreen } from '@/components/LanguageScreen';
-import { fontFiles, fonts, MIN_TOUCH } from '@/constants/theme';
+import { fontFiles, MIN_TOUCH, textFont } from '@/constants/theme';
 import { DATABASE_NAME, migrate } from '@/database/schema';
 import { SettingsProvider, useSettings, useTheme } from '@/hooks/useSettings';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { audio, configureAudio } from '@/services/audio';
 
 SplashScreen.preventAutoHideAsync();
@@ -63,6 +63,7 @@ function AppShell() {
 
 function Screens() {
   const t = useTheme();
+  const lang = useLanguage();
   const tr = useT();
   return (
     <Stack
@@ -73,7 +74,7 @@ function Screens() {
         headerStyle: { backgroundColor: t.bg },
         headerShadowVisible: false,
         headerTintColor: t.greenDark,
-        headerTitleStyle: { fontFamily: fonts.bengaliBold, fontSize: 18, color: t.greenDark },
+        headerTitleStyle: { fontFamily: textFont(lang, true), fontSize: 18, color: t.greenDark },
         headerBackButtonDisplayMode: 'minimal',
         contentStyle: { backgroundColor: t.bg },
       }}

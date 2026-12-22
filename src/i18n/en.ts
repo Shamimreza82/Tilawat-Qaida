@@ -56,12 +56,12 @@ export const en: Dictionary = {
     lessonDone: (lesson) => `${lesson} — completed`,
   },
   cover: {
-    imageLabel: 'Front cover of the printed book — Tilawat Qaida',
+    imageLabel: 'Front cover of the book, in English — Tilawat Qaida',
     continueFrom: (n) => `Where you stopped — page ${num(n)}`,
     sides: { front: 'Front cover', back: 'Back cover' },
-    viewerTitle: (side) => `Printed book — ${side}`,
-    viewerLabel: (side) => `Printed book: ${side}`,
-    openLabel: (side) => `Printed book: ${side} — tap to enlarge`,
+    viewerTitle: (side) => `Book, in English — ${side}`,
+    viewerLabel: (side) => `Book, in English: ${side}`,
+    openLabel: (side) => `Book, in English: ${side} — tap to enlarge`,
   },
   onboarding: {
     skip: 'Skip',

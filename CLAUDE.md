@@ -105,7 +105,7 @@ content/generated/{curated-pages,scans,audio-registry,hotspots}.ts    (generated
   subscribers. `useUserQuery` re-runs a query when learner state changes.
 - Routes live in `src/app/`; the screens are registered in `_layout.tsx`. The reader
   (`reader/[page].tsx`) is a vertical, virtualized list of pages. `scan/[page]` is a full-screen scan modal.
-- Fonts are bundled Noto Naskh Arabic and Noto Serif Bengali (`src/constants/theme.ts`). UI text is
+- Fonts are bundled Noto Naskh Arabic, Noto Serif Bengali and Nunito (English mode) (`src/constants/theme.ts`). UI text is
   Bengali or English: add every string to both `src/i18n/bn.ts` and `en.ts` and read it with `useT()`; format numbers with `tr.common.num()`.
 
 ### Generated docs
