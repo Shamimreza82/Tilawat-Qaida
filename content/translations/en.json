@@ -119,7 +119,7 @@
     },
     "lesson.lesson-06.topic2#1": {
       "bn": "জযমের ডানে হরকত ছাড়া হরফ পড়া যায় না",
-      "en": "A letter to the right of a Jazm cannot be read without a harakat"
+      "en": "A letter without a harakat to the right of a Sukoon is not read"
     },
     "lesson.lesson-06.topic3#1": {
       "bn": "ক্বলক্বলার বিবরণ",
@@ -235,1023 +235,1023 @@
     },
     "p005.title#1": {
       "bn": "আরবী ২৯ হরফ",
-      "en": ""
+      "en": "The 29 Arabic letters"
     },
     "p006.lesson#1": {
       "bn": "প্রথম পাঠ",
-      "en": ""
+      "en": "Lesson 1"
     },
     "p006.intro#1": {
       "bn": "আরবী ২৯ হরফকে লেখার মাধ্যমে শিখার সুবিধার্থে ৮ ভাগে ভাগ করা হয়েছে",
-      "en": ""
+      "en": "The 29 Arabic letters are divided into 8 groups, to make learning to write them easier"
     },
     "p006.groups.g1#1": {
       "bn": "১ নাম্বারে ৪ হরফ",
-      "en": ""
+      "en": "Group 1: 4 letters"
     },
     "p006.groups.g2#1": {
       "bn": "২ নাম্বারে ৫ হরফ",
-      "en": ""
+      "en": "Group 2: 5 letters"
     },
     "p006.groups.g3#1": {
       "bn": "৩ নাম্বারে ৩ হরফ",
-      "en": ""
+      "en": "Group 3: 3 letters"
     },
     "p006.groups.g4#1": {
       "bn": "৪ নাম্বারে ৫ হরফ",
-      "en": ""
+      "en": "Group 4: 5 letters"
     },
     "p006.groups.g5#1": {
       "bn": "৫ নাম্বারে ৪ হরফ",
-      "en": ""
+      "en": "Group 5: 4 letters"
     },
     "p006.groups.g6#1": {
       "bn": "৬ নাম্বারে ৩ হরফ",
-      "en": ""
+      "en": "Group 6: 3 letters"
     },
     "p006.groups.g7#1": {
       "bn": "৭ নাম্বারে ৩ হরফ",
-      "en": ""
+      "en": "Group 7: 3 letters"
     },
     "p006.groups.g8#1": {
       "bn": "৮ নাম্বারে ২ হরফ",
-      "en": ""
+      "en": "Group 8: 2 letters"
     },
     "p006.name-diff#1": {
       "bn": "হরফের নামের পার্থক্য",
-      "en": ""
+      "en": "Differences between the names of letters"
     },
     "p006.note#1": {
       "bn": "বিঃ দ্রঃ আরবী ২৯ হরফ শেখার পর উপরোক্ত ৮টি হরফের (৪ জোড়া) নামের পার্থক্য সহীহভাবে জেনে\nনেয়া প্রয়োজন ।",
-      "en": ""
+      "en": "Note: After learning the 29 Arabic letters, it is necessary to know correctly the difference between the names of the 8 letters (4 pairs) above."
     },
     "p007.heavy#1": {
       "bn": "মোটা হরফ ৭টি",
-      "en": ""
+      "en": "The 7 heavy letters"
     },
     "p007.exercise#1": {
       "bn": "অনুশীলনী",
-      "en": ""
+      "en": "Exercise"
     },
     "p007.ex1#1": {
       "bn": "১. হরফগুলোর নাম বল",
-      "en": ""
+      "en": "1. Say the names of the letters"
     },
     "p007.ex2#1": {
       "bn": "২. আরবী ২৯টি হরফ তোমার খাতায় সাজিয়ে লিখ ।",
-      "en": ""
+      "en": "2. Write the 29 Arabic letters in order in your notebook."
     },
     "p007.ex3#1": {
       "bn": "৩. নিচের হরফগুলোর প্রত্যেকটিকে নুক্তা দিয়ে\nভিন্ন হরফ তৈরি কর ।",
-      "en": ""
+      "en": "3. Add nuqta (dots) to each of the letters below to make a different letter."
     },
     "p008.title#1": {
       "bn": "মাখরাজ",
-      "en": ""
+      "en": "Makhraj (points of articulation)"
     },
     "p008.facts#1": {
       "bn": "◀ হরফ উচ্চারণের স্থানকে মাখরাজ বলে ।",
-      "en": ""
+      "en": "◀ The place where a letter is pronounced is called its Makhraj."
     },
     "p008.facts#2": {
       "bn": "◀ আরবী হরফ ২৯টি",
-      "en": ""
+      "en": "◀ There are 29 Arabic letters"
     },
     "p008.facts#3": {
       "bn": "◀ মাখরাজ ১৭টি",
-      "en": ""
+      "en": "◀ There are 17 Makhraj"
     },
     "p008.makharij.h1#1": {
       "bn": "ক্রমিক",
-      "en": ""
+      "en": "Number"
     },
     "p008.makharij.h2#1": {
       "bn": "বিবরণ",
-      "en": ""
+      "en": "Description"
     },
     "p008.makharij.h3#1": {
       "bn": "হরফ",
-      "en": ""
+      "en": "Letters"
     },
     "p008.makharij.m1.c1#1": {
       "bn": "১ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 1"
     },
     "p008.makharij.m1.c2#1": {
       "bn": "হলকের (কণ্ঠনালী) শুরু হতে",
-      "en": ""
+      "en": "From the start of the halq (throat)"
     },
     "p008.makharij.m2.c1#1": {
       "bn": "২ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 2"
     },
     "p008.makharij.m2.c2#1": {
       "bn": "হলকের (কণ্ঠনালী) মধ্যখান হতে",
-      "en": ""
+      "en": "From the middle of the halq (throat)"
     },
     "p008.makharij.m3.c1#1": {
       "bn": "৩ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 3"
     },
     "p008.makharij.m3.c2#1": {
       "bn": "হলকের (কণ্ঠনালী) শেষ হতে",
-      "en": ""
+      "en": "From the end of the halq (throat)"
     },
     "p008.makharij.m4.c1#1": {
       "bn": "৪ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 4"
     },
     "p008.makharij.m4.c2#1": {
       "bn": "জিহ্বার গোড়া তার বরাবর উপরের তালুর সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The root of the tongue touching the palate directly above it"
     },
     "p008.makharij.m5.c1#1": {
       "bn": "৫ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 5"
     },
     "p008.makharij.m5.c2#1": {
       "bn": "জিহ্বার গোড়া থেকে একটু আগে বাড়িয়ে তার বরাবর\nউপরের তালুর সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "A little forward from the root of the tongue, touching the palate directly above it"
     },
     "p008.makharij.m6.c1#1": {
       "bn": "৬ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 6"
     },
     "p008.makharij.m6.c2#1": {
       "bn": "জিহ্বার মধ্যখান তার বরাবর উপরের তালুর সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The middle of the tongue touching the palate directly above it"
     },
     "p008.makharij.m7.c1#1": {
       "bn": "৭ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 7"
     },
     "p008.makharij.m7.c2#1": {
       "bn": "জিহ্বার গোড়ার কিনারা উপরের মাড়ির দাঁতের গোড়ার সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The edge of the root of the tongue touching the roots of the upper molar teeth"
     },
     "p008.makharij.m8.c1#1": {
       "bn": "৮ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 8"
     },
     "p008.makharij.m8.c2#1": {
       "bn": "জিহ্বার আগার কিনারা সামনের উপরের দাঁতের মাড়ির সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The edge of the tip of the tongue touching the gums of the upper front teeth"
     },
     "p008.makharij.m9.c1#1": {
       "bn": "৯ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 9"
     },
     "p008.makharij.m9.c2#1": {
       "bn": "জিহ্বার আগা তার বরাবর উপরের তালুর সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The tip of the tongue touching the palate directly above it"
     },
     "p008.makharij.m10.c1#1": {
       "bn": "১০ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 10"
     },
     "p008.makharij.m10.c2#1": {
       "bn": "জিহ্বার আগার পিঠ তার বরাবর উপরের তালুর সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The back of the tip of the tongue touching the palate directly above it"
     },
     "p008.makharij.m11.c1#1": {
       "bn": "১১ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 11"
     },
     "p008.makharij.m11.c2#1": {
       "bn": "জিহ্বার আগা সামনের উপরের দুই দাঁতের গোড়ার সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The tip of the tongue touching the roots of the two upper front teeth"
     },
     "p008.makharij.m12.c1#1": {
       "bn": "১২ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 12"
     },
     "p008.makharij.m12.c2#1": {
       "bn": "জিহ্বার আগা সামনের নিচে দুই দাঁতের পেট ও আগার সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The tip of the tongue touching the inner side and tips of the two lower front teeth"
     },
     "p008.makharij.m13.c1#1": {
       "bn": "১৩ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 13"
     },
     "p008.makharij.m13.c2#1": {
       "bn": "জিহ্বার আগা সামনের উপরের দুই দাঁতের আগার সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The tip of the tongue touching the tips of the two upper front teeth"
     },
     "p008.makharij.m14.c1#1": {
       "bn": "১৪ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 14"
     },
     "p008.makharij.m14.c2#1": {
       "bn": "নিচের ঠোঁটের পেট সামনের উপরের দুই দাঁতের আগার সঙ্গে লাগিয়ে",
-      "en": ""
+      "en": "The inside of the lower lip touching the tips of the two upper front teeth"
     },
     "p008.makharij.m15.c1#1": {
       "bn": "১৫ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 15"
     },
     "p008.makharij.m15.c2#1": {
       "bn": "দুই ঠোঁট হতে",
-      "en": ""
+      "en": "From the two lips"
     },
     "p008.makharij.m15.c2#2": {
       "bn": "{1} দুই ঠোঁট গোল করে",
-      "en": ""
+      "en": "{1} rounding the two lips"
     },
     "p008.makharij.m15.c2#3": {
       "bn": "{1} দুই ঠোঁটের ভিজা অংশ",
-      "en": ""
+      "en": "{1} the wet part of the two lips"
     },
     "p008.makharij.m15.c2#4": {
       "bn": "{1} দুই ঠোঁটের শুকনা অংশ",
-      "en": ""
+      "en": "{1} the dry part of the two lips"
     },
     "p008.makharij.m16.c1#1": {
       "bn": "১৬ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 16"
     },
     "p008.makharij.m16.c2#1": {
       "bn": "মুখের খালি জায়গা হতে মাদ উচ্চারিত হয়",
-      "en": ""
+      "en": "Madd (lengthening) is pronounced from the empty space of the mouth"
     },
     "p008.makharij.m17.c1#1": {
       "bn": "১৭ নাম্বার মাখরাজ",
-      "en": ""
+      "en": "Makhraj 17"
     },
     "p008.makharij.m17.c2#1": {
       "bn": "নাকের বাঁশি হতে গুন্নাহ উচ্চারিত হয়",
-      "en": ""
+      "en": "Ghunnah (nasal sound) is pronounced from the nasal passage"
     },
     "p009.lesson#1": {
       "bn": "দ্বিতীয় পাঠ",
-      "en": ""
+      "en": "Lesson 2"
     },
     "p009.title#1": {
       "bn": "হরকত{1}",
-      "en": ""
+      "en": "Harakat (short vowels) {1}"
     },
     "p009.facts#1": {
       "bn": "◐ এক যবর, এক যের ও এক পেশকে হরকত বলে ।",
-      "en": ""
+      "en": "◐ One Fatha (Zabar), one Kasra (Zer) and one Damma (Pesh) are called Harakat."
     },
     "p009.facts#2": {
       "bn": "◐ হরকতের উচ্চারণ তাড়াতাড়ি করতে হয় ।",
-      "en": ""
+      "en": "◐ Harakat must be pronounced quickly."
     },
     "p009.method#1": {
       "bn": "বানানের সময় নিচের নিয়মে\nপ্রতিটি হরফে আঙ্গুল রাখবে",
-      "en": ""
+      "en": "When spelling out, place your finger on each letter in the way shown below"
     },
     "p009.finger.where.c1#1": {
       "bn": "আঙ্গুল কোন জায়গায়?",
-      "en": ""
+      "en": "Where is the finger?"
     },
     "p009.finger.where.c1#3": {
       "bn": "হরফের সঙ্গে",
-      "en": ""
+      "en": "At the letter"
     },
     "p009.finger.where.c2#1": {
       "bn": "আঙ্গুল কোন জায়গায়?",
-      "en": ""
+      "en": "Where is the finger?"
     },
     "p009.finger.where.c2#3": {
       "bn": "হরকতের সঙ্গে",
-      "en": ""
+      "en": "At the harakat"
     },
     "p009.finger.where.c3#1": {
       "bn": "আঙ্গুল কোন জায়গায়?",
-      "en": ""
+      "en": "Where is the finger?"
     },
     "p009.finger.where.c3#3": {
       "bn": "নিচে",
-      "en": ""
+      "en": "Below"
     },
     "p009.finger.say.c1#1": {
       "bn": "হরফের সঙ্গে হাত রেখে কি বলতে হবে?",
-      "en": ""
+      "en": "What do you say with your finger at the letter?"
     },
     "p009.finger.say.c1#2": {
       "bn": "হরফের সঙ্গে হাত রেখে\nহরফের নাম",
-      "en": ""
+      "en": "With your finger at the letter: the name of the letter"
     },
     "p009.finger.say.c2#1": {
       "bn": "হরকতের সঙ্গে হাত রেখে কি বলতে হবে?",
-      "en": ""
+      "en": "What do you say with your finger at the harakat?"
     },
     "p009.finger.say.c2#2": {
       "bn": "হরকতের সঙ্গে হাত রেখে\nহরকতের নাম",
-      "en": ""
+      "en": "With your finger at the harakat: the name of the harakat"
     },
     "p009.finger.say.c3#1": {
       "bn": "নিচে হাত রেখে কি বলতে হবে ?",
-      "en": ""
+      "en": "What do you say with your finger below?"
     },
     "p009.finger.say.c3#2": {
       "bn": "নিচে হাত রেখে উভয়টার\nদিকে দেখে উচ্চারণ",
-      "en": ""
+      "en": "With your finger below: look at both and pronounce"
     },
     "p009.finger.answer.c1#1": {
       "bn": "হরফের নাম কি ?",
-      "en": ""
+      "en": "What is the name of the letter?"
     },
     "p009.finger.answer.c1#2": {
       "bn": "হামজাহ",
-      "en": ""
+      "en": "Hamzah"
     },
     "p009.finger.answer.c2#1": {
       "bn": "হরকতের নাম কি ?",
-      "en": ""
+      "en": "What is the name of the harakat?"
     },
     "p009.finger.answer.c2#2": {
       "bn": "যবর",
-      "en": ""
+      "en": "Fatha"
     },
     "p009.finger.answer.c3#1": {
       "bn": "উচ্চারণ কি ?",
-      "en": ""
+      "en": "What is the pronunciation?"
     },
     "p009.finger.answer.c3#2": {
       "bn": "আ",
-      "en": ""
+      "en": "“a”"
     },
     "p009.hamza#1": {
       "bn": "◉ আলিফে যবর, যের, পেশ, জযম হলে\nঐ আলিফকে হামজাহ বলে । যথা :",
-      "en": ""
+      "en": "◉ When an Alif has a Fatha, Kasra, Damma or Sukoon (Jazm), that Alif is called Hamzah. For example:"
     },
     "p009.fatha-title#1": {
       "bn": "যবর দিয়ে ২৮ হরফের উচ্চারণ",
-      "en": ""
+      "en": "Pronouncing 28 letters with Fatha"
     },
     "p009.spelling#1": {
       "bn": "বানান করার সময় তিনটি কাজ করতে হয়\n১. হরফ এবং হরকতের পরিচয় দেয়া\n২. তাজভীদের কায়েদাহ বলা\n৩. সহীহ-শুদ্ধ উচ্চারণ করা",
-      "en": ""
+      "en": "Three things to do when spelling out\n1. Name the letter and the harakat\n2. Say the rule of Tajweed\n3. Pronounce it correctly"
     },
     "p009.example#1": {
       "bn": "নমুনা\n* হামজায়ে যবর\n* হরকতের উচ্চারণ তাড়া তাড়ি করতে হয়\n* “আ”",
-      "en": ""
+      "en": "Example\n* Hamzah with Fatha\n* Harakat must be pronounced quickly\n* “a”"
     },
     "p010.kasra-title#1": {
       "bn": "যের দিয়ে ২৮ হরফের উচ্চারণ",
-      "en": ""
+      "en": "Pronouncing 28 letters with Kasra (Zer)"
     },
     "p010.damma-title#1": {
       "bn": "পেশ দিয়ে ২৮ হরফের উচ্চারণ",
-      "en": ""
+      "en": "Pronouncing 28 letters with Damma (Pesh)"
     },
     "p010.notebook#1": {
       "bn": "◉ তোমার খাতায় ২৮টি হরফ নিচের নিয়মে সাজিয়ে লিখে হরকত দাও",
-      "en": ""
+      "en": "◉ Write the 28 letters in your notebook in the order shown below and add the harakat"
     },
     "p017.lesson#1": {
       "bn": "তৃতীয় পাঠ",
-      "en": ""
+      "en": "Lesson 3"
     },
     "p017.title#1": {
       "bn": "মুরাক্কাব (যুক্তাক্ষর)",
-      "en": ""
+      "en": "Murakkab (joined letters)"
     },
     "p017.intro#1": {
       "bn": "◐ মুরাক্কাব অর্থ মিলানো, সংযুক্ত বা একত্রিত করা\n◐ ডানের হরফকে বামের হরফের সঙ্গে মিলিয়ে লেখাকে মুরাক্কাব বলে\n◐ আরবী হরফগুলো মিলিত অবস্থায় তার ডান মাথা দেখে চিনতে হয়।\n    যেমন :{1}",
-      "en": ""
+      "en": "◐ Murakkab means joined, connected or put together\n◐ Writing the letter on the right joined to the letter on the left is called Murakkab\n◐ When Arabic letters are joined, they are recognised by their right-hand head.\n    For example: {1}"
     },
     "p017.heads-title#1": {
       "bn": "হরফের মাথার পরিচয়",
-      "en": ""
+      "en": "Recognising the heads of letters"
     },
     "p017.heads.r1.c2#1": {
       "bn": "এক দাঁত",
-      "en": ""
+      "en": "One tooth"
     },
     "p017.heads.r2.c2#1": {
       "bn": "{1} এর মাথা",
-      "en": ""
+      "en": "Head of {1}"
     },
     "p017.heads.r3.c2#1": {
       "bn": "৩ দাঁত",
-      "en": ""
+      "en": "3 teeth"
     },
     "p017.heads.r4.c2#1": {
       "bn": "{1} এর মাথা",
-      "en": ""
+      "en": "Head of {1}"
     },
     "p017.heads.r5.c2#1": {
       "bn": "ত্ব",
-      "en": ""
+      "en": "Taa"
     },
     "p017.heads.r6.c2#1": {
       "bn": "{1} এর মাথা",
-      "en": ""
+      "en": "Head of {1}"
     },
     "p017.heads.r7.c2#1": {
       "bn": "গোল মাথা",
-      "en": ""
+      "en": "Round head"
     },
     "p017.heads.r8.c2#1": {
       "bn": "{1} এর মাথা",
-      "en": ""
+      "en": "Head of {1}"
     },
     "p017.heads.r9.c2#1": {
       "bn": "{1} এর মাথা",
-      "en": ""
+      "en": "Head of {1}"
     },
     "p017.heads.r10.c2#1": {
       "bn": "{1} এর মাথা",
-      "en": ""
+      "en": "Head of {1}"
     },
     "p017.heads.r11.c2#1": {
       "bn": "গোল {1}",
-      "en": ""
+      "en": "Round {1}"
     },
     "p017.alif-title#1": {
       "bn": "আলিফ এর সঙ্গে ১১ অবস্থায় ২২ হরফ মুরাক্কাব হয়",
-      "en": ""
+      "en": "22 letters join with Alif in 11 forms"
     },
     "p017.alif-shapes.r1.c2#1": {
       "bn": "৫ হরফ",
-      "en": ""
+      "en": "5 letters"
     },
     "p017.alif-shapes.r2.c2#1": {
       "bn": "৩ হরফ",
-      "en": ""
+      "en": "3 letters"
     },
     "p017.alif-shapes.r3.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p017.alif-shapes.r4.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p017.alif-shapes.r5.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p017.alif-shapes.r6.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p017.alif-shapes.r7.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p017.alif-shapes.r8.c2#1": {
       "bn": "১ হরফ",
-      "en": ""
+      "en": "1 letter"
     },
     "p017.alif-shapes.r9.c2#1": {
       "bn": "১ হরফ",
-      "en": ""
+      "en": "1 letter"
     },
     "p017.alif-shapes.r10.c2#1": {
       "bn": "১ হরফ",
-      "en": ""
+      "en": "1 letter"
     },
     "p017.alif-shapes.r11.c2#1": {
       "bn": "১ হরফ",
-      "en": ""
+      "en": "1 letter"
     },
     "p017.alif-rest.caption#1": {
       "bn": "অবশিষ্ট ৭ হরফ আলিফের সঙ্গে মুরাক্কাব হয় না",
-      "en": ""
+      "en": "The other 7 letters do not join with Alif"
     },
     "p018.waw-title#1": {
       "bn": "{1} এর সঙ্গে ১০ অবস্থায় ২২ হরফ মুরাক্কাব হয়",
-      "en": ""
+      "en": "22 letters join with {1} in 10 forms"
     },
     "p018.waw-shapes.r1.c2#1": {
       "bn": "৫ হরফ",
-      "en": ""
+      "en": "5 letters"
     },
     "p018.waw-shapes.r2.c2#1": {
       "bn": "৩ হরফ",
-      "en": ""
+      "en": "3 letters"
     },
     "p018.waw-shapes.r3.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.waw-shapes.r4.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.waw-shapes.r5.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.waw-shapes.r6.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.waw-shapes.r7.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.waw-shapes.r8.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.waw-shapes.r9.c2#1": {
       "bn": "১ হরফ",
-      "en": ""
+      "en": "1 letter"
     },
     "p018.waw-shapes.r10.c2#1": {
       "bn": "১ হরফ",
-      "en": ""
+      "en": "1 letter"
     },
     "p018.waw-rest.caption#1": {
       "bn": "অবশিষ্ট ৭ হরফ و এর সঙ্গে মুরাক্কাব হয় না",
-      "en": ""
+      "en": "The other 7 letters do not join with و"
     },
     "p018.ya-title#1": {
       "bn": "{1} এর সঙ্গে ১০ অবস্থায় ২২ হরফ মুরাক্কাব হয়",
-      "en": ""
+      "en": "22 letters join with {1} in 10 forms"
     },
     "p018.ya-shapes.r1.c2#1": {
       "bn": "৫ হরফ",
-      "en": ""
+      "en": "5 letters"
     },
     "p018.ya-shapes.r2.c2#1": {
       "bn": "৩ হরফ",
-      "en": ""
+      "en": "3 letters"
     },
     "p018.ya-shapes.r3.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.ya-shapes.r4.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.ya-shapes.r5.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.ya-shapes.r6.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.ya-shapes.r7.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.ya-shapes.r8.c2#1": {
       "bn": "২ হরফ",
-      "en": ""
+      "en": "2 letters"
     },
     "p018.ya-shapes.r9.c2#1": {
       "bn": "১ হরফ",
-      "en": ""
+      "en": "1 letter"
     },
     "p018.ya-shapes.r10.c2#1": {
       "bn": "১ হরফ",
-      "en": ""
+      "en": "1 letter"
     },
     "p018.ya-rest.caption#1": {
       "bn": "অবশিষ্ট ৭ হরফ ى এর সঙ্গে মুরাক্কাব হয় না",
-      "en": ""
+      "en": "The other 7 letters do not join with ى"
     },
     "p019.title#1": {
       "bn": "নকশার মাধ্যমে মুরাক্কাব",
-      "en": ""
+      "en": "Murakkab shown with shapes"
     },
     "p019.p13-title#1": {
       "bn": "১৩ হরফের নকশা",
-      "en": ""
+      "en": "The shape of 13 letters"
     },
     "p019.p13-heads.r1.c2#1": {
       "bn": "এক দাঁত,",
-      "en": ""
+      "en": "One tooth,"
     },
     "p019.p13-heads.r2.c2#1": {
       "bn": "গোল মাথা",
-      "en": ""
+      "en": "Round head"
     },
     "p019.p13-heads.r3.c2#1": {
       "bn": "তিন দাঁত",
-      "en": ""
+      "en": "Three teeth"
     },
     "p019.p13-heads.r4.c2#1": {
       "bn": "ছদের মাথা",
-      "en": ""
+      "en": "Head of Saad"
     },
     "p019.p13-heads.r5.c2#1": {
       "bn": "ত্বা",
-      "en": ""
+      "en": "Taa"
     },
     "p019.p9-title#1": {
       "bn": "৯ হরফের নকশা-",
-      "en": ""
+      "en": "The shape of 9 letters"
     },
     "p019.p9-heads.r1.c2#1": {
       "bn": "উল্টা দাঁত",
-      "en": ""
+      "en": "Reversed tooth"
     },
     "p019.p9-heads.r1.c2#2": {
       "bn": "(উল্টা দাঁতের ব্যবহার ১ দাঁতের মতই হয়)",
-      "en": ""
+      "en": "(a reversed tooth is used just like one tooth)"
     },
     "p019.p9-heads.r2.c2#1": {
       "bn": "হার মাথা",
-      "en": ""
+      "en": "Head of Haa"
     },
     "p019.p9-heads.r3.c2#1": {
       "bn": "আইনের মাথা",
-      "en": ""
+      "en": "Head of Ain"
     },
     "p019.p9-heads.r4.c2#1": {
       "bn": "লামের মাথা",
-      "en": ""
+      "en": "Head of Laam"
     },
     "p019.p9-heads.r5.c2#1": {
       "bn": "গোল হা",
-      "en": ""
+      "en": "Round Haa"
     },
     "p019.p9-heads.r6.c2#1": {
       "bn": "মীম",
-      "en": ""
+      "en": "Meem"
     },
     "p019.both#1": {
       "bn": "১৩ ও ৯ হরফের নকশা এক সাথে ২টি নকশার মধ্যে মোট ২২টি হরফ রয়েছে",
-      "en": ""
+      "en": "The shapes of 13 and 9 letters together: the 2 shapes contain 22 letters in all"
     },
     "p020.title#1": {
       "bn": "যুক্তাক্ষর",
-      "en": ""
+      "en": "Joined letters"
     },
     "p020.above-below#1": {
       "bn": "উপরে নিচে দু’টি হরফ এক সাথে থাকলে উপরের হরফটিই পড়তে হবে। যেমন :{1}{2}{3}",
-      "en": ""
+      "en": "When two letters are together, one above the other, only the upper letter is read. For example: {1} {2} {3}"
     },
     "p021.practice-title#1": {
       "bn": "পাঠ অনুশীলনী",
-      "en": ""
+      "en": "Lesson exercise"
     },
     "p021.exercise-title#1": {
       "bn": "অনুশীলনী",
-      "en": ""
+      "en": "Exercise"
     },
     "p021.questions#1": {
       "bn": "■  আরবী হরফ কয়টি এবং তা কয় ভাগে বিভক্ত করা হয়েছে?",
-      "en": ""
+      "en": "■  How many Arabic letters are there, and into how many groups are they divided?"
     },
     "p021.questions#2": {
       "bn": "■  মোটা হরফ কয়টি ও কি কি ?",
-      "en": ""
+      "en": "■  How many heavy letters are there, and what are they?"
     },
     "p021.questions#3": {
       "bn": "■  নুক্তা ছাড়া হরফ কয়টি ও কি কি?",
-      "en": ""
+      "en": "■  How many letters have no nuqta (dot), and what are they?"
     },
     "p021.questions#4": {
       "bn": "■  উপরে ১ নুক্তা যুক্ত হরফ কয়টি ও কি কি?",
-      "en": ""
+      "en": "■  How many letters have 1 nuqta above, and what are they?"
     },
     "p021.questions#5": {
       "bn": "■  নিচে এক নুক্তা যুক্ত হরফ কয়টি ও কি কি?",
-      "en": ""
+      "en": "■  How many letters have one nuqta below, and what are they?"
     },
     "p021.questions#6": {
       "bn": "■  নিচে ২ নুক্তা ও উপরে ২ নুক্তা যুক্ত হরফ কয়টি ও কি কি?",
-      "en": ""
+      "en": "■  How many letters have 2 nuqta below, and 2 nuqta above, and what are they?"
     },
     "p021.questions#7": {
       "bn": "■  উপরে ৩ নুক্তা যুক্ত হরফ কয়টি ও কি কি?",
-      "en": ""
+      "en": "■  How many letters have 3 nuqta above, and what are they?"
     },
     "p021.questions#8": {
       "bn": "■  হরকত ১ যবর, ১ যের ও ১ পেশ দিয়ে ২৮টি হরফ উচ্চারণ কর",
-      "en": ""
+      "en": "■  Pronounce the 28 letters with the harakat: 1 Fatha, 1 Kasra and 1 Damma"
     },
     "p021.questions#9": {
       "bn": "■  মুরাক্কাব অর্থ কি ও মুরাক্কাব কাকে বলে?",
-      "en": ""
+      "en": "■  What does Murakkab mean, and what is called Murakkab?"
     },
     "p021.questions#10": {
       "bn": "■  ا এর সঙ্গে কয় অবস্থায় কয়টি হরফ মুরাক্কাব হয়?",
-      "en": ""
+      "en": "■  How many letters join with ا, and in how many forms?"
     },
     "p021.questions#11": {
       "bn": "■  و ى এর সঙ্গে কয় অবস্থায় কয়টি হরফ মুরাক্কাব হয়?",
-      "en": ""
+      "en": "■  How many letters join with و and ى, and in how many forms?"
     },
     "p021.questions#12": {
       "bn": "■  ১৩ ও ৯ হরফের নকশাসহ হরফগুলো লিখ এবং নাম বল",
-      "en": ""
+      "en": "■  Write the letters with the shapes of 13 and 9 letters, and say their names"
     },
     "p021.questions#13": {
       "bn": "■  ا و ى এর সঙ্গে অবশিষ্ট কতটি হরফ মুরাক্কাব হয় না?",
-      "en": ""
+      "en": "■  How many remaining letters do not join with ا and و and ى?"
     },
     "p021.questions#14": {
       "bn": "■  যুক্তাক্ষরের পৃষ্ঠার হরফগুলো বল",
-      "en": ""
+      "en": "■  Say the letters on the page of joined letters"
     },
     "p021.questions#15": {
       "bn": "■  ২০ নং পৃষ্ঠার পাঠ অনুশীলনী বানান কর",
-      "en": ""
+      "en": "■  Spell out the lesson exercise on page 20"
     },
     "p021.test-title#1": {
       "bn": "প্রথম মডেল টেস্ট",
-      "en": ""
+      "en": "First model test"
     },
     "p021.test-days.r1.c1#1": {
       "bn": "নার্সারি ও ১ম শ্রেণি : ৪৩ দিন",
-      "en": ""
+      "en": "Nursery and Class 1: 43 days"
     },
     "p021.test-days.r1.c2#1": {
       "bn": "কার্যদিবস",
-      "en": ""
+      "en": "Working days"
     },
     "p021.test-days.r1.c3#1": {
       "bn": "২য় ও ৩য় শ্রেণি : ৩৪ দিন",
-      "en": ""
+      "en": "Class 2 and Class 3: 34 days"
     },
     "p021.model-test.r1.c1#1": {
       "bn": "১",
-      "en": ""
+      "en": "1"
     },
     "p021.model-test.r1.c2#1": {
       "bn": "তিলাওয়াত কায়দা",
-      "en": ""
+      "en": "Tilawat Qaida"
     },
     "p021.model-test.r1.c3#1": {
       "bn": "১ম থেকে ৪র্থ পাঠ",
-      "en": ""
+      "en": "Lessons 1 to 4"
     },
     "p021.model-test.r2.c1#1": {
       "bn": "২",
-      "en": ""
+      "en": "2"
     },
     "p021.model-test.r2.c2#1": {
       "bn": "সুরা মুখস্থ",
-      "en": ""
+      "en": "Surahs to memorise"
     },
     "p021.model-test.r2.c3#1": {
       "bn": "সুরা ফাতিহা, সুরা নাস ও সুরা ফালাক",
-      "en": ""
+      "en": "Surah Fatihah, Surah Nas and Surah Falaq"
     },
     "p021.model-test.r3.c1#1": {
       "bn": "৩",
-      "en": ""
+      "en": "3"
     },
     "p021.model-test.r3.c2#1": {
       "bn": "আয়াতুল কুরআন",
-      "en": ""
+      "en": "Verses of the Quran"
     },
     "p021.model-test.r3.c3#1": {
       "bn": "২টি (কুরআন শিক্ষা ও সালাত বিষয়ক ১টি করে)",
-      "en": ""
+      "en": "2 (1 on learning the Quran and 1 on Salah)"
     },
     "p021.model-test.r4.c1#1": {
       "bn": "৪",
-      "en": ""
+      "en": "4"
     },
     "p021.model-test.r4.c2#1": {
       "bn": "দু‘আ",
-      "en": ""
+      "en": "Dua"
     },
     "p021.model-test.r4.c3#1": {
       "bn": "সালাম ও সালামের উত্তর, জ্ঞান বৃদ্ধি, খাবারের শুরু ও শেষে দু‘আ",
-      "en": ""
+      "en": "Salam and its reply, the dua for increase in knowledge, and the duas before and after eating"
     },
     "p021.model-test.r5.c1#1": {
       "bn": "৫",
-      "en": ""
+      "en": "5"
     },
     "p021.model-test.r5.c2#1": {
       "bn": "হাদিস",
-      "en": ""
+      "en": "Hadith"
     },
     "p021.model-test.r5.c3#1": {
       "bn": "২টি (নিয়্যাত ও পবিত্রতা বিষয়ক ১টি করে)",
-      "en": ""
+      "en": "2 (1 on intention and 1 on purity)"
     },
     "p021.model-test.r6.c1#1": {
       "bn": "৬",
-      "en": ""
+      "en": "6"
     },
     "p021.model-test.r6.c2#1": {
       "bn": "মাসআলাহ",
-      "en": ""
+      "en": "Masalah (rulings)"
     },
     "p021.model-test.r6.c3#1": {
       "bn": "অযু ও গোসলের ফরয",
-      "en": ""
+      "en": "The Fard (obligatory acts) of Wudu and Ghusl"
     },
     "p021.model-test.r7.c1#1": {
       "bn": "৭",
-      "en": ""
+      "en": "7"
     },
     "p021.model-test.r7.c2#1": {
       "bn": "হাতের লেখা",
-      "en": ""
+      "en": "Handwriting"
     },
     "p021.model-test.r7.c3#1": {
       "bn": "প্রতিদিন তিলাওয়াত কায়দার যে অংশ পড়বে তা পেন্সিলের সাহায্যে খাতায় লিখবে",
-      "en": ""
+      "en": "Each day, write in your notebook, in pencil, the part of Tilawat Qaida you read that day"
     },
     "p011.lesson#1": {
       "bn": "চতুর্থ পাঠ",
-      "en": ""
+      "en": "Lesson 4"
     },
     "p011.title#1": {
       "bn": "মাখরাজের নিয়মে আরবী ২৯ হরফের উচ্চারণ",
-      "en": ""
+      "en": "Pronouncing the 29 Arabic letters by their Makhraj (points of articulation)"
     },
     "p011.subtitle#1": {
       "bn": "(প্রতিটি হরফ দিয়ে ১২ উচ্চারণ)",
-      "en": ""
+      "en": "(12 pronunciations with each letter)"
     },
     "p011.hamza-label#1": {
       "bn": "মাখরাজ - ১",
-      "en": ""
+      "en": "Makhraj - 1"
     },
     "p011.ha-label#1": {
       "bn": "মাখরাজ - ১",
-      "en": ""
+      "en": "Makhraj - 1"
     },
     "p011.ain-label#1": {
       "bn": "মাখরাজ-২",
-      "en": ""
+      "en": "Makhraj - 2"
     },
     "p011.hha-label#1": {
       "bn": "মাখরাজ-২",
-      "en": ""
+      "en": "Makhraj - 2"
     },
     "p012.ghain-label#1": {
       "bn": "মাখরাজ - ৩",
-      "en": ""
+      "en": "Makhraj - 3"
     },
     "p012.kha-label#1": {
       "bn": "মাখরাজ - ৩",
-      "en": ""
+      "en": "Makhraj - 3"
     },
     "p012.qaf-label#1": {
       "bn": "মাখরাজ - ৪",
-      "en": ""
+      "en": "Makhraj - 4"
     },
     "p012.kaf-label#1": {
       "bn": "মাখরাজ - ৫",
-      "en": ""
+      "en": "Makhraj - 5"
     },
     "p012.jim-label#1": {
       "bn": "মাখরাজ - ৬",
-      "en": ""
+      "en": "Makhraj - 6"
     },
     "p012.shin-label#1": {
       "bn": "মাখরাজ - ৬",
-      "en": ""
+      "en": "Makhraj - 6"
     },
     "p013.ya-label#1": {
       "bn": "মাখরাজ - ৬",
-      "en": ""
+      "en": "Makhraj - 6"
     },
     "p013.dad-label#1": {
       "bn": "মাখরাজ - ৭",
-      "en": ""
+      "en": "Makhraj - 7"
     },
     "p013.lam-label#1": {
       "bn": "মাখরাজ - ৮",
-      "en": ""
+      "en": "Makhraj - 8"
     },
     "p013.nun-label#1": {
       "bn": "মাখরাজ - ৯",
-      "en": ""
+      "en": "Makhraj - 9"
     },
     "p013.ra-label#1": {
       "bn": "মাখরাজ - ১০",
-      "en": ""
+      "en": "Makhraj - 10"
     },
     "p013.tta-label#1": {
       "bn": "মাখরাজ - ১১",
-      "en": ""
+      "en": "Makhraj - 11"
     },
     "p014.dal-label#1": {
       "bn": "মাখরাজ - ১১",
-      "en": ""
+      "en": "Makhraj - 11"
     },
     "p014.ta-label#1": {
       "bn": "মাখরাজ - ১১",
-      "en": ""
+      "en": "Makhraj - 11"
     },
     "p014.sad-label#1": {
       "bn": "মাখরাজ - ১২",
-      "en": ""
+      "en": "Makhraj - 12"
     },
     "p014.sin-label#1": {
       "bn": "মাখরাজ - ১২",
-      "en": ""
+      "en": "Makhraj - 12"
     },
     "p014.zay-label#1": {
       "bn": "মাখরাজ - ১২",
-      "en": ""
+      "en": "Makhraj - 12"
     },
     "p014.zza-label#1": {
       "bn": "মাখরাজ - ১৩",
-      "en": ""
+      "en": "Makhraj - 13"
     },
     "p015.dhal-label#1": {
       "bn": "মাখরাজ - ১৩",
-      "en": ""
+      "en": "Makhraj - 13"
     },
     "p015.tha-label#1": {
       "bn": "মাখরাজ - ১৩",
-      "en": ""
+      "en": "Makhraj - 13"
     },
     "p015.fa-label#1": {
       "bn": "মাখরাজ - ১৪",
-      "en": ""
+      "en": "Makhraj - 14"
     },
     "p015.waw-label#1": {
       "bn": "মাখরাজ - ১৫",
-      "en": ""
+      "en": "Makhraj - 15"
     },
     "p015.ba-label#1": {
       "bn": "মাখরাজ - ১৫",
-      "en": ""
+      "en": "Makhraj - 15"
     },
     "p015.mim-label#1": {
       "bn": "মাখরাজ - ১৫",
-      "en": ""
+      "en": "Makhraj - 15"
     },
     "p016.title#1": {
       "bn": "উচ্চারণের পার্থক্য",
-      "en": ""
+      "en": "Differences in pronunciation"
     },
     "p016.diff-right.r1.c2#1": {
       "bn": "পাতলা আওয়াজে",
-      "en": ""
+      "en": "With a light sound"
     },
     "p016.diff-right.r2.c2#1": {
       "bn": "মোটা আওয়াজে",
-      "en": ""
+      "en": "With a heavy sound"
     },
     "p016.diff-right.r3.c2#1": {
       "bn": "পাতলা আওয়াজে",
-      "en": ""
+      "en": "With a light sound"
     },
     "p016.diff-right.r4.c2#1": {
       "bn": "মোটা আওয়াজে",
-      "en": ""
+      "en": "With a heavy sound"
     },
     "p016.diff-right.r5.c2#1": {
       "bn": "দুই ঠোঁট গোল করে পাতলা আওয়াজে",
-      "en": ""
+      "en": "With a light sound, rounding the two lips"
     },
     "p016.diff-right.r6.c2#1": {
       "bn": "দুই ঠোঁটের ভিজা অংশ হতে পাতলা আওয়াজে",
-      "en": ""
+      "en": "With a light sound, from the wet part of the two lips"
     },
     "p016.diff-right.r7.c2#1": {
       "bn": "শক্ত ও পাতলা আওয়াজে",
-      "en": ""
+      "en": "With a strong and light sound"
     },
     "p016.diff-right.r8.c2#1": {
       "bn": "মাখরাজে জমিয়ে মোটা আওয়াজে",
-      "en": ""
+      "en": "With a heavy sound, held firmly at its Makhraj"
     },
     "p016.diff-right.r9.c2#1": {
       "bn": "শক্ত ও পাতলা আওয়াজে",
-      "en": ""
+      "en": "With a strong and light sound"
     },
     "p016.diff-right.r10.c2#1": {
       "bn": "নরম ও পাতলা আওয়াজে",
-      "en": ""
+      "en": "With a soft and light sound"
     },
     "p016.diff-left.r1.c2#1": {
       "bn": "পাতলা আওয়াজে",
-      "en": ""
+      "en": "With a light sound"
     },
     "p016.diff-left.r2.c2#1": {
       "bn": "মোটা আওয়াজে",
-      "en": ""
+      "en": "With a heavy sound"
     },
     "p016.diff-left.r3.c2#1": {
       "bn": "হলকের শুরু হতে সহজ আওয়াজে",
-      "en": ""
+      "en": "With an easy sound, from the start of the throat"
     },
     "p016.diff-left.r4.c2#1": {
       "bn": "হলকের মধ্য হতে আওয়াজকে চাপ দিয়ে",
-      "en": ""
+      "en": "Pressing the sound, from the middle of the throat"
     },
     "p016.diff-left.r5.c2#1": {
       "bn": "ঝিরঝির ও নরম আওয়াজে",
-      "en": ""
+      "en": "With a rustling and soft sound"
     },
     "p016.diff-left.r6.c2#1": {
       "bn": "শক্ত ও কঠিন আওয়াজে",
-      "en": ""
+      "en": "With a strong and hard sound"
     },
     "p016.diff-left.r7.c2#1": {
       "bn": "নরম আওয়াজে",
-      "en": ""
+      "en": "With a soft sound"
     },
     "p016.diff-left.r8.c2#1": {
       "bn": "সিরসির ও পাতলা আওয়াজে",
-      "en": ""
+      "en": "With a hissing and light sound"
     },
     "p016.diff-left.r9.c2#1": {
       "bn": "সিরসির ও মোটা আওয়াজে",
-      "en": ""
+      "en": "With a hissing and heavy sound"
     },
     "p022.lesson#1": {
       "bn": "পঞ্চম পাঠ",
