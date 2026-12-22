@@ -13,7 +13,7 @@ The audio code works as designed. The app has no audio files to play.
 - `assets/audio/{letters,harakat,makharij,exercises,explanations}/` contain only `.gitkeep` placeholders.
 - `content/generated/audio-registry.ts` is therefore empty (`AUDIO = {}`).
 - The app never falls back to text-to-speech or a substitute clip. An ID missing from the registry is
-  **pending**: Arabic items show a dotted "pending" look, and the explanation bar shows a pending state.
+  **pending**: Arabic items show a dotted "pending" look, and the explanation bar is hidden.
 
 ## 3. What is needed (all pages 5–54 are curated)
 

@@ -252,7 +252,7 @@ export default function Reader() {
               />
               <NavButton icon="chevron-down" label="পরের পৃষ্ঠা" disabled={current >= LAST_PAGE} onPress={() => goTo(current + 1)} />
             </View>
-            <ExplanationPlayer printedPage={current} />
+            <ExplanationPlayer />
           </>
         )}
       </View>

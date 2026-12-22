@@ -13,23 +13,14 @@ export const mmss = (s: number) => {
   return bnNum(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`);
 };
 
-/** Bottom bar for the current page's Bengali explanation. */
-export function ExplanationPlayer({ printedPage }: { printedPage: number }) {
+/** Bottom bar for the current page's Bengali explanation. Hidden when the page has no recording. */
+export function ExplanationPlayer() {
   const e = useAudioState((s) => s.explanation);
   const t = useTheme();
   const styles = useMemo(() => createStyles(t), [t]);
   const [barWidth, setBarWidth] = useState(0);
 
-  if (e.status === 'pending' || e.status === 'none') {
-    return (
-      <View style={[styles.bar, styles.pendingBar]} accessibilityRole="summary">
-        <MaterialCommunityIcons name="microphone-off" size={22} color={t.pending} />
-        <Bn size={13} color={t.inkSoft} style={{ flex: 1 }}>
-          পৃষ্ঠা {bnNum(printedPage)}-এর বাংলা ব্যাখ্যার অডিও এখনো রেকর্ড করা হয়নি।
-        </Bn>
-      </View>
-    );
-  }
+  if (e.status === 'pending' || e.status === 'none') return null;
 
   const playing = e.status === 'playing';
   const frac = e.duration > 0 ? Math.min(1, e.position / e.duration) : 0;
@@ -95,7 +86,6 @@ const createStyles = (t: Palette) =>
       borderTopWidth: 1,
       borderTopColor: t.border,
     },
-    pendingBar: { backgroundColor: t.pendingBg },
     play: {
       width: 52,
       height: 52,
