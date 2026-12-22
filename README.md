@@ -17,7 +17,7 @@ and the device stores only the learner's own progress.
 - **Page reader**: a vertical, virtualized list of all 50 pages. Every Arabic item can be tapped, and you
   can open the original scan of each page full-screen with zoom.
 - **Lessons**: the 12 lessons of the book plus the introduction and the *salat duas*, laid out as in the book
-  (`content/lessons.json`). Some lessons also have a supplementary Urdu audio lecture.
+  (`content/lessons.json`).
 - **Practice and quizzes** for each lesson.
 - **Bookmarks, progress and daily activity**, stored locally in SQLite.
 - **Honest audio**: no text-to-speech and no substitute clips. An item without a recording is marked
@@ -76,7 +76,7 @@ content/
   generated/    indexes, audio registry and asset maps (generated; do not edit)
 assets/
   book-pages/   page scans (pNNN.webp)
-  audio/        recordings by kind: letters, harakat, makharij, exercises, explanations, lectures
+  audio/        recordings by kind: letters, harakat, makharij, exercises, explanations (lectures: credits only)
 scripts/        content build/validate, audio import, DOCX/PDF extraction
 docs/           architecture, content schema, audio requirements, plans
 ```
