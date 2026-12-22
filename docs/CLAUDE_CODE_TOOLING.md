@@ -81,7 +81,7 @@ GitHub, refresh the token so Claude can open the planned "one PR per page" pull 
 |---|---|---|
 | **Android Studio** (SDK, emulator, `adb`, bundled JDK 17) | Run and debug the Android app; required for Expo MCP local capabilities and development builds | `winget install Google.AndroidStudio`, then set `ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk` and add `platform-tools` to PATH |
 | **A real low-end Android phone** | `DEVELOPMENT_PLAN.md` asks for a device check of every page (Arabic rendering of U+06CC/0649/0670/0657/06E2, audio, performance) | Expo Go or a dev build over USB/Wi-Fi |
-| **FFmpeg** | The audio pipeline: WAV → AAC `.m4a`, mono, 64 kbps, normalized to about −16 LUFS / −1 dBTP (`AUDIO_REQUIREMENTS.md §2`) | `winget install Gyan.FFmpeg` |
+| **FFmpeg** | The audio pipeline: WAV → AAC `.m4a`, mono, 48 kbps, normalized to about −16 LUFS / −1 dBTP (`AUDIO_REQUIREMENTS.md §2`) | `winget install Gyan.FFmpeg` |
 | **EAS CLI** | Android AAB builds and Play Store submission (Phase 7) | `npx eas-cli@latest …` (no global install needed) |
 | **Git** (initialize the repo) | The project has no version control yet; the plan expects reviewable per-page changes | `git init` (installed already; just not initialized) |
 

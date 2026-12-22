@@ -135,7 +135,7 @@ Tested on lesson 01 against the Scribe transcript:
    warning must say `0 unnamed clip(s)`. Unnamed files would be assigned to CSV rows in order, which
    would give items the wrong sound.
 2. If a destination already exists, stop and ask. Use `--force` only with the user's OK.
-3. `npm run audio:import -- --dir <wav folder>` (converts to mono AAC 64 kbps and runs `content:build`).
+3. `npm run audio:import -- --dir <wav folder>` (converts to mono AAC 48 kbps and runs `content:build`).
 4. Fill `recorded_by` in `docs/audio/curated-arabic-recording-list.csv` for exactly the imported IDs
    (use Python's `csv` module, keep the UTF-8 BOM). Leave `approved_by` empty. Re-run
    `npm run content:build` and confirm the values survived.
