@@ -3,11 +3,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import { PALETTES, type Palette, type ThemeName } from '@/constants/theme';
 import { getSetting, setSetting } from '@/database/queries';
+import { parseLanguage, type Language } from '@/i18n/languages';
 import { DAILY_GOALS, DEFAULT_DAILY_GOAL } from '@/services/progress/daily';
 
 export type ViewMode = 'native' | 'scan';
 
 export interface Settings {
+  /** Language of the interface and book text; null until the learner has chosen one. */
+  language: Language | null;
   /** Multiplies Arabic and Bengali sizes in the reader. */
   fontScale: number;
   /** Default view for digitized pages. Scan-only pages always show the scan. */
@@ -34,6 +37,7 @@ export const CLIP_RATES = [1, 0.75] as const;
 export const CLIP_REPEATS = [1, 2, 3] as const;
 
 const DEFAULTS: Settings = {
+  language: null,
   fontScale: 1,
   viewMode: 'native',
   theme: 'light',
@@ -47,6 +51,7 @@ const DEFAULTS: Settings = {
 
 /** kv key and (de)serialisation of each setting. */
 const KEYS: { [K in keyof Settings]: { key: string; parse: (v: string | null) => Settings[K]; write: (v: Settings[K]) => string } } = {
+  language: { key: 'language', parse: parseLanguage, write: (v) => v ?? '' },
   fontScale: { key: 'font_scale', parse: (v) => (v ? Number(v) || 1 : 1), write: String },
   viewMode: { key: 'view_mode', parse: (v) => (v === 'scan' ? 'scan' : 'native'), write: (v) => v },
   theme: { key: 'theme', parse: (v) => (THEMES.includes(v as ThemeName) ? (v as ThemeName) : 'light'), write: (v) => v },
@@ -70,8 +75,24 @@ const KEYS: { [K in keyof Settings]: { key: string; parse: (v: string | null) =>
   onboarded: { key: 'onboarded', parse: (v) => v === '1', write: (v) => (v ? '1' : '0') },
 };
 
+/** Reads every setting. If the database cannot be read, the app still starts, with the defaults. */
+export async function loadSettings(get: (key: string) => Promise<string | null>): Promise<Settings> {
+  try {
+    const names = Object.keys(KEYS) as (keyof Settings)[];
+    const values = await Promise.all(names.map((n) => get(KEYS[n].key)));
+    const next = { ...DEFAULTS } as Record<keyof Settings, unknown>;
+    names.forEach((n, i) => {
+      next[n] = KEYS[n].parse(values[i]);
+    });
+    return next as unknown as Settings;
+  } catch {
+    return DEFAULTS;
+  }
+}
+
 interface Ctx extends Settings {
   ready: boolean;
+  setLanguage: (v: Language) => void;
   setFontScale: (v: number) => void;
   setViewMode: (v: ViewMode) => void;
   setTheme: (v: ThemeName) => void;
@@ -91,16 +112,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    (async () => {
-      const names = Object.keys(KEYS) as (keyof Settings)[];
-      const values = await Promise.all(names.map((n) => getSetting(db, KEYS[n].key)));
-      const next = { ...DEFAULTS } as Record<keyof Settings, unknown>;
-      names.forEach((n, i) => {
-        next[n] = KEYS[n].parse(values[i]);
-      });
-      setS(next as unknown as Settings);
+    loadSettings((key) => getSetting(db, key)).then((loaded) => {
+      setS(loaded);
       setReady(true);
-    })();
+    });
   }, [db]);
 
   const update = useCallback(
@@ -115,6 +130,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     () => ({
       ...s,
       ready,
+      setLanguage: (v) => update('language', v),
       setFontScale: (v) => update('fontScale', v),
       setViewMode: (v) => update('viewMode', v),
       setTheme: (v) => update('theme', v),

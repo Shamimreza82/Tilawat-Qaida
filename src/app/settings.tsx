@@ -12,6 +12,7 @@ import { CLIP_RATES, CLIP_REPEATS, FONT_SCALES, THEMES, useSettings, useTheme, t
 import { hasAudio } from '@/services/content/assets';
 import { PAGE_NUMBERS, curatedPageNumbers, getPage } from '@/services/content/pages';
 import { collectElements } from '@/services/content/walk';
+import { BILINGUAL, LANGUAGES } from '@/i18n/languages';
 import { DAILY_GOALS } from '@/services/progress/daily';
 
 const THEME_LABELS: Record<ThemeName, string> = {
@@ -37,6 +38,8 @@ export default function Settings() {
   const t = useTheme();
   const styles = useMemo(() => createStyles(t), [t]);
   const {
+    language,
+    setLanguage,
     fontScale,
     setFontScale,
     viewMode,
@@ -65,6 +68,11 @@ export default function Settings() {
 
   return (
     <Screen>
+      <SectionTitle>{BILINGUAL.settingsTitle}</SectionTitle>
+      <Card>
+        <Segment options={LANGUAGES.map((l) => [l.id, l.name])} value={language ?? 'bn'} onChange={setLanguage} />
+      </Card>
+
       <SectionTitle>পড়ার থিম</SectionTitle>
       <Card>
         <View style={styles.segment}>
@@ -224,7 +232,7 @@ export default function Settings() {
   );
 }
 
-function Segment<T extends number>({ options, value, onChange }: { options: [T, string][]; value: T; onChange: (v: T) => void }) {
+function Segment<T extends number | string>({ options, value, onChange }: { options: [T, string][]; value: T; onChange: (v: T) => void }) {
   const t = useTheme();
   const styles = useMemo(() => createStyles(t), [t]);
   return (
