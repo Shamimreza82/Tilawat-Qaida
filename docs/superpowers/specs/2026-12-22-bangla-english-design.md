@@ -16,7 +16,8 @@ Who the English readers are has not been stated. This design assumes they may no
 
 ## Non-goals
 
-- Translating or changing Arabic text, recordings, page scans or cover pictures. Scans stay Bengali.
+- Translating or changing Arabic text, recordings, or page scans. Scans stay Bengali. (Covers have an English version, made by
+  `scripts/build_english_covers.py`.)
 - New recordings, text-to-speech, online translation, or a third language.
 
 ## What would make this a failure

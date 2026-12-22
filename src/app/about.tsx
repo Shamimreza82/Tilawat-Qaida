@@ -51,7 +51,7 @@ export default function About() {
             style={({ pressed }) => [{ flex: 1, alignItems: 'center', gap: space.xs }, pressed && { opacity: 0.85 }]}
           >
             <Image
-              source={COVERS[side].source}
+              source={COVERS[lang][side].source}
               style={{ width: '100%', aspectRatio: COVER_ASPECT, borderRadius: radius.sm, borderWidth: 1, borderColor: t.border }}
               contentFit="cover"
               transition={0}

@@ -139,6 +139,8 @@ See `CONTENT_SCHEMA.md §4`. Writes are tiny and debounced (last page saved 500 
   licence is unknown (U-Q-005). Rendering of U+06CC, U+0649, U+0670, U+0657 and U+06E2 must be checked
   on a real device for every curated page.
 - **Bengali:** Noto Serif Bengali (SIL OFL), the same family the DOCX uses.
+- **English:** Nunito (SIL OFL); the cover images use Lora. `textFont()` in `src/constants/theme.ts` picks it in English mode;
+  text containing Bengali letters keeps Noto Serif Bengali.
 - Arabic text components always set `writingDirection: 'rtl'` and never apply `letterSpacing`, which
   breaks Arabic joining.
 

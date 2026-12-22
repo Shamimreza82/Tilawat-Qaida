@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Ar, Bn } from '@/components/ui/Text';
 import { Empty, Row, Screen } from '@/components/ui/kit';
-import { fonts, MIN_TOUCH, radius, space } from '@/constants/theme';
+import { MIN_TOUCH, radius, space, textFont } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
 import { useLanguage, useT } from '@/i18n';
 import { enNum } from '@/i18n/format';
@@ -39,7 +39,7 @@ export default function Contents() {
           onChangeText={setQuery}
           placeholder={tr.contents.search}
           placeholderTextColor={t.muted}
-          style={[styles.input, { color: t.ink, fontFamily: fonts.bengali }]}
+          style={[styles.input, { color: t.ink, fontFamily: textFont(lang, false, query || tr.contents.search) }]}
           returnKeyType="search"
           accessibilityLabel={tr.contents.search}
         />

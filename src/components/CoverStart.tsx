@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Bn } from '@/components/ui/Text';
 import { colors, radius, space } from '@/constants/theme';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { COVER_ASPECT, COVERS } from '@/services/content/assets';
 
 /** The dark teal of the printed cover's border, so the photo runs into the screen without a seam. */
@@ -15,7 +15,7 @@ const COVER_EDGE = '#013330';
 const ACTIONS_HEIGHT = 230;
 
 /**
- * Start screen shown when the app opens: the printed book's front cover with a "start reading" button.
+ * Start screen shown when the app opens: the book's front cover, in the app's language, with a "start reading" button.
  * The cover is never cropped (`contain`); on short screens it shrinks and the teal ground shows at its sides.
  */
 export function CoverStart({
@@ -31,6 +31,7 @@ export function CoverStart({
   onContinue: () => void;
 }) {
   const tr = useT();
+  const language = useLanguage();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const coverHeight = Math.min(width / COVER_ASPECT, height - insets.top - insets.bottom - ACTIONS_HEIGHT);
@@ -40,7 +41,7 @@ export function CoverStart({
       <View style={styles.root}>
         <StatusBar style="light" />
         <Image
-          source={COVERS.front.source}
+          source={COVERS[language].front.source}
           style={{ width, height: coverHeight, marginTop: insets.top }}
           contentFit="contain"
           transition={0}
