@@ -139,7 +139,7 @@ for (const l of lines) {
   else for (const p of checkEntry(l, entry)) fail(`en.json ${l.key}: ${p}`);
 }
 for (const k of Object.keys(ENGLISH.lines)) if (!lineKeys.has(k)) fail(`en.json ${k}: no such line in the book`);
-if (untranslated) warn.push(`${untranslated} of ${lines.length} lines have no English yet.`);
+if (untranslated) fail(`en.json: ${untranslated} of ${lines.length} lines have no English`);
 
 console.log(`pages: ${PAGE_NUMBERS.length}, curated: ${curatedPageNumbers().join(', ')}, elements: ${allIds.size}, clips: ${audioIds.size}`);
 for (const w of warn) console.log(`note: ${w}`);

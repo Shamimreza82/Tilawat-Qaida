@@ -1923,471 +1923,471 @@
     },
     "p038.kinds#1": {
       "bn": "নুন সাকিন এবং তানভীন ৪ প্রকারে পড়তে হয়",
-      "en": ""
+      "en": "Noon Sakinah and Tanween are read in 4 ways"
     },
     "p038.kinds-list#1": {
       "bn": "➜ ইক্বলাব {1} পরিবর্তন করা",
-      "en": ""
+      "en": "➜ Iqlab {1} to change"
     },
     "p038.kinds-list#2": {
       "bn": "➜ ইদগাম {1} মিলানো",
-      "en": ""
+      "en": "➜ Idgham {1} to join"
     },
     "p038.kinds-list#3": {
       "bn": "➜ ইযহার {1} স্পষ্ট করা",
-      "en": ""
+      "en": "➜ Izhar {1} to make clear"
     },
     "p038.kinds-list#4": {
       "bn": "➜ ইখফা {1} গোপন করা",
-      "en": ""
+      "en": "➜ Ikhfa {1} to hide"
     },
     "p038.letters#1": {
       "bn": "➜ ইক্বলাবের হরফ ১টি {1}",
-      "en": ""
+      "en": "➜ There is 1 letter of Iqlab: {1}"
     },
     "p038.letters#2": {
       "bn": "➜ ইদগামের হরফ ৬টি {1}{2}{3}{4}{5}{6} = {7}",
-      "en": ""
+      "en": "➜ There are 6 letters of Idgham: {1} {2} {3} {4} {5} {6} = {7}"
     },
     "p038.letters#3": {
       "bn": "ইদগাম ২ প্রকার :",
-      "en": ""
+      "en": "There are 2 kinds of Idgham:"
     },
     "p038.letters#4": {
       "bn": "১. ইদগামে বা-গুন্নাহ, ২. ইদগামে বেলা গুন্নাহ",
-      "en": ""
+      "en": "1. Idgham Ba-Ghunnah, 2. Idgham Bila Ghunnah"
     },
     "p038.letters#5": {
       "bn": "◖ ইদগামে বা-গুন্নাহর হরফ ৪টি : {1}{2}{3}{4}",
-      "en": ""
+      "en": "◖ There are 4 letters of Idgham Ba-Ghunnah: {1} {2} {3} {4}"
     },
     "p038.letters#6": {
       "bn": "◖ ইদগামে বেলা গুন্নাহর হরফ ২টি : {1}{2}",
-      "en": ""
+      "en": "◖ There are 2 letters of Idgham Bila Ghunnah: {1} {2}"
     },
     "p038.letters#7": {
       "bn": "➜ ইযহারের হরফ ৬টি : {1}{2}{3}{4}{5}{6}",
-      "en": ""
+      "en": "➜ There are 6 letters of Izhar: {1} {2} {3} {4} {5} {6}"
     },
     "p038.letters#8": {
       "bn": "➜ ইখফার হরফ ১৫টি : {1}{2}{3}{4}{5}{6}{7}{8}{9}{10}{11}{12}{13}{14}{15}",
-      "en": ""
+      "en": "➜ There are 15 letters of Ikhfa: {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12} {13} {14} {15}"
     },
     "p038.iqlab-title#1": {
       "bn": "➜ ইক্বলাব :",
-      "en": ""
+      "en": "➜ Iqlab:"
     },
     "p038.iqlab#1": {
       "bn": "◖ ইক্বলাব অর্থ পরিবর্তন করে পড়া",
-      "en": ""
+      "en": "◖ Iqlab means to read with a change"
     },
     "p038.iqlab#2": {
       "bn": "◖ ইক্বলাবের হরফ ১টি : {1}",
-      "en": ""
+      "en": "◖ There is 1 letter of Iqlab: {1}"
     },
     "p038.iqlab#3": {
       "bn": "◖ নুন সাকিন অথবা তানভীনের বামে ইক্বলাবের হরফ {1} থাকলে, নুন সাকিন এবং তানভীনকে {2} দ্বারা পরিবর্তন করে গুন্নাহসহ পড়াকে ইক্বলাব বলে। যেমন-",
-      "en": ""
+      "en": "◖ When the letter of Iqlab {1} is to the left of a Noon Sakinah or Tanween, changing the Noon Sakinah and Tanween into {2} and reading it with Ghunnah (nasal sound) is called Iqlab. For example:"
     },
     "p038.ba-ghunnah-title#1": {
       "bn": "➜ ইদগামে বা-গুন্নাহ",
-      "en": ""
+      "en": "➜ Idgham Ba-Ghunnah"
     },
     "p038.ba-ghunnah#1": {
       "bn": "◖ ইদগামে বা-গুন্নাহ অর্থ গুন্নাহর সহিত মিলিয়ে পড়া।",
-      "en": ""
+      "en": "◖ Idgham Ba-Ghunnah means to read joined, with Ghunnah."
     },
     "p038.ba-ghunnah#2": {
       "bn": "◖ ইদগামে বা-গুন্নাহর হরফ ৪টি : {1}{2}{3}{4}",
-      "en": ""
+      "en": "◖ There are 4 letters of Idgham Ba-Ghunnah: {1} {2} {3} {4}"
     },
     "p038.ba-ghunnah#3": {
       "bn": "◖ নুন সাকিন অথবা তানভীনের বামে ইদগামে বা-গুন্নাহর ৪ হরফের যে কোন ১ হরফ থাকলে বা-গুন্নাহর হরফকে তাশদীদ দিয়ে গুন্নাহসহ মিলিয়ে পড়াকে ইদগামে বা-গুন্নাহ বলে। যেমন-",
-      "en": ""
+      "en": "◖ When any 1 of the 4 letters of Idgham Ba-Ghunnah is to the left of a Noon Sakinah or Tanween, giving the Ba-Ghunnah letter a Shaddah (Tashdeed) and reading it joined, with Ghunnah, is called Idgham Ba-Ghunnah. For example:"
     },
     "p039.mutlaq-title#1": {
       "bn": "নিচের ৪টি শব্দে ইদগামে বাগুন্নাহ হয় না (ইযহারে মুতলাক্ব)",
-      "en": ""
+      "en": "Idgham Ba-Ghunnah does not apply in the 4 words below (Izhar Mutlaq)"
     },
     "p039.mutlaq#1": {
       "bn": "ইযহারে মুতলাক্ব : একই শব্দে নুন সাকিনের বামে বাগুন্নাহর হরফ থাকলে গুন্নাহ ছাড়া পড়াকে ইযহারে মুতলাক্ব বলে।",
-      "en": ""
+      "en": "Izhar Mutlaq: when a Ba-Ghunnah letter is to the left of a Noon Sakinah in the same word, reading it without Ghunnah is called Izhar Mutlaq."
     },
     "p039.bila-ghunnah-title#1": {
       "bn": "➜ ইদগামে বেলা গুন্নাহ:",
-      "en": ""
+      "en": "➜ Idgham Bila Ghunnah:"
     },
     "p039.bila-ghunnah#1": {
       "bn": "◖ ইদগামে বেলা গুন্নাহ অর্থ গুন্নাহ ছাড়া মিলিয়ে পড়া",
-      "en": ""
+      "en": "◖ Idgham Bila Ghunnah means to read joined, without Ghunnah"
     },
     "p039.bila-ghunnah#2": {
       "bn": "◖ ইদগামে বেলা গুন্নাহর হরফ ২টি : {1}{2}",
-      "en": ""
+      "en": "◖ There are 2 letters of Idgham Bila Ghunnah: {1} {2}"
     },
     "p039.bila-ghunnah#3": {
       "bn": "◖ নুন সাকিন অথবা তানভীনের বামে ইদগামে বেলা গুন্নাহর ২ হরফের যে কোন ১ হরফ থাকলে বেলা গুন্নাহর হরফকে তাশদীদ দিয়ে গুন্নাহ ছাড়া মিলিয়ে পড়াকে ইদগামে বেলা গুন্নাহ বলে। যেমন-",
-      "en": ""
+      "en": "◖ When any 1 of the 2 letters of Idgham Bila Ghunnah is to the left of a Noon Sakinah or Tanween, giving the Bila Ghunnah letter a Shaddah and reading it joined, without Ghunnah, is called Idgham Bila Ghunnah. For example:"
     },
     "p039.izhar-title#1": {
       "bn": "➜ ইযহার :",
-      "en": ""
+      "en": "➜ Izhar:"
     },
     "p039.izhar#1": {
       "bn": "◖ অর্থ স্পষ্ট করে পড়া।",
-      "en": ""
+      "en": "◖ It means to read clearly."
     },
     "p039.izhar#2": {
       "bn": "◖ ইযহারের হরফ ৬টি : {1}{2}{3}{4}{5}{6}",
-      "en": ""
+      "en": "◖ There are 6 letters of Izhar: {1} {2} {3} {4} {5} {6}"
     },
     "p039.izhar#3": {
       "bn": "◖ নুন সাকিন অথবা তানভীনের বামে ইযহারের ৬ হরফের যে কোন এক হরফ থাকলে নুন সাকিন এবং তানভীনকে গুন্নাহ ছাড়া স্পষ্ট করে পড়াকে ইযহার বলে (একে ইযহারে হালকীও বলে)। যেমন-",
-      "en": ""
+      "en": "◖ When any one of the 6 letters of Izhar is to the left of a Noon Sakinah or Tanween, reading the Noon Sakinah and Tanween clearly, without Ghunnah, is called Izhar (it is also called Izhar Halqi). For example:"
     },
     "p040.ikhfa-title#1": {
       "bn": "➜ ইখফা :",
-      "en": ""
+      "en": "➜ Ikhfa:"
     },
     "p040.ikhfa#1": {
       "bn": "◖ ইখফা অর্থ লুকিয়ে পড়া (গোপন করা)",
-      "en": ""
+      "en": "◖ Ikhfa means to read hidden (to hide)"
     },
     "p040.ikhfa#2": {
       "bn": "◖ ইখফার হরফ ১৫টি {1}{2}{3}{4}{5}{6}{7}{8}{9}{10}{11}{12}{13}{14}{15}",
-      "en": ""
+      "en": "◖ There are 15 letters of Ikhfa: {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12} {13} {14} {15}"
     },
     "p040.ikhfa#3": {
       "bn": "◖ নুন সাকিন অথবা তানভীনের বামে ইখফার ১৫ হরফের যে কোন ১ হরফ থাকলে নুন সাকিন এবং তানভীনকে নাকের ভিতর লুকিয়ে গুন্নাহসহ পড়াকে ইখফা বলে। (একে ইখফায়ে হাকীকীও বলে) যেমন-",
-      "en": ""
+      "en": "◖ When any 1 of the 15 letters of Ikhfa is to the left of a Noon Sakinah or Tanween, hiding the Noon Sakinah and Tanween inside the nose and reading them with Ghunnah is called Ikhfa. (It is also called Ikhfa Haqiqi.) For example:"
     },
     "p040.note#1": {
       "bn": "বি: দ্র: নুন সাকিন এবং তানভীনের বামে {1} এই পাঁচটি হরফ থাকলে গুন্নাহ মোটা করে আদায় করতে হয়। অবশিষ্ট ১০ হরফের গুন্নাহ পাতলা করে আদায় করতে হয়।",
-      "en": ""
+      "en": "Note: When these five letters {1} are to the left of a Noon Sakinah or Tanween, the Ghunnah is made heavy. With the other 10 letters, the Ghunnah is made light."
     },
     "p041.practice-title#1": {
       "bn": "পাঠ অনুশীলনী",
-      "en": ""
+      "en": "Lesson exercise"
     },
     "p041.exercise-title#1": {
       "bn": "অনুশীলনী",
-      "en": ""
+      "en": "Exercise"
     },
     "p041.questions#1": {
       "bn": "❖ নুন সাকিন এবং তানভীন কাকে বলে?",
-      "en": ""
+      "en": "❖ What are called Noon Sakinah and Tanween?"
     },
     "p041.questions#2": {
       "bn": "❖ নুন সাকিন এবং তানভীন কয় প্রকারে পড়া যায়?",
-      "en": ""
+      "en": "❖ In how many ways can Noon Sakinah and Tanween be read?"
     },
     "p041.questions#3": {
       "bn": "❖ ইক্বলাব কাকে বলে? ইক্বলাবের হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": ""
+      "en": "❖ What is called Iqlab? How many letters of Iqlab are there, and what are they? Give examples."
     },
     "p041.questions#4": {
       "bn": "❖ ইদগামে বা-গুন্নাহ কাকে বলে? ইদগামে বা-গুন্নাহ এর হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": ""
+      "en": "❖ What is called Idgham Ba-Ghunnah? How many letters of Idgham Ba-Ghunnah are there, and what are they? Give examples."
     },
     "p041.questions#5": {
       "bn": "❖ ইদগামে বেলা গুন্নাহ কাকে বলে? ইদগামে বেলা গুন্নাহর হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": ""
+      "en": "❖ What is called Idgham Bila Ghunnah? How many letters of Idgham Bila Ghunnah are there, and what are they? Give examples."
     },
     "p041.questions#6": {
       "bn": "❖ ইযহার কাকে বলে? ইযহারের হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": ""
+      "en": "❖ What is called Izhar? How many letters of Izhar are there, and what are they? Give examples."
     },
     "p041.questions#7": {
       "bn": "❖ ইখফা কাকে বলে? ইখফার হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": ""
+      "en": "❖ What is called Ikhfa? How many letters of Ikhfa are there, and what are they? Give examples."
     },
     "p042.lesson#1": {
       "bn": "দশম পাঠ",
-      "en": ""
+      "en": "Lesson 10"
     },
     "p042.title#1": {
       "bn": "মীম সাকিনের বিবরণ",
-      "en": ""
+      "en": "Meem Sakinah"
     },
     "p042.intro#1": {
       "bn": "✹ জযম ওয়ালা মীমকে মীম সাকিন বলে",
-      "en": ""
+      "en": "✹ A Meem with Sukoon (Jazm) is called Meem Sakinah"
     },
     "p042.intro#2": {
       "bn": "✹ মীম সাকিন ৩ প্রকারে পড়তে হয়",
-      "en": ""
+      "en": "✹ Meem Sakinah is read in 3 ways"
     },
     "p042.kinds#1": {
       "bn": "➜ ইখফায়ে শাফাভী, {1}",
-      "en": ""
+      "en": "➜ Ikhfa Shafawi, {1}"
     },
     "p042.kinds#2": {
       "bn": "➜ ইদগামে শাফাভী, {1}",
-      "en": ""
+      "en": "➜ Idgham Shafawi, {1}"
     },
     "p042.kinds#3": {
       "bn": "➜ ইযহারে শাফাভী {1}",
-      "en": ""
+      "en": "➜ Izhar Shafawi {1}"
     },
     "p042.letters.r1.c1#1": {
       "bn": "১. ইখফায়ে শাফাভীর হরফ",
-      "en": ""
+      "en": "1. Letters of Ikhfa Shafawi"
     },
     "p042.letters.r1.c2#1": {
       "bn": "১টি",
-      "en": ""
+      "en": "1"
     },
     "p042.letters.r2.c1#1": {
       "bn": "২. ইদগামে শাফাভীর হরফ",
-      "en": ""
+      "en": "2. Letters of Idgham Shafawi"
     },
     "p042.letters.r2.c2#1": {
       "bn": "১টি",
-      "en": ""
+      "en": "1"
     },
     "p042.letters.r3.c1#1": {
       "bn": "৩. ইযহারে শাফাভীর হরফ",
-      "en": ""
+      "en": "3. Letters of Izhar Shafawi"
     },
     "p042.letters.r3.c2#1": {
       "bn": "২৬টি",
-      "en": ""
+      "en": "26"
     },
     "p042.letters.r3.c3#1": {
       "bn": "{1}{2}{3} ব্যতীত অবশিষ্ট ২৬ হরফ",
-      "en": ""
+      "en": "The other 26 letters, except {1} {2} {3}"
     },
     "p042.ikhfa-title#1": {
       "bn": "➜ ইখফায়ে শাফাভী :",
-      "en": ""
+      "en": "➜ Ikhfa Shafawi:"
     },
     "p042.ikhfa#1": {
       "bn": "◖ ইখফায়ে শাফাভীর হরফ ১টি {1}",
-      "en": ""
+      "en": "◖ There is 1 letter of Ikhfa Shafawi: {1}"
     },
     "p042.ikhfa#2": {
       "bn": "◖ মীম সাকিনের বামে {1} থাকলে মীম সাকিনকে গুন্নাহসহ পড়াকে ইখফায়ে শাফাভী বলে। যেমন-",
-      "en": ""
+      "en": "◖ When {1} is to the left of a Meem Sakinah, reading the Meem Sakinah with Ghunnah (nasal sound) is called Ikhfa Shafawi. For example:"
     },
     "p042.idgham-title#1": {
       "bn": "➜ ইদগামে শাফাভী :",
-      "en": ""
+      "en": "➜ Idgham Shafawi:"
     },
     "p042.idgham#1": {
       "bn": "◖ ইদগামে শাফাভীর হরফ ১টি {1}",
-      "en": ""
+      "en": "◖ There is 1 letter of Idgham Shafawi: {1}"
     },
     "p042.idgham#2": {
       "bn": "◖ মীম সাকিনের বামে {1} থাকলে দ্বিতীয় মীমে তাশদীদ দিয়ে গুন্নাহসহ মিলিয়ে পড়াকে ইদগামে শাফাভী বলে। যেমন-",
-      "en": ""
+      "en": "◖ When {1} is to the left of a Meem Sakinah, giving the second Meem a Shaddah (Tashdeed) and reading them joined, with Ghunnah, is called Idgham Shafawi. For example:"
     },
     "p043.izhar-title#1": {
       "bn": "➜ ইযহারে শাফাভী :",
-      "en": ""
+      "en": "➜ Izhar Shafawi:"
     },
     "p043.izhar#1": {
       "bn": "◖ ইযহারে শাফাভীর হরফ ২৬টি",
-      "en": ""
+      "en": "◖ There are 26 letters of Izhar Shafawi"
     },
     "p043.izhar#2": {
       "bn": "◖ মীম সাকিনের বামে {1} ব্যতীত অবশিষ্ট ২৬ হরফ হতে যে কোন ১ হরফ থাকলে মীম সাকিনকে গুন্নাহ ছাড়া পড়াকে ইযহারে শাফাভী বলে। যেমন-",
-      "en": ""
+      "en": "◖ When any 1 of the other 26 letters, except {1}, is to the left of a Meem Sakinah, reading the Meem Sakinah without Ghunnah is called Izhar Shafawi. For example:"
     },
     "p043.note#1": {
       "bn": "বি: দ্র: মীম সাকিনের বামে {1} এবং {2} থাকলে ইযহারে খাস, অবশ্যই মীম সাকিনকে পরিষ্কার করে গুন্নাহ ছাড়া পড়তে হয়।",
-      "en": ""
+      "en": "Note: When {1} or {2} is to the left of a Meem Sakinah, it is Izhar Khas (special Izhar): the Meem Sakinah must be read clearly, without Ghunnah."
     },
     "p043.exercise-title#1": {
       "bn": "অনুশীলনী",
-      "en": ""
+      "en": "Exercise"
     },
     "p043.questions#1": {
       "bn": "❖ মীম সাকিন কাকে বলে? মীম সাকিন কয় প্রকারে পড়তে হয়?",
-      "en": ""
+      "en": "❖ What is called Meem Sakinah? In how many ways is Meem Sakinah read?"
     },
     "p043.questions#2": {
       "bn": "❖ ইখফায়ে শাফাভী কাকে বলে? ইখফায়ে শাফাভীর হরফ কয়টি ও কি কি?",
-      "en": ""
+      "en": "❖ What is called Ikhfa Shafawi? How many letters of Ikhfa Shafawi are there, and what are they?"
     },
     "p043.questions#3": {
       "bn": "❖ ইদগামে শাফাভী কাকে বলে? ইদগামে শাফাভীর হরফ কয়টি ও কি কি?",
-      "en": ""
+      "en": "❖ What is called Idgham Shafawi? How many letters of Idgham Shafawi are there, and what are they?"
     },
     "p043.questions#4": {
       "bn": "❖ ইযহারে শাফাভী কাকে বলে? ইযহারে শাফাভীর হরফ কয়টি ও কি কি?",
-      "en": ""
+      "en": "❖ What is called Izhar Shafawi? How many letters of Izhar Shafawi are there, and what are they?"
     },
     "p043.lesson11#1": {
       "bn": "একাদশ পাঠ",
-      "en": ""
+      "en": "Lesson 11"
     },
     "p043.title#1": {
       "bn": "ر পড়ার নিয়ম",
-      "en": ""
+      "en": "How to read ر"
     },
     "p043.ra-intro#1": {
       "bn": "✹ {1} ২ প্রকারে পড়তে হয়",
-      "en": ""
+      "en": "✹ {1} is read in 2 ways"
     },
     "p043.ra-intro#2": {
       "bn": "➜ পুর (মোটা), ➜ বারিক (পাতলা)",
-      "en": ""
+      "en": "➜ Pur (heavy), ➜ Barik (light)"
     },
     "p043.ra-intro#3": {
       "bn": "➜ ৫ অবস্থায় {1} পুর করে পড়তে হয়।",
-      "en": ""
+      "en": "➜ In 5 cases {1} is read Pur."
     },
     "p043.pur1#1": {
       "bn": "১. {1} এ যবর অথবা পেশ থাকলে সে {2} পুর করে পড়তে হয়। যেমন-",
-      "en": ""
+      "en": "1. When {1} has a Fatha (Zabar) or Damma (Pesh), that {2} is read Pur. For example:"
     },
     "p044.pur2#1": {
       "bn": "২. {1} সাকিনের ডানে যবর অথবা পেশ থাকলে সে {2} পুর করে পড়তে হয়। যেমন-",
-      "en": ""
+      "en": "2. When there is a Fatha or Damma to the right of a {1} with Sukoon (Jazm), that {2} is read Pur. For example:"
     },
     "p044.pur3#1": {
       "bn": "৩. {1} সাকিন তার ডানে খালি আলিফ তার ডানে যের (আরজী যের) থাকলে সে {2} পুর করে পড়তে হয়। যেমন-",
-      "en": ""
+      "en": "3. When {1} has a Sukoon, with an empty Alif to its right and a Kasra (Zer) to the right of that (a temporary, or Arzi, Kasra), that {2} is read Pur. For example:"
     },
     "p044.pur4#1": {
       "bn": "৪. {1} সাকিনের ডানে যের বামে একই শব্দে হরফে মুস্তা’লিয়াহ থাকলে সে {2} পুর করে পড়তে হয়। যেমন- (হরফে মুস্তা’লিয়াহ ৭টি {3}{4}{5}{6}{7}{8}{9})",
-      "en": ""
+      "en": "4. When there is a Kasra to the right of a {1} with Sukoon and a letter of Musta’liyah to its left in the same word, that {2} is read Pur. For example: (there are 7 letters of Musta’liyah {3} {4} {5} {6} {7} {8} {9})"
     },
     "p044.pur5#1": {
       "bn": "৫. ওয়াকফের কারণে {1} সাকিন তার ডানে ‘ইয়া’ সাকিন ব্যতীত অন্য যে কোন হরফ সাকিন তার ডানে যবর অথবা পেশ থাকলে সে {2} পুর করে পড়তে হয়। যেমন-",
-      "en": ""
+      "en": "5. When {1} has a Sukoon because of stopping (Waqf), with any letter except Yaa with Sukoon to its right, and a Fatha or Damma to the right of that, that {2} is read Pur. For example:"
     },
     "p044.barik-title#1": {
       "bn": "➜ ৪ অবস্থায় ‘রা’ বারিক করে পড়তে হয়।",
-      "en": ""
+      "en": "➜ In 4 cases ‘Raa’ is read Barik (light)."
     },
     "p044.barik1#1": {
       "bn": "১. {1} এ যের থাকলে সে {2} বারিক করে পড়তে হয়। যেমন-",
-      "en": ""
+      "en": "1. When {1} has a Kasra, that {2} is read Barik. For example:"
     },
     "p044.barik2#1": {
       "bn": "২. {1} সাকিনের ডানে যের (আসলি যের) থাকলে বামে একই শব্দে মুস্তা’লিয়ার কোন হরফ না থাকলে সে {2} বারিক করে পড়তে হয়। যেমন-",
-      "en": ""
+      "en": "2. When there is a Kasra (an original, or Asli, Kasra) to the right of a {1} with Sukoon, and no letter of Musta’liyah to its left in the same word, that {2} is read Barik. For example:"
     },
     "p045.barik3#1": {
       "bn": "৩. ওয়াকফের কারণে {1} সাকিন তার ডানে ‘ইয়া’ সাকিন থাকলে সে {2} বারিক করে পড়তে হয়। যেমন-",
-      "en": ""
+      "en": "3. When {1} has a Sukoon because of stopping, with a Yaa with Sukoon to its right, that {2} is read Barik. For example:"
     },
     "p045.barik4#1": {
       "bn": "৪. ওয়াকফের কারণে {1} সাকিন তার ডানে যে কোন হরফ সাকিন তার ডানে যের থাকলে সে {2} বারিক করে পড়তে হয়। যেমন-",
-      "en": ""
+      "en": "4. When {1} has a Sukoon because of stopping, with any letter with Sukoon to its right, and a Kasra to the right of that, that {2} is read Barik. For example:"
     },
     "p045.imala-title#1": {
       "bn": "➜ ইমালাহ :",
-      "en": ""
+      "en": "➜ Imalah:"
     },
     "p045.imala#1": {
       "bn": "ইমালাহ অর্থ ঝুকানো, কুরআনুল কারীম তিলাওয়াতের সময় কোন যবরযুক্ত হরফের উচ্চারণকে যেরের দিকে ঝুকিয়ে দেয়া, যাতে উচ্চারণের সময় আওয়াজ যবর এবং যেরের মাঝামাঝি অবস্থায় আদায় হয়। এভাবে আদায় করাকে ইমালাহ বলে।",
-      "en": ""
+      "en": "Imalah means to incline. While reciting the Quranul Kareem, it is to incline the sound of a letter with Fatha towards Kasra, so that the sound comes out midway between Fatha and Kasra. Pronouncing it in this way is called Imalah."
     },
     "p045.imala-hafs#1": {
       "bn": "ইমাম হাফস রাহমাতুল্লাহি আলাইহি এর কিরাত অনুসারে সমস্ত কুরআনুল কারীমের মধ্যে শুধুমাত্র ১২ তম পারায় সূরা হূদের ৪১ নম্বর আয়াতে {1} শব্দটির মধ্যে {2} এর উচ্চারণের ক্ষেত্রে ইমালাহ আদায় করতে হয়।",
-      "en": ""
+      "en": "In the recitation of Imam Hafs (Rahmatullahi Alaihi), in the whole of the Quranul Kareem, Imalah is made only in Para 12, Surah Hud, verse 41, in the word {1} when pronouncing {2}."
     },
     "p045.practice-title#1": {
       "bn": "পাঠ অনুশীলনী",
-      "en": ""
+      "en": "Lesson exercise"
     },
     "p050.title#1": {
       "bn": "সালাতের দু‘আসমূহ",
-      "en": ""
+      "en": "Duas of Salah"
     },
     "p050.takbir-title#1": {
       "bn": "তাকবীরে তাহরীমাহ্",
-      "en": ""
+      "en": "Takbeer-e-Tahreemah"
     },
     "p050.takbir-meaning#1": {
       "bn": "অর্থ : আল্লাহ সর্বশ্রেষ্ঠ",
-      "en": ""
+      "en": "Meaning: Allah is the Greatest"
     },
     "p050.thana-title#1": {
       "bn": "ছানা",
-      "en": ""
+      "en": "Thana"
     },
     "p050.thana-meaning#1": {
       "bn": "অর্থ : সমস্ত প্রশংসা শুধু আপনারই জন্য।",
-      "en": ""
+      "en": "Meaning: All praise is for You alone."
     },
     "p050.thana-meaning#2": {
       "bn": "কতই না বরকতময় আপনার নাম!",
-      "en": ""
+      "en": "How blessed is Your name!"
     },
     "p050.thana-meaning#3": {
       "bn": "আপনার মর্যাদা সর্বোচ্চ স্থানে।",
-      "en": ""
+      "en": "Your majesty is in the highest place."
     },
     "p050.thana-meaning#4": {
       "bn": "আপনি ব্যতীত আর কোন ইলাহ্ নেই।",
-      "en": ""
+      "en": "There is no ilah (god) except You."
     },
     "p050.ruku-title#1": {
       "bn": "রুকুর তাসবীহ্",
-      "en": ""
+      "en": "Tasbeeh of Ruku"
     },
     "p050.ruku-meaning#1": {
       "bn": "অর্থ : আমার মহান পালনকর্তা পবিত্র",
-      "en": ""
+      "en": "Meaning: My great Sustainer is pure"
     },
     "p050.rising-title#1": {
       "bn": "রুকু হতে উঠার দু‘আ",
-      "en": ""
+      "en": "Dua when rising from Ruku"
     },
     "p050.rising-meaning#1": {
       "bn": "অর্থ : আল্লাহ প্রশংসাকারীর প্রশংসা শোনেন",
-      "en": ""
+      "en": "Meaning: Allah hears the praise of the one who praises Him"
     },
     "p050.standing-title#1": {
       "bn": "রুকু হতে উঠার পর সোজা হয়ে দাঁড়িয়ে দু‘আ",
-      "en": ""
+      "en": "Dua when standing straight after rising from Ruku"
     },
     "p050.standing-meaning#1": {
       "bn": "অর্থ : হে আমার রব! আপনার জন্যই সকল প্রশংসা",
-      "en": ""
+      "en": "Meaning: O my Rabb! All praise is for You alone"
     },
     "p050.sajda-title#1": {
       "bn": "সিজদার তাসবীহ্",
-      "en": ""
+      "en": "Tasbeeh of Sajdah"
     },
     "p050.sajda-meaning#1": {
       "bn": "অর্থ : আমার মহান পালনকর্তা পবিত্র",
-      "en": ""
+      "en": "Meaning: My great Sustainer is pure"
     },
     "p050.jalsa-title#1": {
       "bn": "দুই সিজদার মাঝখানের দু‘আ",
-      "en": ""
+      "en": "Dua between the two Sajdahs"
     },
     "p050.jalsa-meaning#1": {
       "bn": "অর্থ : হে আমার রব! আমাকে ক্ষমা করো",
-      "en": ""
+      "en": "Meaning: O my Rabb! Forgive me"
     },
     "p051.tashahhud-title#1": {
       "bn": "তাশাহ্হুদ",
-      "en": ""
+      "en": "Tashahhud"
     },
     "p051.durood-title#1": {
       "bn": "দরূদে ইবরাহীম",
-      "en": ""
+      "en": "Durood-e-Ibraheem"
     },
     "p051.masura-title#1": {
       "bn": "দু‘আ মা‘ছুরাহ্",
-      "en": ""
+      "en": "Dua Ma’thurah"
     },
     "p051.qunut-title#1": {
       "bn": "দু‘আ কুনুত",
-      "en": ""
+      "en": "Dua Qunoot"
     },
     "p052.lesson#1": {
       "bn": "দ্বাদশ পাঠ",
-      "en": ""
+      "en": "Lesson 12"
     },
     "p052.title#1": {
       "bn": "১১টি সূরা",
-      "en": ""
+      "en": "11 surahs"
     }
   }
 }
