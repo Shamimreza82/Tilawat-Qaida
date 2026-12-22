@@ -7,14 +7,17 @@ import { Ar, Bn } from '@/components/ui/Text';
 import { Empty, Row, Screen } from '@/components/ui/kit';
 import { fonts, MIN_TOUCH, radius, space } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { enNum } from '@/i18n/format';
 import { FIRST_PAGE, LAST_PAGE, LESSONS, isValidPage } from '@/services/content/pages';
+import { matchesLesson } from '@/services/content/search';
+import { localizeLesson } from '@/services/content/translate';
 
 /** Table of contents: search lessons, jump to a page number, or open a lesson at its start page. */
 export default function Contents() {
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const [query, setQuery] = useState('');
 
   const trimmed = query.trim();
@@ -22,17 +25,10 @@ export default function Contents() {
   const pageCandidate = /^\d+$/.test(digits) ? Number(digits) : null;
   const pageValid = pageCandidate !== null && isValidPage(pageCandidate);
 
-  const filtered = useMemo(() => {
-    if (!trimmed) return LESSONS;
-    const q = trimmed.toLowerCase();
-    const qBn = digits || trimmed;
-    return LESSONS.filter(
-      (l) =>
-        l.label.toLowerCase().includes(q) ||
-        (l.titleAr ?? '').includes(trimmed) ||
-        l.topics.some((topic) => topic.toLowerCase().includes(q) || topic.includes(qBn)),
-    );
-  }, [digits, trimmed]);
+  const filtered = useMemo(
+    () => LESSONS.filter((l) => !trimmed || matchesLesson(l, trimmed)).map((l) => localizeLesson(l, lang)),
+    [lang, trimmed],
+  );
 
   return (
     <Screen>

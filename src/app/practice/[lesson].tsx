@@ -12,9 +12,10 @@ import { Card, Empty, Screen, SectionTitle } from '@/components/ui/kit';
 import { MIN_TOUCH, radius, space } from '@/constants/theme';
 import { recordPracticeTap } from '@/database/queries';
 import { useSettings, useTheme } from '@/hooks/useSettings';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { audio } from '@/services/audio';
-import { getLesson, getPage, isCurated, pagesOfLesson } from '@/services/content/pages';
+import { getPage, isCurated, pagesOfLesson } from '@/services/content/pages';
+import { lessonIn } from '@/services/content/translate';
 import { collectElements } from '@/services/content/walk';
 import type { Element } from '@/types/content';
 
@@ -28,8 +29,9 @@ export default function Practice() {
   const insets = useSafeAreaInsets();
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const { fontScale } = useSettings();
-  const lesson = getLesson(lessonId);
+  const lesson = lessonIn(lessonId, lang);
 
   const groups = useMemo(() => {
     const seen = new Set<string>();

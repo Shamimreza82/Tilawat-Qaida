@@ -6,6 +6,7 @@ import { Ar, Bn } from '@/components/ui/Text';
 import { arabicSize, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
 import { useT } from '@/i18n';
+import { arabicOnly, groupRtl, isBreak } from '@/services/content/runs';
 import type {
   Element,
   GridSection,
@@ -27,55 +28,6 @@ function useThemedStyles() {
 
 // ---------------------------------------------------------------------------
 // Runs (mixed Bengali / Arabic lines)
-
-const isBreak = (r: Run) => 'bn' in r && r.bn === '\n';
-const arabicOnly = (runs: Run[]) => runs.length > 0 && runs.every((r) => 'ar' in r);
-
-const hasBengaliLetters = (r: Run) => 'bn' in r && /[ঀ-৿]/.test(r.bn);
-
-type RunItem = { run: Run; i: number } | { rtl: { run: Run; i: number }[] };
-
-/**
- * Arabic inside a Bengali line must still read right-to-left. Consecutive Arabic runs ("ق ط ب ج د")
- * become one right-to-left group; a whole line without Bengali words ("ء - اَ اِ اُ اْ", or a table
- * cell "اَقْ ↑") is one right-to-left group, punctuation included.
- */
-function groupRtl(runs: Run[]): RunItem[] {
-  const items: RunItem[] = [];
-  let line: { run: Run; i: number }[] = [];
-  const flushLine = () => {
-    if (line.length > 0 && line.some((x) => 'ar' in x.run) && !line.some((x) => hasBengaliLetters(x.run))) {
-      items.push({ rtl: line });
-    } else {
-      let open = false; // the last item is a right-to-left group that may still grow
-      line.forEach((x, k) => {
-        const last = items[items.length - 1];
-        const group = open && last && 'rtl' in last ? last : null;
-        const next = line[k + 1];
-        if ('ar' in x.run) {
-          if (group) group.rtl.push(x);
-          else items.push({ rtl: [x] });
-          open = true;
-        } else if (group && !hasBengaliLetters(x.run) && next && 'ar' in next.run) {
-          // Punctuation between Arabic runs ("ي ر م ل و ن = يَرْمَلُونَ") reads with them.
-          group.rtl.push(x);
-        } else {
-          items.push(x);
-          open = false;
-        }
-      });
-    }
-    line = [];
-  };
-  runs.forEach((run, i) => {
-    if (isBreak(run)) {
-      flushLine();
-      items.push({ run, i });
-    } else line.push({ run, i });
-  });
-  flushLine();
-  return items;
-}
 
 export function Runs({ runs, size = 16, bold, align = 'left' }: { runs: Run[]; size?: number; bold?: boolean; align?: 'left' | 'center' }) {
   const { scale, onTap } = useReader();

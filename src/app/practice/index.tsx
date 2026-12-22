@@ -8,10 +8,10 @@ import { space } from '@/constants/theme';
 import { getQuizStats, isMastered, type QuizStat } from '@/database/queries';
 import { useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { hasAudio } from '@/services/content/assets';
 import { lessonItems } from '@/services/content/items';
-import { LESSONS } from '@/services/content/pages';
+import { lessonsIn } from '@/services/content/translate';
 import { canQuiz, quizPool } from '@/services/practice/quiz';
 
 /**
@@ -21,14 +21,15 @@ import { canQuiz, quizPool } from '@/services/practice/quiz';
 export default function PracticeIndex() {
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const stats = useUserQuery(getQuizStats, {} as Record<string, QuizStat>);
   const rows = useMemo(
     () =>
-      LESSONS.map((l) => {
+      lessonsIn(lang).map((l) => {
         const items = lessonItems(l.id).map((i) => i.el);
         return { lesson: l, items, pool: quizPool(items, hasAudio) };
       }),
-    [],
+    [lang],
   );
 
   return (

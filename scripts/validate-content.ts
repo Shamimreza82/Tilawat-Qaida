@@ -12,6 +12,7 @@
  *     Bengali meaning box between them in the extraction (page p050).
  *  5. Reports how many clips are recorded vs pending (pending is allowed, never faked).
  *  6. The curated recording list is in book reading order (the recording sheets and audio:import rely on it).
+ *  7. English: every entry of content/translations/en.json fits its Bengali line (see checkEntry).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,6 +26,7 @@ import {
   lessonIdForPage,
   pageId,
 } from '../src/services/content/pages';
+import { ENGLISH, checkEntry, lessonLines, pageLines } from '../src/services/content/translate';
 import { collectElements, collectTexts } from '../src/services/content/walk';
 import { loadRecordingList } from './audio-import-lib';
 
@@ -126,6 +128,18 @@ if (firstOff >= 0 || listed.length !== readingOrder.length) {
       `${listed[i] ?? 'end of list'}, expected ${readingOrder[i] ?? 'end of list'}); run npm run content:build`,
   );
 }
+
+// 7. English translation
+const lines = [...LESSONS.flatMap(lessonLines), ...PAGE_NUMBERS.flatMap((n) => pageLines(getPage(n)))];
+const lineKeys = new Set(lines.map((l) => l.key));
+let untranslated = 0;
+for (const l of lines) {
+  const entry = ENGLISH.lines[l.key];
+  if (entry && !entry.en.trim()) untranslated += 1;
+  else for (const p of checkEntry(l, entry)) fail(`en.json ${l.key}: ${p}`);
+}
+for (const k of Object.keys(ENGLISH.lines)) if (!lineKeys.has(k)) fail(`en.json ${k}: no such line in the book`);
+if (untranslated) warn.push(`${untranslated} of ${lines.length} lines have no English yet.`);
 
 console.log(`pages: ${PAGE_NUMBERS.length}, curated: ${curatedPageNumbers().join(', ')}, elements: ${allIds.size}, clips: ${audioIds.size}`);
 for (const w of warn) console.log(`note: ${w}`);

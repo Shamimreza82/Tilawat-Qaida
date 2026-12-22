@@ -10,11 +10,11 @@ import { Button, Card, Empty, ProgressBar, Screen, SectionTitle } from '@/compon
 import { MIN_TOUCH, radius, space, type Palette } from '@/constants/theme';
 import { getQuizStats, recordQuizAnswer, type QuizStat } from '@/database/queries';
 import { useSettings, useTheme } from '@/hooks/useSettings';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { audio, useAudioState } from '@/services/audio';
 import { hasAudio } from '@/services/content/assets';
 import { lessonItems } from '@/services/content/items';
-import { getLesson } from '@/services/content/pages';
+import { lessonIn } from '@/services/content/translate';
 import { buildQuestion, canQuiz, pickTargets, quizPool, type Question } from '@/services/practice/quiz';
 import type { Element } from '@/types/content';
 
@@ -27,9 +27,10 @@ export default function Quiz() {
   const db = useSQLiteContext();
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const styles = useMemo(() => createStyles(t), [t]);
   const { fontScale } = useSettings();
-  const lesson = getLesson(lessonId);
+  const lesson = lessonIn(lessonId, lang);
 
   const pool = useMemo(
     () =>

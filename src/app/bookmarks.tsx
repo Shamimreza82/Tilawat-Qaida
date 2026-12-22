@@ -10,8 +10,9 @@ import { fonts, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme
 import { getBookmarks, setBookmarkNote, toggleBookmark } from '@/database/queries';
 import { useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
-import { useT } from '@/i18n';
-import { getLesson, getPage, printedFromId } from '@/services/content/pages';
+import { useLanguage, useT } from '@/i18n';
+import { getPage, printedFromId } from '@/services/content/pages';
+import { lessonIn } from '@/services/content/translate';
 import type { PageId } from '@/types/content';
 
 const MAX_NOTE = 80;
@@ -20,6 +21,7 @@ export default function Bookmarks() {
   const db = useSQLiteContext();
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const styles = useMemo(() => createStyles(t), [t]);
   const marks = useUserQuery(getBookmarks, []);
   const [editing, setEditing] = useState<PageId | null>(null);
@@ -61,7 +63,7 @@ export default function Bookmarks() {
 
       {shown.map((m) => {
         const n = printedFromId(m.page_id);
-        const lesson = getLesson(getPage(n).lessonId);
+        const lesson = lessonIn(getPage(n).lessonId, lang);
         const isEditing = editing === m.page_id;
         return (
           <Card key={m.page_id} style={{ gap: space.xs, padding: space.md }}>

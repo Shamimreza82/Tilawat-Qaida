@@ -12,8 +12,9 @@ import { radius, space, type Palette } from '@/constants/theme';
 import { getCompletedLessons, getDailyActivity, getLastPage, getVisitedPageIds } from '@/database/queries';
 import { useSettings, useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
-import { useT, type Dictionary } from '@/i18n';
-import { FIRST_PAGE, LESSONS, PAGE_COUNT, getLesson, getPage, printedFromId } from '@/services/content/pages';
+import { useLanguage, useT, type Dictionary } from '@/i18n';
+import { FIRST_PAGE, LESSONS, PAGE_COUNT, getPage, printedFromId } from '@/services/content/pages';
+import { lessonIn, lessonsIn } from '@/services/content/translate';
 import { computeStreak } from '@/services/progress/daily';
 
 /** The cover start screen shows once per app launch; coming back to Home later skips it. */
@@ -34,6 +35,7 @@ const menu = (tr: Dictionary): { label: string; icon: IconName; href: MenuHref }
 export default function Home() {
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const styles = useMemo(() => createStyles(t), [t]);
   const lastPage = useUserQuery(getLastPage, null);
   const visited = useUserQuery(getVisitedPageIds, new Set());
@@ -47,10 +49,11 @@ export default function Home() {
   };
   const streak = computeStreak(daily.activeDays);
   const goalMet = daily.todayPages >= dailyGoal;
-  const nextLesson = LESSONS.find((l) => !completed.has(l.id));
+  const lessons = lessonsIn(lang);
+  const nextLesson = lessons.find((l) => !completed.has(l.id));
 
   const last = lastPage ? printedFromId(lastPage) : null;
-  const lastLesson = last ? getLesson(getPage(last).lessonId) : null;
+  const lastLesson = last ? lessonIn(getPage(last).lessonId, lang) : null;
 
   return (
     <Screen padTop>
@@ -77,7 +80,7 @@ export default function Home() {
           {last ? tr.home.whereYouStopped : tr.home.start}
         </Bn>
         <Bn size={19} bold color={t.white}>
-          {last ? `${tr.common.page(last)}${lastLesson ? ` — ${lastLesson.label}` : ''}` : `${tr.common.page(FIRST_PAGE)} — ${LESSONS[0].label}`}
+          {last ? `${tr.common.page(last)}${lastLesson ? ` — ${lastLesson.label}` : ''}` : `${tr.common.page(FIRST_PAGE)} — ${lessons[0].label}`}
         </Bn>
         <View style={{ alignSelf: 'flex-start', marginTop: space.xs }}>
           <Pressable
@@ -143,7 +146,7 @@ export default function Home() {
           </Bn>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-          {LESSONS.map((l) => {
+          {lessons.map((l) => {
             const done = completed.has(l.id);
             const isNext = nextLesson?.id === l.id;
             return (

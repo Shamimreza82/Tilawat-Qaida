@@ -16,9 +16,10 @@ import { MAX_CONTENT_WIDTH, MIN_TOUCH, radius, space, type Palette } from '@/con
 import { isBookmarked, recordPracticeTap, recordVisit, toggleBookmark } from '@/database/queries';
 import { CLIP_RATES, CLIP_REPEATS, FONT_SCALES, useSettings, useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { audio } from '@/services/audio';
-import { FIRST_PAGE, LAST_PAGE, LESSONS, PAGE_NUMBERS, getPage, isValidPage } from '@/services/content/pages';
+import { FIRST_PAGE, LAST_PAGE, PAGE_NUMBERS, getPage, isValidPage } from '@/services/content/pages';
+import { lessonsIn } from '@/services/content/translate';
 import type { Element } from '@/types/content';
 
 const PREPEND = 3;
@@ -38,6 +39,7 @@ export default function Reader() {
   const insets = useSafeAreaInsets();
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const styles = useMemo(() => createStyles(t), [t]);
   const { fontScale, setFontScale, viewMode, setViewMode, clipRate, setClipRate, clipRepeat, setClipRepeat } = useSettings();
 
@@ -174,7 +176,7 @@ export default function Reader() {
           renderItem={({ item }) => (
             <View style={styles.column}>
               <PageView page={getPage(item)} showScan={showScan} onOpenScan={onOpenScan} />
-              {LESSONS.filter((l) => l.endPage === item).map((l) => (
+              {lessonsIn(lang).filter((l) => l.endPage === item).map((l) => (
                 <LessonEndCard key={l.id} lesson={l} onGoTo={goTo} />
               ))}
             </View>

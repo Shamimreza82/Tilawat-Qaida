@@ -8,20 +8,22 @@ import { space } from '@/constants/theme';
 import { getCompletedLessons, getVisitedPageIds } from '@/database/queries';
 import { useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { hasAudio } from '@/services/content/assets';
 import { pendingForPages } from '@/services/content/items';
-import { LESSONS, pageId, pagesOfLesson } from '@/services/content/pages';
+import { pageId, pagesOfLesson } from '@/services/content/pages';
+import { lessonsIn } from '@/services/content/translate';
 
 export default function Lessons() {
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const visited = useUserQuery(getVisitedPageIds, new Set());
   const completed = useUserQuery(getCompletedLessons, new Set());
 
   return (
     <Screen>
-      {LESSONS.map((l) => {
+      {lessonsIn(lang).map((l) => {
         const pages = pagesOfLesson(l.id);
         const seen = pages.filter((p) => visited.has(pageId(p))).length;
         const done = completed.has(l.id);

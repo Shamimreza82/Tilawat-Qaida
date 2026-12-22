@@ -8,12 +8,12 @@ import { SectionView } from '@/components/reader/sections';
 import { Bn } from '@/components/ui/Text';
 import { radius, space, type Palette } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { audio, useAudioState } from '@/services/audio';
 import { hasAudio, scanFor } from '@/services/content/assets';
 import { pendingClipsOnPage } from '@/services/content/items';
 import { hotspotsFor } from '@/services/content/hotspots';
-import { getLesson } from '@/services/content/pages';
+import { ENGLISH, lessonIn, localizePage } from '@/services/content/translate';
 import { collectElements } from '@/services/content/walk';
 import type { BookPage } from '@/types/content';
 
@@ -25,11 +25,13 @@ interface Props {
   onOpenScan: (printed: number) => void;
 }
 
+/** Text is drawn in the chosen language; audio, hotspots and pending counts use the original page. */
 function PageViewBase({ page, showScan, onOpenScan }: Props) {
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const styles = useMemo(() => createStyles(t), [t]);
-  const lesson = getLesson(page.lessonId);
+  const lesson = lessonIn(page.lessonId, lang);
   const scanOnly = page.status === 'scan-only';
   const scan = scanFor(page.id);
   const pending = useMemo(() => (scanOnly ? 0 : pendingClipsOnPage(page, hasAudio)), [page, scanOnly]);
@@ -65,6 +67,10 @@ function PageViewBase({ page, showScan, onOpenScan }: Props) {
         />
       ) : null}
 
+      {lang === 'en' && !ENGLISH.reviewed && !scanOnly && !showScan ? (
+        <Notice icon="translate" text={tr.reader.translationNotice} />
+      ) : null}
+
       {scanOnly || showScan ? (
         <>
           <Pressable
@@ -86,7 +92,7 @@ function PageViewBase({ page, showScan, onOpenScan }: Props) {
         </>
       ) : (
         <View style={styles.sections}>
-          {page.sections.map((s) => (
+          {localizePage(page, lang).sections.map((s) => (
             <SectionView key={s.id} s={s} />
           ))}
         </View>

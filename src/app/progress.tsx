@@ -23,19 +23,19 @@ import {
 } from '@/database/queries';
 import { useSettings, useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import {
   LESSONS,
   PAGE_COUNT,
   curatedPageNumbers,
-  getLesson,
-  getPage,
+    getPage,
   lessonIdForPage,
   pageId,
   pagesOfLesson,
   printedFromId,
 } from '@/services/content/pages';
 import { hasAudio } from '@/services/content/assets';
+import { lessonIn, lessonsIn } from '@/services/content/translate';
 import { collectElements } from '@/services/content/walk';
 import { computeStreak } from '@/services/progress/daily';
 import { quizPool } from '@/services/practice/quiz';
@@ -61,6 +61,7 @@ export default function Progress() {
   const db = useSQLiteContext();
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const { fontScale } = useSettings();
   const visited = useUserQuery(getVisitedPageIds, new Set());
   const completed = useUserQuery(getCompletedLessons, new Set());
@@ -119,7 +120,7 @@ export default function Progress() {
       `${tr.common.lessonsDone}: ${tr.common.num(completed.size)} / ${tr.common.num(LESSONS.length)}`,
       tr.progress.shareMastered(masteredTotal),
       `${tr.progress.streakDays}: ${tr.common.num(streak)}`,
-      ...LESSONS.filter((l) => completed.has(l.id)).map((l) => `✓ ${l.label}`),
+      ...lessonsIn(lang).filter((l) => completed.has(l.id)).map((l) => `✓ ${l.label}`),
     ];
     Share.share({ message: lines.join('\n') }).catch(() => {});
   };
@@ -148,7 +149,7 @@ export default function Progress() {
       <Button label={tr.progress.share} icon="share-variant-outline" variant="ghost" onPress={share} />
 
       <SectionTitle>{tr.progress.byLesson}</SectionTitle>
-      {LESSONS.map((l) => {
+      {lessonsIn(lang).map((l) => {
         const pages = pagesOfLesson(l.id);
         const seen = pages.filter((p) => visited.has(pageId(p))).length;
         const items = itemsByLesson.get(l.id) ?? [];
@@ -241,7 +242,7 @@ export default function Progress() {
               key={r.page_id}
               icon="history"
               title={tr.common.page(n)}
-              subtitle={`${getLesson(getPage(n).lessonId)?.label ?? ''} • ${tr.common.date(r.last_opened_at)}`}
+              subtitle={`${lessonIn(getPage(n).lessonId, lang)?.label ?? ''} • ${tr.common.date(r.last_opened_at)}`}
               onPress={() => router.push({ pathname: '/reader/[page]', params: { page: String(n) } })}
             />
           );

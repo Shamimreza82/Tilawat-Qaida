@@ -11,11 +11,12 @@ import { space } from '@/constants/theme';
 import { getCompletedLessons, getVisitedPageIds, setLessonCompleted } from '@/database/queries';
 import { useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { audio } from '@/services/audio';
 import { hasAudio } from '@/services/content/assets';
 import { lessonItems, pendingClipsOnPage, pendingForPages } from '@/services/content/items';
-import { getLesson, getPage, isCurated, pageId, pagesOfLesson } from '@/services/content/pages';
+import { getPage, isCurated, pageId, pagesOfLesson } from '@/services/content/pages';
+import { lessonIn } from '@/services/content/translate';
 import { canQuiz, quizPool } from '@/services/practice/quiz';
 
 export default function LessonDetail() {
@@ -23,7 +24,8 @@ export default function LessonDetail() {
   const db = useSQLiteContext();
   const t = useTheme();
   const tr = useT();
-  const lesson = getLesson(id);
+  const lang = useLanguage();
+  const lesson = lessonIn(id, lang);
   const visited = useUserQuery(getVisitedPageIds, new Set());
   const completed = useUserQuery(getCompletedLessons, new Set());
 

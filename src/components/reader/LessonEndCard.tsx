@@ -10,10 +10,11 @@ import { radius, space, type Palette } from '@/constants/theme';
 import { getCompletedLessons, setLessonCompleted } from '@/database/queries';
 import { useTheme } from '@/hooks/useSettings';
 import { useUserQuery } from '@/hooks/useUserQuery';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { hasAudio } from '@/services/content/assets';
 import { lessonItems } from '@/services/content/items';
-import { LAST_PAGE, LESSONS } from '@/services/content/pages';
+import { LAST_PAGE } from '@/services/content/pages';
+import { lessonsIn } from '@/services/content/translate';
 import { canQuiz, quizPool } from '@/services/practice/quiz';
 import type { Lesson } from '@/types/content';
 
@@ -25,11 +26,12 @@ export function LessonEndCard({ lesson, onGoTo }: { lesson: Lesson; onGoTo: (pag
   const db = useSQLiteContext();
   const t = useTheme();
   const tr = useT();
+  const lessons = lessonsIn(useLanguage());
   const styles = useMemo(() => createStyles(t), [t]);
   const completed = useUserQuery(getCompletedLessons, new Set<string>());
   const done = completed.has(lesson.id);
 
-  const next = LESSONS[LESSONS.findIndex((l) => l.id === lesson.id) + 1];
+  const next = lessons[lessons.findIndex((l) => l.id === lesson.id) + 1];
   // Lessons can share a page (21, 33, 39): the next lesson then already started on this page.
   const target = next ? Math.min(LAST_PAGE, Math.max(next.startPage, lesson.endPage + 1)) : null;
   const quiz = useMemo(() => canQuiz(quizPool(lessonItems(lesson.id).map((i) => i.el), hasAudio)), [lesson.id]);

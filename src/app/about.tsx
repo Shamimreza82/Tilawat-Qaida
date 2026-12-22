@@ -10,9 +10,10 @@ import { Ar, Bn } from '@/components/ui/Text';
 import { Button, Card, Screen, SectionTitle, type IconName } from '@/components/ui/kit';
 import { radius, space } from '@/constants/theme';
 import { useTheme } from '@/hooks/useSettings';
-import { useT } from '@/i18n';
+import { useLanguage, useT } from '@/i18n';
 import { COVER_ASPECT, COVERS } from '@/services/content/assets';
 import { LESSONS } from '@/services/content/pages';
+import { lessonsIn } from '@/services/content/translate';
 
 /** One icon per entry of `tr.about.tips`. */
 const TIP_ICONS: IconName[] = [
@@ -27,6 +28,7 @@ const TIP_ICONS: IconName[] = [
 export default function About() {
   const t = useTheme();
   const tr = useT();
+  const lang = useLanguage();
   const [intro, setIntro] = useState(false);
 
   return (
@@ -92,7 +94,7 @@ export default function About() {
       <Bn size={12.5} color={t.muted}>
         {tr.about.curriculumNote}
       </Bn>
-      {LESSONS.map((l) => (
+      {lessonsIn(lang).map((l) => (
         <Card key={l.id} style={{ gap: 4 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space.sm }}>
             <Bn size={15} bold style={{ flexShrink: 1 }}>
