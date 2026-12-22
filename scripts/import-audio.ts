@@ -215,7 +215,7 @@ function convertClip(entry: PlanEntry, force: boolean) {
   if (entry.clip.end !== undefined && entry.clip.start !== undefined) {
     args.push('-t', (entry.clip.end - entry.clip.start).toFixed(3));
   }
-  args.push('-vn', '-ac', '1', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', out);
+  args.push('-vn', '-ac', '1', '-c:a', 'aac', '-b:a', '48k', '-movflags', '+faststart', out);
   const r = spawnSync('ffmpeg', args, { encoding: 'utf8' });
   if (r.error || r.status !== 0) {
     throw new Error(`ffmpeg failed for ${entry.row.audioId} (${entry.clip.name}):\n${(r.stderr ?? r.error?.message ?? '').slice(-1500)}`);

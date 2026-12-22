@@ -316,7 +316,7 @@ The Bengali script for each explanation must be checked against the page before 
 the developer does **not** write these scripts.
 
 ## 2. Recording specification
-- Format to deliver: WAV 44.1 kHz/48 kHz, 16- or 24-bit, mono (the build converts to AAC `.m4a`, mono, 64 kbps).
+- Format to deliver: WAV 44.1 kHz/48 kHz, 16- or 24-bit, mono (the build converts to AAC `.m4a`, mono, 48 kbps).
 - Loudness: about −16 LUFS integrated, peaks below −1 dBTP; consistent across sessions.
 - Quiet room, same microphone and distance for the whole set. No music, no effects, no reverb.
 - 0.2–0.3 s of silence before and after each clip; trim nothing else.

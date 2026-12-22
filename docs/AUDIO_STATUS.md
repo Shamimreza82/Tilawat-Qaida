@@ -53,7 +53,7 @@ npm run audio:import -- --take explain.wav --set explanations --start 1 --limit 
   `curated-arabic-recording-list.csv` in book reading order (page, then position on the page) and
   `content:validate` fails if it is not, so a take read in book order lands on the right lines. The
   recording sheets (`scripts/build_recording_guide.py`) print items in the same order, right to left.
-- Output is always mono AAC `.m4a` at 64 kbps. Existing files are refused unless `--force` is passed.
+- Output is always mono AAC `.m4a` at 48 kbps. Existing files are refused unless `--force` is passed.
 - The script runs `npm run content:build` automatically (unless `--no-build`), registering the new files.
 - `content:build` preserves `recorded_by` and `approved_by` columns in the curated list across rebuilds.
 
@@ -68,7 +68,7 @@ the WAV → m4a workflow:
 
 - takes a folder of WAVs or one long take split at the pauses by loudness (threshold measured from the take: 12 dB above room noise or 12 dB below speech), keeping each word's soft ending plus a short margin;
 - matches clips by audio ID or in CSV order (with `--start` / `--limit`);
-- converts each clip to AAC `.m4a`, mono, 64 kbps, named and placed under `assets/audio/<folder>/`;
+- converts each clip to AAC `.m4a`, mono, 48 kbps, named and placed under `assets/audio/<folder>/`;
 - regenerates the audio registry via `content:build`.
 
 Someone must still listen through the result once to confirm each clip matches its item, then fill in
