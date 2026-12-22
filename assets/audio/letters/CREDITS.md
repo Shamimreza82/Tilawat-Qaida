@@ -27,9 +27,9 @@ of the page 5 sheet, `recordings/P005.wav` (48 kHz mono WAV, 2 min 49 s), which 
 | ar.letter.dhal | ذ | 66.95 | 69.80 |
 | ar.letter.ra | ر | 71.25 | 72.75 |
 | ar.letter.zay | ز | 74.65 | 76.45 |
-| ar.letter.sin | س | 78.30 | 81.75 |
+| ar.letter.sin | س | 78.05 | 81.75 |
 | ar.letter.shin | ش | 83.70 | 87.00 |
-| ar.letter.sad | ص | 89.25 | 92.45 |
+| ar.letter.sad | ص | 89.05 | 92.45 |
 | ar.letter.dad | ض | 94.65 | 98.25 |
 | ar.letter.tta | ط | 100.35 | 101.65 |
 | ar.letter.zza | ظ | 103.65 | 105.35 |

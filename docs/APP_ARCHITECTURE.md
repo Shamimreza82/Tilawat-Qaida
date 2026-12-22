@@ -99,6 +99,14 @@ page explanation, and **one** for an optional supplementary lesson lecture. No c
   items in reading order and **skips** unrecorded ones — never substitutes. A tap, `stopClip`, a page
   change to another page, starting the explanation/lecture, or going to the background ends a sequence.
   Speed and repeat are learner settings that `_layout.tsx` pushes into the service.
+- **Clip player (reader only):** while a recorded item is playing, paused or just ended,
+  `ClipPlayer` takes the place of the reader's bottom bar; it can be shrunk to a strip above the page
+  buttons. `toggleClip` pauses and resumes (after the end it plays the clip again), `seekClip` moves
+  within the clip, and `skipClip` goes to the nearest recorded item of the page the clip is printed on
+  (a running sequence goes on from it). Pausing in the gap before a repetition or the next sequence item
+  holds that step until the learner resumes. `stopClip` clears `clip.id`, which closes the player; so do a
+  page change, a pending item, the explanation and going to the background. Position and duration are in
+  `clipProgress`, separate from `clip`, so items do not redraw on every tick.
 - **App to background:** both players pause (`AppState` listener). Nothing plays in the background.
 - **Memory:** players are reused, never one per clip; sources are bundled assets loaded on demand.
 

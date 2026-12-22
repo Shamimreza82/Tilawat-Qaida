@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Platform, Pressable, StyleSheet, View, type ListViewToken } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ClipPlayer, ClipPlayerStrip, useClipPlayerOpen } from '@/components/audio/ClipPlayer';
 import { ExplanationPlayer } from '@/components/audio/ExplanationPlayer';
 import { PendingToast } from '@/components/audio/PendingToast';
 import { PageView } from '@/components/reader/PageView';
@@ -44,6 +45,15 @@ export default function Reader() {
   const [current, setCurrent] = useState(initial);
   const listRef = useRef<FlatList<number>>(null);
   const pendingScroll = useRef<number | null>(null);
+
+  // The clip player takes the place of the bottom bar while an item plays. Shrunk, it stays a slim
+  // strip above the page buttons until the learner opens it again or presses stop.
+  const playerOpen = useClipPlayerOpen();
+  const [playerShrunk, setPlayerShrunk] = useState(false);
+  const stopPlayer = () => {
+    setPlayerShrunk(false);
+    audio.stopClip();
+  };
 
   const page = getPage(current);
   const bookmarked = useUserQuery((d) => isBookmarked(d, page.id), false, [page.id]);
@@ -203,41 +213,48 @@ export default function Reader() {
 
       <PendingToast bottom={150 + insets.bottom} />
 
-      <View style={[styles.bottom, { paddingBottom: insets.bottom }]}>
-        <View style={styles.nav}>
-          <NavButton icon="chevron-up" label="আগের পৃষ্ঠা" disabled={current <= FIRST_PAGE} onPress={() => goTo(current - 1)} />
-          <AidToggle
-            icon="speedometer-slow"
-            text={`${bnNum(clipRate)}×`}
-            on={clipRate !== 1}
-            label={`উচ্চারণের গতি ${bnNum(clipRate)}× — বদলাতে চাপুন`}
-            onPress={() => setClipRate(CLIP_RATES[(CLIP_RATES.indexOf(clipRate as (typeof CLIP_RATES)[number]) + 1) % CLIP_RATES.length])}
-          />
-          <Pressable
-            onPress={() => router.push('/contents')}
-            accessibilityRole="button"
-            accessibilityLabel="সূচিপত্র"
-            style={styles.indicator}
-          >
-            <Bn size={14} bold color={t.greenDark}>
-              পৃষ্ঠা {bnNum(current)} / {bnNum(LAST_PAGE)}
-            </Bn>
-            <Bn size={11.5} color={t.muted}>
-              {page.status === 'scan-only' ? 'মূল ছবি' : page.status === 'draft' ? 'ডিজিটাল (খসড়া)' : 'ডিজিটাল'}
-            </Bn>
-          </Pressable>
-          <AidToggle
-            icon="repeat"
-            text={`${bnNum(clipRepeat)}×`}
-            on={clipRepeat !== 1}
-            label={`প্রতিটি উচ্চারণ ${bnNum(clipRepeat)} বার বাজবে — বদলাতে চাপুন`}
-            onPress={() =>
-              setClipRepeat(CLIP_REPEATS[(CLIP_REPEATS.indexOf(clipRepeat as (typeof CLIP_REPEATS)[number]) + 1) % CLIP_REPEATS.length])
-            }
-          />
-          <NavButton icon="chevron-down" label="পরের পৃষ্ঠা" disabled={current >= LAST_PAGE} onPress={() => goTo(current + 1)} />
-        </View>
-        <ExplanationPlayer printedPage={current} />
+      <View style={[styles.bottom, playerOpen && styles.bottomPlayer, { paddingBottom: insets.bottom }]}>
+        {playerOpen && !playerShrunk ? (
+          <ClipPlayer onShrink={() => setPlayerShrunk(true)} onStop={stopPlayer} />
+        ) : (
+          <>
+            {playerOpen ? <ClipPlayerStrip onExpand={() => setPlayerShrunk(false)} /> : null}
+            <View style={styles.nav}>
+              <NavButton icon="chevron-up" label="আগের পৃষ্ঠা" disabled={current <= FIRST_PAGE} onPress={() => goTo(current - 1)} />
+              <AidToggle
+                icon="speedometer-slow"
+                text={`${bnNum(clipRate)}×`}
+                on={clipRate !== 1}
+                label={`উচ্চারণের গতি ${bnNum(clipRate)}× — বদলাতে চাপুন`}
+                onPress={() => setClipRate(CLIP_RATES[(CLIP_RATES.indexOf(clipRate as (typeof CLIP_RATES)[number]) + 1) % CLIP_RATES.length])}
+              />
+              <Pressable
+                onPress={() => router.push('/contents')}
+                accessibilityRole="button"
+                accessibilityLabel="সূচিপত্র"
+                style={styles.indicator}
+              >
+                <Bn size={14} bold color={t.greenDark}>
+                  পৃষ্ঠা {bnNum(current)} / {bnNum(LAST_PAGE)}
+                </Bn>
+                <Bn size={11.5} color={t.muted}>
+                  {page.status === 'scan-only' ? 'মূল ছবি' : page.status === 'draft' ? 'ডিজিটাল (খসড়া)' : 'ডিজিটাল'}
+                </Bn>
+              </Pressable>
+              <AidToggle
+                icon="repeat"
+                text={`${bnNum(clipRepeat)}×`}
+                on={clipRepeat !== 1}
+                label={`প্রতিটি উচ্চারণ ${bnNum(clipRepeat)} বার বাজবে — বদলাতে চাপুন`}
+                onPress={() =>
+                  setClipRepeat(CLIP_REPEATS[(CLIP_REPEATS.indexOf(clipRepeat as (typeof CLIP_REPEATS)[number]) + 1) % CLIP_REPEATS.length])
+                }
+              />
+              <NavButton icon="chevron-down" label="পরের পৃষ্ঠা" disabled={current >= LAST_PAGE} onPress={() => goTo(current + 1)} />
+            </View>
+            <ExplanationPlayer printedPage={current} />
+          </>
+        )}
       </View>
     </View>
   );
@@ -347,6 +364,7 @@ const createStyles = (t: Palette) =>
     },
     column: { gap: space.lg, width: '100%', maxWidth: MAX_CONTENT_WIDTH + 2 * space.md, alignSelf: 'center' },
     bottom: { backgroundColor: t.card, borderTopWidth: 1, borderTopColor: t.border },
+    bottomPlayer: { borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },
     nav: {
       flexDirection: 'row',
       alignItems: 'center',

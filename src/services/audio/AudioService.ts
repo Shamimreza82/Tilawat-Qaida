@@ -20,6 +20,13 @@
  *   - Sequence ("play all"): `playSequence` plays a page's recorded items in reading order, one
  *     after another. Items without a recording are skipped, never substituted. Any tap, page change,
  *     explanation/lecture start or `stopClip` ends the sequence.
+ *
+ * Clip player (the bar that opens in the reader while an item plays):
+ *   - `toggleClip` pauses and resumes; after the end it plays the clip again. Pausing in the gap
+ *     before a repetition or the next sequence item holds that step until the learner resumes.
+ *   - `seekClip` moves within the clip. It keeps playing if it was playing, otherwise it waits there.
+ *   - `skipClip` goes to the nearest recorded item of the page; a running sequence goes on from it.
+ *   - `stopClip` forgets the clip (`id: null`), which closes the bar. A clip that merely ended is kept.
  */
 import type { AudioId } from '@/types/content';
 
@@ -40,7 +47,7 @@ export interface PlayerDriver {
   ): { remove(): void };
 }
 
-export type ClipStatus = 'idle' | 'playing' | 'pending';
+export type ClipStatus = 'idle' | 'playing' | 'paused' | 'pending';
 export type ExplanationStatus = 'none' | 'pending' | 'ready' | 'playing' | 'paused' | 'ended';
 export type LectureStatus = ExplanationStatus;
 
@@ -51,6 +58,8 @@ export interface AudioState {
    * page); null when the caller did not say.
    */
   clip: { id: AudioId | null; elementId: string | null; status: ClipStatus; tap: number };
+  /** Kept apart from `clip` because it changes many times a second and only the clip player needs it. */
+  clipProgress: { position: number; duration: number };
   /** "Play all" progress over a page's recorded items. */
   sequence: { active: boolean; index: number; total: number };
   explanation: { id: AudioId | null; status: ExplanationStatus; position: number; duration: number };
@@ -60,7 +69,7 @@ export interface AudioState {
 export type PlayResult = 'playing' | 'pending';
 
 export interface AudioServiceDeps {
-  createPlayer: () => PlayerDriver;
+  createPlayer: (channel: 'clip' | 'explanation' | 'lecture') => PlayerDriver;
   resolve: (id: AudioId) => number | undefined;
 }
 
@@ -74,8 +83,12 @@ export interface SequenceItem {
 export const REPEAT_GAP_MS = 450;
 export const SEQUENCE_GAP_MS = 900;
 
+/** A seek stops this far (s) before the end, so the clip still finishes the normal way. */
+const SEEK_END_MARGIN = 0.1;
+
 const INITIAL: AudioState = {
   clip: { id: null, elementId: null, status: 'idle', tap: 0 },
+  clipProgress: { position: 0, duration: 0 },
   sequence: { active: false, index: 0, total: 0 },
   explanation: { id: null, status: 'none', position: 0, duration: 0 },
   lecture: { id: null, status: 'none', position: 0, duration: 0 },
@@ -97,6 +110,8 @@ export class AudioService {
   private repeatLeft = 0;
   private seq: SequenceItem[] | null = null;
   private gapTimer: ReturnType<typeof setTimeout> | null = null;
+  /** What happens after the current gap. Outlives `gapTimer` while the learner has paused in the gap. */
+  private gapAction: (() => void) | null = null;
 
   constructor(private deps: AudioServiceDeps) {}
 
@@ -110,12 +125,14 @@ export class AudioService {
 
   private set(patch: {
     clip?: Partial<AudioState['clip']>;
+    clipProgress?: Partial<AudioState['clipProgress']>;
     sequence?: Partial<AudioState['sequence']>;
     explanation?: Partial<AudioState['explanation']>;
     lecture?: Partial<AudioState['lecture']>;
   }) {
     this.state = {
       clip: patch.clip ? { ...this.state.clip, ...patch.clip } : this.state.clip,
+      clipProgress: patch.clipProgress ? { ...this.state.clipProgress, ...patch.clipProgress } : this.state.clipProgress,
       sequence: patch.sequence ? { ...this.state.sequence, ...patch.sequence } : this.state.sequence,
       explanation: patch.explanation ? { ...this.state.explanation, ...patch.explanation } : this.state.explanation,
       lecture: patch.lecture ? { ...this.state.lecture, ...patch.lecture } : this.state.lecture,
@@ -128,10 +145,18 @@ export class AudioService {
   // ---- players -----------------------------------------------------------
   private clip(): PlayerDriver {
     if (!this.clipPlayer) {
-      const p = this.deps.createPlayer();
+      const p = this.deps.createPlayer('clip');
       this.subs.push(
         p.addListener('playbackStatusUpdate', (s) => {
-          if (s.didJustFinish && this.state.clip.status === 'playing') this.onClipFinished();
+          // In a gap the clip has already ended; some platforms report the same end more than once.
+          if (this.state.clip.status !== 'playing' || this.gapAction) return;
+          const duration = s.duration || this.state.clipProgress.duration;
+          if (s.didJustFinish) {
+            this.set({ clipProgress: { position: duration, duration } });
+            this.onClipFinished();
+          } else if (s.isLoaded) {
+            this.set({ clipProgress: { position: s.currentTime, duration } });
+          }
         }),
       );
       this.clipPlayer = p;
@@ -141,7 +166,7 @@ export class AudioService {
 
   private exp(): PlayerDriver {
     if (!this.expPlayer) {
-      const p = this.deps.createPlayer();
+      const p = this.deps.createPlayer('explanation');
       this.subs.push(
         p.addListener('playbackStatusUpdate', (s) => {
           const e = this.state.explanation;
@@ -160,7 +185,7 @@ export class AudioService {
 
   private lecture(): PlayerDriver {
     if (!this.lecturePlayer) {
-      const p = this.deps.createPlayer();
+      const p = this.deps.createPlayer('lecture');
       this.subs.push(
         p.addListener('playbackStatusUpdate', (s) => {
           const l = this.state.lecture;
@@ -202,7 +227,10 @@ export class AudioService {
     const p = this.clip();
     p.pause();
     this.repeatLeft = this.clipRepeat - 1;
-    this.set({ clip: { id, elementId, status: 'playing', tap: this.state.clip.tap + 1 } });
+    this.set({
+      clip: { id, elementId, status: 'playing', tap: this.state.clip.tap + 1 },
+      clipProgress: { position: 0, duration: this.clipLoaded === id ? this.state.clipProgress.duration : 0 },
+    });
     if (this.clipLoaded !== id) {
       // A new source starts from 0; no seek needed (and seeking before load is unreliable).
       p.replace(source);
@@ -221,33 +249,100 @@ export class AudioService {
 
   /** The clip reached its end: repeat it, move the sequence on, or go idle. */
   private onClipFinished() {
-    const token = this.clipToken;
     if (this.repeatLeft > 0) {
       this.repeatLeft--;
-      this.gapTimer = setTimeout(async () => {
-        this.gapTimer = null;
-        if (token !== this.clipToken || !this.clipPlayer) return;
-        await this.clipPlayer.seekTo(0);
-        if (token !== this.clipToken) return;
-        this.clipPlayer.setPlaybackRate(this.clipRate, 'high');
-        this.clipPlayer.play();
-      }, REPEAT_GAP_MS);
+      this.afterGap(REPEAT_GAP_MS, () => this.restartLoadedClip());
       return;
     }
-    this.set({ clip: { status: 'idle' } });
-    if (!this.seq) return;
     const next = this.state.sequence.index + 1;
-    if (next >= this.seq.length) {
-      this.endSequence();
+    if (this.seq && next < this.seq.length) {
+      this.set({ clip: { status: 'idle' } });
+      this.afterGap(SEQUENCE_GAP_MS, () => this.startSequenceItem(next));
       return;
     }
-    this.gapTimer = setTimeout(() => {
-      this.gapTimer = null;
-      if (token !== this.clipToken || !this.seq) return;
-      const item = this.seq[next];
-      this.set({ sequence: { index: next } });
-      this.startClip(item.audioId, item.elementId);
-    }, SEQUENCE_GAP_MS);
+    this.set({ clip: { status: 'idle' }, clipProgress: { position: 0 } });
+    this.endSequence();
+  }
+
+  private async restartLoadedClip() {
+    const token = ++this.clipToken;
+    this.set({ clipProgress: { position: 0 } });
+    await this.clipPlayer?.seekTo(0);
+    if (token === this.clipToken) this.startPlayer();
+  }
+
+  private startPlayer() {
+    this.clipPlayer?.setPlaybackRate(this.clipRate, 'high');
+    this.clipPlayer?.play();
+  }
+
+  private async startSequenceItem(index: number): Promise<PlayResult> {
+    const item = this.seq![index];
+    this.set({ sequence: { index } });
+    return this.startClip(item.audioId, item.elementId);
+  }
+
+  // ---- clip player controls ----------------------------------------------
+  /** Pause the clip where it is, or hold the step that follows the current gap. */
+  pauseClip() {
+    if (this.state.clip.status !== 'playing' && !this.gapAction) return;
+    this.clipToken++;
+    if (this.gapTimer) clearTimeout(this.gapTimer);
+    this.gapTimer = null;
+    if (!this.gapAction) this.clipPlayer?.pause();
+    this.set({ clip: { status: 'paused' } });
+  }
+
+  /** The play/pause button: pause, resume, or play a finished clip again. */
+  async toggleClip(): Promise<PlayResult | 'paused' | 'none'> {
+    const { id, elementId, status } = this.state.clip;
+    if (!id || status === 'pending') return 'none';
+    if (status === 'paused') {
+      this.set({ clip: { status: 'playing' } });
+      if (this.gapAction) this.runGapAction();
+      else this.startPlayer();
+      return 'playing';
+    }
+    if (status === 'playing' || this.gapAction) {
+      this.pauseClip();
+      return 'paused';
+    }
+    return this.startClip(id, elementId);
+  }
+
+  /** Move within the current clip. Ignored until its length is known. */
+  async seekClip(seconds: number) {
+    const { id, status } = this.state.clip;
+    const { duration } = this.state.clipProgress;
+    if (!id || id !== this.clipLoaded || status === 'pending' || !duration) return;
+    const to = Math.max(0, Math.min(seconds, duration - SEEK_END_MARGIN));
+    const keepPlaying = status === 'playing' || (status === 'idle' && this.gapAction !== null);
+    const token = ++this.clipToken;
+    this.clearGap();
+    this.set({ clip: { status: keepPlaying ? 'playing' : 'paused' }, clipProgress: { position: to } });
+    await this.clipPlayer?.seekTo(to);
+    if (keepPlaying && token === this.clipToken) this.startPlayer();
+  }
+
+  /** The nearest recorded item before (-1) or after (1) the current one, or null at the end. */
+  clipNeighbour(delta: 1 | -1, items: SequenceItem[]): SequenceItem | null {
+    const { elementId } = this.state.clip;
+    const from = items.findIndex((it) => it.elementId === elementId);
+    if (from < 0) return null;
+    for (let i = from + delta; i >= 0 && i < items.length; i += delta) {
+      if (this.isAvailable(items[i].audioId)) return items[i];
+    }
+    return null;
+  }
+
+  /** Previous / next button. `items` are the page's items in reading order. */
+  async skipClip(delta: 1 | -1, items: SequenceItem[]): Promise<PlayResult | 'none'> {
+    if (this.seq) {
+      const index = this.state.sequence.index + delta;
+      return index >= 0 && index < this.seq.length ? this.startSequenceItem(index) : 'none';
+    }
+    const item = this.clipNeighbour(delta, items);
+    return item ? this.startClip(item.audioId, item.elementId) : 'none';
   }
 
   /**
@@ -269,9 +364,22 @@ export class AudioService {
     this.set({ sequence: { active: false, index: 0, total: 0 } });
   }
 
+  private afterGap(ms: number, action: () => void) {
+    this.clearGap();
+    this.gapAction = action;
+    this.gapTimer = setTimeout(() => this.runGapAction(), ms);
+  }
+
+  private runGapAction() {
+    const action = this.gapAction;
+    this.clearGap();
+    action?.();
+  }
+
   private clearGap() {
     if (this.gapTimer) clearTimeout(this.gapTimer);
     this.gapTimer = null;
+    this.gapAction = null;
   }
 
   stopClip() {
@@ -280,7 +388,9 @@ export class AudioService {
     this.repeatLeft = 0;
     this.endSequence();
     this.clipPlayer?.pause();
-    if (this.state.clip.status !== 'idle') this.set({ clip: { status: 'idle' } });
+    if (this.state.clip.id !== null) {
+      this.set({ clip: { id: null, elementId: null, status: 'idle' }, clipProgress: { position: 0, duration: 0 } });
+    }
   }
 
   /** Playback speed for clips (1 = as recorded). Takes effect immediately and for later clips. */

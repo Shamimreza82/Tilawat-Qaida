@@ -19,7 +19,7 @@ paused between the two letters of each pair, so each clip spans both letters; pa
 | ar.word.61d770ca | ت - ط | 6 | `p006.wav` | 1.40 | 4.80 |
 | ar.word.9c7f50a2 | ه - ح | 6 | `p006.wav` | 6.50 | 10.25 |
 | ar.word.92f847bd | ك - ق | 6 | `p006.wav` | 11.50 | 18.40 |
-| ar.word.33f4384d | س - ش | 6 | `p006.wav` | 19.85 | 28.55 |
+| ar.word.33f4384d | س - ش | 6 | `p006.wav` | 19.55 | 28.55 |
 | ar.verse.936681c0 | اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِيْ خَلَقَ | 7 | `P007.wav` | 1.10 | 7.00 |
 | ar.word.3fc8cc25 | بَا بُوْ بِيْ | 8 | `P008.wav` | 0.15 | 7.75 |
 | ar.word.6082882b | اَنَّ عَمَّ | 8 | `P008.wav` | 10.25 | 17.75 |
@@ -96,104 +96,746 @@ The reciter's name is not recorded yet; `approved_by` is empty.
 | ar.word.79bd391e | وَوُضِعَ | 21 | `p021.wav` | 132.20 | 143.30 |
 | ar.word.aaef6dcf | فَجُمِعَ | 21 | `p021.wav` | 144.20 | 155.05 |
 | ar.word.c8e54dcc | عُنُقِكَ | 21 | `p021.wav` | 156.25 | 166.30 |
-| ar.word.64e735d2 | سَحَرَةُ | 21 | `p021.wav` | 167.35 | 179.20 |
+| ar.word.64e735d2 | سَحَرَةُ | 21 | `p021.wav` | 167.15 | 179.20 |
 | ar.word.ee762a94 | بِيَدِكَ | 21 | `p021.wav` | 180.60 | 190.50 |
 | ar.word.134e5b0e | وَعَمِلَكَ | 21 | `p021.wav` | 191.90 | 205.10 |
 | ar.word.6b3f5c90 | خَلَقَكَ | 21 | `p021.wav` | 206.60 | 216.45 |
 | ar.word.a217453e | وَرَضِىَ | 21 | `p021.wav` | 218.05 | 228.45 |
 
-## Page 24 — lin pairs (from lesson 05 lecture)
+## Page 24 — new recording (2026-12-21)
 
-The 28 lin-pair clips `ar__word__*.m4a` of the grid on printed page 24 (e.g. بَوْ بَىْ in one cell) are
-made from `../lectures/lecture__lesson-05.m4a`: **Qamar Apps**, *Noorani Qaida – Indian Edition, Lesson 05*
-("تختی نمبر ۵ — حروف لین"). Same permission and caveats as the other clips cut from it (see
-`../makharij/CREDITS.md`); `approved_by` stays empty.
+The 28 lin pairs of page 24 (بَوْ بَىْ … يَوْ يَىْ) are cut from `recordings/p024.wav` (5 min 11 s), supplied on
+2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
 
-- The recording reads all the وْ forms in one run and all the ىْ forms in another, never as a pair. Each
-  clip is therefore **two real cuts joined**: the reciter's full spelling of the وْ form (e.g. "با واو زبر
-  بَوْ"), 0.4 s of silence, then the full spelling of the ىْ form ("با یا زبر بَىْ"). Nothing is
-  synthesized or altered. The app owner asked for this on 2026-12-19.
-- Cut method as in `../makharij/CREDITS.md` (each cut starts and ends in the reciter's pause, keeping
-  0.10–0.45 s of tail). اَوْ اَىْ uses the first of the two hamza readings in each run. The transcript
-  runs "مو" into "نون"; the audio has a clear pause there (80.18–80.36 s and 260.13–260.52 s), used as the
-  boundary.
+- In each pair the reciter spells the وْ form, spells the ىْ form, then reads both together, so the split found
+  2–4 pieces per pair (88 in all). Each clip spans all of them and is 7.7–9.1 s long.
+- They replace clips made on 2026-12-19 from **Qamar Apps**, *Noorani Qaida – Indian Edition, Lesson 05*
+  (`../lectures/lecture__lesson-05.m4a`), which joined two separate cuts per pair. Those cut times are in git
+  history.
 
-| audio ID | text | وْ cut (s) | ىْ cut (s) |
-|---|---|---|---|
-| ar.word.3b027ab6 | اَوْ اَىْ | 23.92–25.95 | 190.07–192.73 |
-| ar.word.ca588b0e | بَوْ بَىْ | 25.94–28.16 | 192.72–195.43 |
-| ar.word.61269438 | تَوْ تَىْ | 28.23–30.29 | 195.65–198.34 |
-| ar.word.85c404ca | ثَوْ ثَىْ | 30.29–32.73 | 198.36–201.26 |
-| ar.word.69fb96d8 | جَوْ جَىْ | 32.72–34.90 | 201.25–204.16 |
-| ar.word.e5658b17 | حَوْ حَىْ | 34.89–37.08 | 204.15–206.86 |
-| ar.word.92d85162 | خَوْ خَىْ | 37.07–39.36 | 206.85–209.83 |
-| ar.word.a0828231 | دَوْ دَىْ | 39.35–41.87 | 209.85–212.86 |
-| ar.word.f771abfb | ذَوْ ذَىْ | 42.23–44.62 | 213.38–216.21 |
-| ar.word.ed8bb323 | رَوْ رَىْ | 44.72–46.95 | 216.37–219.31 |
-| ar.word.29c70e04 | زَوْ زَىْ | 47.00–49.35 | 219.48–222.28 |
-| ar.word.e7064485 | سَوْ سَىْ | 49.34–51.68 | 222.48–225.38 |
-| ar.word.a23a2096 | شَوْ شَىْ | 51.77–54.12 | 225.56–228.33 |
-| ar.word.96d29586 | صَوْ صَىْ | 54.11–56.38 | 228.46–231.20 |
-| ar.word.cd64d441 | ضَوْ ضَىْ | 56.52–58.82 | 231.19–234.05 |
-| ar.word.478733c1 | طَوْ طَىْ | 58.81–61.07 | 234.08–236.81 |
-| ar.word.f8cebd15 | ظَوْ ظَىْ | 61.24–63.84 | 237.22–239.86 |
-| ar.word.d5045462 | عَوْ عَىْ | 63.89–65.98 | 239.85–242.64 |
-| ar.word.4757c7ea | غَوْ غَىْ | 66.01–68.45 | 242.82–245.45 |
-| ar.word.d53055c6 | فَوْ فَىْ | 68.44–70.64 | 245.44–248.19 |
-| ar.word.d9b1e237 | قَوْ قَىْ | 70.82–73.07 | 248.18–250.75 |
-| ar.word.b1874624 | كَوْ كَىْ | 73.17–75.36 | 250.99–253.97 |
-| ar.word.984dfe14 | لَوْ لَىْ | 75.43–77.77 | 254.07–256.97 |
-| ar.word.581afbb7 | مَوْ مَىْ | 77.76–80.06 | 257.07–259.94 |
-| ar.word.cd4c6391 | نَوْ نَىْ | 80.39–82.79 | 260.44–263.31 |
-| ar.word.682397ce | هَوْ هَىْ | 85.15–87.19 | 266.11–268.62 |
-| ar.word.eff6cdb8 | وَوْ وَىْ | 82.81–85.13 | 263.36–266.04 |
-| ar.word.1303f9b9 | يَوْ يَىْ | 89.37–91.59 | 271.66–274.24 |
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.word.ca588b0e | بَوْ بَىْ | 24 | `p024.wav` | 0.55 | 8.30 |
+| ar.word.61269438 | تَوْ تَىْ | 24 | `p024.wav` | 9.15 | 16.80 |
+| ar.word.85c404ca | ثَوْ ثَىْ | 24 | `p024.wav` | 17.95 | 25.75 |
+| ar.word.69fb96d8 | جَوْ جَىْ | 24 | `p024.wav` | 26.50 | 34.60 |
+| ar.word.e5658b17 | حَوْ حَىْ | 24 | `p024.wav` | 35.50 | 43.55 |
+| ar.word.92d85162 | خَوْ خَىْ | 24 | `p024.wav` | 44.50 | 52.35 |
+| ar.word.a0828231 | دَوْ دَىْ | 24 | `p024.wav` | 53.10 | 61.35 |
+| ar.word.f771abfb | ذَوْ ذَىْ | 24 | `p024.wav` | 62.00 | 70.00 |
+| ar.word.ed8bb323 | رَوْ رَىْ | 24 | `p024.wav` | 71.00 | 79.10 |
+| ar.word.29c70e04 | زَوْ زَىْ | 24 | `p024.wav` | 80.25 | 88.50 |
+| ar.word.e7064485 | سَوْ سَىْ | 24 | `p024.wav` | 89.90 | 98.20 |
+| ar.word.a23a2096 | شَوْ شَىْ | 24 | `p024.wav` | 98.60 | 106.90 |
+| ar.word.96d29586 | صَوْ صَىْ | 24 | `p024.wav` | 108.05 | 116.50 |
+| ar.word.cd64d441 | ضَوْ ضَىْ | 24 | `p024.wav` | 117.15 | 125.55 |
+| ar.word.478733c1 | طَوْ طَىْ | 24 | `p024.wav` | 126.55 | 134.70 |
+| ar.word.f8cebd15 | ظَوْ ظَىْ | 24 | `p024.wav` | 135.10 | 143.25 |
+| ar.word.d5045462 | عَوْ عَىْ | 24 | `p024.wav` | 143.95 | 152.35 |
+| ar.word.4757c7ea | غَوْ غَىْ | 24 | `p024.wav` | 153.05 | 161.65 |
+| ar.word.d53055c6 | فَوْ فَىْ | 24 | `p024.wav` | 163.00 | 171.10 |
+| ar.word.d9b1e237 | قَوْ قَىْ | 24 | `p024.wav` | 172.20 | 180.50 |
+| ar.word.b1874624 | كَوْ كَىْ | 24 | `p024.wav` | 181.50 | 189.80 |
+| ar.word.984dfe14 | لَوْ لَىْ | 24 | `p024.wav` | 191.15 | 199.35 |
+| ar.word.581afbb7 | مَوْ مَىْ | 24 | `p024.wav` | 200.25 | 209.00 |
+| ar.word.cd4c6391 | نَوْ نَىْ | 24 | `p024.wav` | 209.45 | 217.95 |
+| ar.word.eff6cdb8 | وَوْ وَىْ | 24 | `p024.wav` | 218.85 | 227.90 |
+| ar.word.682397ce | هَوْ هَىْ | 24 | `p024.wav` | 228.35 | 236.70 |
+| ar.word.3b027ab6 | اَوْ اَىْ | 24 | `p024.wav` | 237.55 | 245.60 |
+| ar.word.1303f9b9 | يَوْ يَىْ | 24 | `p024.wav` | 246.10 | 254.45 |
 
-## Pages 26–40 — cut from Noorani Qaida lessons 08–13 (lectures of lessons 6, 7 and 9)
+## Pages 25–30 — words and phrases, new recordings (2026-12-21)
 
-Audio from **Qamar Apps**, *Noorani Qaida – Indian Edition*, lessons 08–13, used with the same permission
-as lesson 01. Each clip is cut from that lesson's full recording, which the app also bundles as a lecture
-(see `../lectures/CREDITS.md`). Every clip holds the reciter's full spelling of the item, ending with the
-whole word, and starts and ends in a pause at least 30 dB quieter than the speech; the vowel's fade is kept.
-Times are seconds in the source file. Not yet approved by the Qari.
+Cut from `recordings/p025.wav` … `p030.wav`, supplied by the app owner on 2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
 
-The four page 37 pair cells (e.g. بَنْ - بًا) hold the reciter's two forms in his order: the tanween form
-first, then the noon-sakin form ("با دو زبر بن یہ برابر ہے با نون زبر بن" for the first one).
+- Page 25's 21 practice words are spelled syllable by syllable and then read joined (81 pieces in all; clips of
+  8–26 s that grow with the number of syllables). Pages 26–30 are read whole, without spelling.
+- Cut edges were widened wherever the split had left out a short or soft sound: a first syllable before a long
+  closure (e.g. اَفْلَحَ, اُخْرِجَ, سَبَّحَ, حُصِّلَ) or a closing "sss" (اَسْ, اَصْ).
+- Order check: the opening hiss of ث س ص ف falls on the clips listed for those letters.
+- يَعْلَمُ, يَجْعَلْ, اِقْرَاْ and اِيَّاكَ replace spelled Qamar Apps cuts (lessons 11–13), used since 2026-12-19.
 
-| Audio ID | Item | Page | Source | Cut (s) |
-|---|---|---|---|---|
-| ar.word.61c98ef8 | يَعْلَمُ | 26 | `audio (12).mp3`, lesson 12 | 112.35–121.28 |
-| ar.word.1409efbc | يَجْعَلْ | 27 | `audio (11).mp3`, lesson 11 | 139.39–145.44 |
-| ar.word.205bd6cb | اِقْرَاْ | 27 | `audio (12).mp3`, lesson 12 | 414.61–421.62 |
-| ar.word.5a494ee5 | اِيَّاكَ | 28 | `audio (13).mp3`, lesson 13 | 288.18–298.05 |
-| ar.word.b292801c | بَنْ - بًا | 37 | `audio (8).mp3`, lesson 08 | 15.95–21.98 |
-| ar.word.50247720 | جَنْ - جًا | 37 | `audio (8).mp3`, lesson 08 | 49.97–54.48 |
-| ar.word.26693ef7 | جِنْ - جٍ | 37 | `audio (8).mp3`, lesson 08 | 54.48–58.80 |
-| ar.word.a5f85763 | جُنْ - جٌ | 37 | `audio (8).mp3`, lesson 08 | 58.79–63.34 |
-| ar.word.32fe44c2 | طَيْرًا | 37 | `audio (9).mp3`, lesson 09 | 32.68–38.11 |
-| ar.word.8552a61d | حَاسِدٍ | 37 | `audio (9).mp3`, lesson 09 | 351.94–361.01 |
-| ar.word.0428c54f | نَارًا ذَاتَ | 40 | `audio (10).mp3`, lesson 10 | 247.59–267.54 |
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.word.a2e4a45e | مَا كَانَ | 25 | `p025.wav` | 1.10 | 10.80 |
+| ar.word.86c82d01 | دِيْنِهٖ | 25 | `p025.wav` | 11.85 | 24.25 |
+| ar.word.6f85f14e | وَاَبِيْهِ | 25 | `p025.wav` | 25.05 | 38.05 |
+| ar.word.dac96087 | مَوَازِيْنُهٗ | 25 | `p025.wav` | 39.25 | 56.65 |
+| ar.word.7cafc555 | فِيْهِمَا | 25 | `p025.wav` | 57.50 | 68.90 |
+| ar.word.5e4eb03c | قَالَ يٰقَوْمِ | 25 | `p025.wav` | 70.40 | 89.20 |
+| ar.word.59ecb7d5 | بَيْنَهُمَا | 25 | `p025.wav` | 90.45 | 103.85 |
+| ar.word.3b7ca964 | اٰمَنُوْ مَعَهٗ | 25 | `p025.wav` | 104.90 | 126.50 |
+| ar.word.d45b9066 | زَوْجَيْنِ | 25 | `p025.wav` | 126.60 | 136.40 |
+| ar.word.a200827c | اَوْلٰى لَكَ | 25 | `p025.wav` | 137.10 | 150.45 |
+| ar.word.78d642ed | فَاَوْلٰى | 25 | `p025.wav` | 152.15 | 161.10 |
+| ar.word.0adc1a08 | خٰلٰتِكَ | 25 | `p025.wav` | 161.95 | 175.55 |
+| ar.word.42c086b8 | خَيْرَهٗ | 25 | `p025.wav` | 176.15 | 184.50 |
+| ar.word.350fac71 | وَاٰلِهٖ | 25 | `p025.wav` | 185.05 | 198.70 |
+| ar.word.5e807d5f | بَيْتِهٖ | 25 | `p025.wav` | 199.25 | 209.50 |
+| ar.word.ac077a2f | وَهٰذِهٖ | 25 | `p025.wav` | 210.80 | 224.70 |
+| ar.word.7f34a19a | قَوْمَهٗ | 25 | `p025.wav` | 224.90 | 233.90 |
+| ar.word.b62610f9 | كَذٰلِكَ | 25 | `p025.wav` | 234.30 | 245.70 |
+| ar.word.295bbe10 | وَكُتُبِهٖ وَرُسُلِهٖ | 25 | `p025.wav` | 246.30 | 272.00 |
+| ar.word.06981f61 | قَالُوْا يٰشُعَيْبُ | 25 | `p025.wav` | 272.60 | 293.30 |
+| ar.word.44858d0c | عَالِيَهَا سَافِلَهَا | 25 | `p025.wav` | 294.30 | 317.20 |
+| ar.word.48f4923a | اَفْلَحَ | 26 | `p026.wav` | 223.40 | 225.35 |
+| ar.word.61c98ef8 | يَعْلَمُ | 26 | `p026.wav` | 226.60 | 228.60 |
+| ar.word.8c2d529a | يَحْسَبُ | 26 | `p026.wav` | 230.05 | 232.25 |
+| ar.word.0c52670b | اَعْبُدُ | 26 | `p026.wav` | 233.60 | 235.50 |
+| ar.word.2ce90d70 | اَلَمْ تَرَ | 26 | `p026.wav` | 237.15 | 239.05 |
+| ar.word.37d0aa0e | يَشْهَدُ | 26 | `p026.wav` | 240.80 | 242.85 |
+| ar.word.09fa70c8 | يَخْرُجُ | 26 | `p026.wav` | 244.45 | 246.40 |
+| ar.word.4344894a | اَهْلَكْتُ | 26 | `p026.wav` | 247.95 | 250.35 |
+| ar.word.977242f9 | يَشْرَبُ | 26 | `p026.wav` | 251.55 | 254.10 |
+| ar.word.bdc8840d | نَعْبُدُ | 26 | `p026.wav` | 255.35 | 257.50 |
+| ar.word.564d7bf9 | اَغْطَشَ | 26 | `p026.wav` | 258.45 | 260.80 |
+| ar.word.f191bd6c | تَرْهَقُ | 26 | `p026.wav` | 262.40 | 264.30 |
+| ar.word.2ba58648 | كَيْدَهُمْ | 26 | `p026.wav` | 265.85 | 267.90 |
+| ar.word.8d70179c | اَمْهِلْهُمْ | 26 | `p026.wav` | 269.50 | 272.10 |
+| ar.word.93082d44 | اَلْقَتْ | 26 | `p026.wav` | 273.90 | 275.20 |
+| ar.word.5df06c6f | اَلْحَمْدُ | 26 | `p026.wav` | 276.90 | 278.95 |
+| ar.word.1cf9a499 | اَرْسَلَ | 26 | `p026.wav` | 280.80 | 282.55 |
+| ar.word.2f2dba2c | تَعْرِفُ | 26 | `p026.wav` | 284.65 | 286.45 |
+| ar.word.7a40067b | تَرْمِيْهِمْ | 26 | `p026.wav` | 288.25 | 290.55 |
+| ar.word.c30c451e | عَلَيْهِمْ | 26 | `p026.wav` | 292.80 | 294.80 |
+| ar.word.6bc9cbd8 | يُؤْمِنُ | 26 | `p026.wav` | 297.25 | 299.15 |
+| ar.word.f21242b2 | فَلْيَعْبُدْ | 26 | `p026.wav` | 301.55 | 303.90 |
+| ar.word.4cc9d94e | اُخْرِجَ | 26 | `p026.wav` | 306.40 | 308.25 |
+| ar.word.95f90a45 | يُوْسُفُ | 26 | `p026.wav` | 309.90 | 312.10 |
+| ar.word.0e35d42f | نَسْتَغْفِرُكَ | 26 | `p026.wav` | 314.20 | 317.10 |
+| ar.word.8391b28d | وَاهْجُرْهُمْ | 26 | `p026.wav` | 319.20 | 321.65 |
+| ar.word.4997f542 | وَاحْلُلْ | 26 | `p026.wav` | 323.45 | 325.40 |
+| ar.word.30eb80cb | بِالْغَيْبِ | 26 | `p026.wav` | 327.55 | 329.90 |
+| ar.word.c0876da3 | وَاسْتَغْفِرْهُ | 26 | `p026.wav` | 331.50 | 334.50 |
+| ar.word.51fc6271 | وَالْيَوْمِ الْاٰخِرِ | 26 | `p026.wav` | 336.75 | 340.50 |
+| ar.word.f52802a3 | وَالْمُسْلِمٰتِ | 26 | `p026.wav` | 342.90 | 346.25 |
+| ar.word.29d5146b | وَالْمُؤْمِنِيْنَ | 26 | `p026.wav` | 348.85 | 352.05 |
+| ar.word.1a914d13 | وَاِلَى الْاَرْضِ | 26 | `p026.wav` | 354.55 | 357.40 |
+| ar.word.c4a17285 | فَاَقْبَلَ | 27 | `p027.wav` | 79.20 | 81.30 |
+| ar.word.c04f012c | اَطْعَمَهُمْ | 27 | `p027.wav` | 82.25 | 84.45 |
+| ar.word.8cb01b4d | مَبْثُوْثِ | 27 | `p027.wav` | 86.35 | 88.85 |
+| ar.word.d565d574 | يَجْرِىْ | 27 | `p027.wav` | 90.20 | 92.40 |
+| ar.word.a8670e41 | يَدْخُلُوْنَ | 27 | `p027.wav` | 93.65 | 96.15 |
+| ar.word.e7254f0a | اُقْسِمُ | 27 | `p027.wav` | 100.20 | 102.20 |
+| ar.word.1409efbc | يَجْعَلْ | 27 | `p027.wav` | 103.65 | 105.45 |
+| ar.word.91184e75 | قَدْرِهٖ | 27 | `p027.wav` | 107.15 | 109.50 |
+| ar.word.facdb8c1 | اَدْرٰكَ | 27 | `p027.wav` | 111.35 | 113.70 |
+| ar.word.5873f321 | اَبْتَرُ | 27 | `p027.wav` | 115.30 | 117.25 |
+| ar.word.35c8e407 | عَبْدَهٗ | 27 | `p027.wav` | 118.00 | 120.30 |
+| ar.word.c991bc06 | وَقَدْ خَابَ | 27 | `p027.wav` | 121.75 | 124.45 |
+| ar.word.205bd6cb | اِقْرَاْ | 27 | `p027.wav` | 126.40 | 127.80 |
+| ar.word.e0ef9993 | اَبْصَارُهُمْ | 27 | `p027.wav` | 129.55 | 132.25 |
+| ar.word.4a0e2fe9 | مِنَ الْمُعْصِرٰتِ | 27 | `p027.wav` | 134.10 | 137.60 |
+| ar.word.4e1175b2 | وَاِذَا الْمَوْءُوْدَةُ | 27 | `p027.wav` | 139.45 | 143.40 |
+| ar.word.4e81254b | كَالْفَرَاشِ الْمَبْثُوْثِ | 27 | `p027.wav` | 145.10 | 149.45 |
+| ar.word.84425e5d | مِنْ اَهْلِ الْكِتٰبِ | 27 | `p027.wav` | 151.25 | 154.95 |
+| ar.word.140ab53d | وَاَخْرَجَتِ الْاَرْضُ | 27 | `p027.wav` | 156.70 | 160.30 |
+| ar.word.541d6f8c | لَيْلَةُ الْقَدْرِ | 27 | `p027.wav` | 162.00 | 165.00 |
+| ar.word.705de75c | مَطْلَعِ الْفَجْرِ | 27 | `p027.wav` | 166.90 | 170.00 |
+| ar.word.de6f5709 | وَالْمُشْرِكِيْنَ | 27 | `p027.wav` | 171.85 | 174.90 |
+| ar.word.44ec43fc | وَالْعٰدِيٰتِ | 27 | `p027.wav` | 176.15 | 180.20 |
+| ar.word.56f8ab09 | فَالْمُوْرِيٰتِ | 27 | `p027.wav` | 182.00 | 185.35 |
+| ar.word.b3a312b5 | فَالْمُغِيْرٰتِ | 27 | `p027.wav` | 186.95 | 190.15 |
+| ar.word.a309b2ab | فَاَثَرْنَ بِهٖ | 27 | `p027.wav` | 191.75 | 195.05 |
+| ar.word.d8afaf1e | فَوَسَطْنَ بِهٖ | 27 | `p027.wav` | 196.05 | 199.40 |
+| ar.verse.577bdc7c | اَفَلَا يَعْلَمُ اِذَا بُعْثِرَ | 27 | `p027.wav` | 201.20 | 206.40 |
+| ar.word.7a759dbb | مَا فِى الْقُبُوْرِ | 27 | `p027.wav` | 207.95 | 211.85 |
+| ar.word.c04f8dd1 | مَا الْقَارِعَةُ | 27 | `p027.wav` | 214.10 | 217.15 |
+| ar.word.6031bde9 | وَتَكُوْنُ الْجِبَالُ | 27 | `p027.wav` | 219.00 | 222.90 |
+| ar.word.aa99e88d | عِلْمَ الْيَقِيْنِ | 27 | `p027.wav` | 224.80 | 228.20 |
+| ar.word.ccd51655 | اِقْرَاْ بِاسْمِ | 27 | `p027.wav` | 229.85 | 232.55 |
+| ar.word.c2430961 | ثُمَّ رَدَدْنٰهُ | 27 | `p027.wav` | 234.00 | 238.20 |
+| ar.word.240417c9 | فَاِذَا فَرَغْتَ | 27 | `p027.wav` | 240.40 | 243.55 |
+| ar.word.0748c7cd | اَلَمْ يَجِدْكَ | 27 | `p027.wav` | 245.55 | 248.10 |
+| ar.word.5a494ee5 | اِيَّاكَ | 28 | `p028.wav` | 348.55 | 350.70 |
+| ar.word.eb688a38 | سُعِّرَتْ | 28 | `p028.wav` | 380.30 | 382.15 |
+| ar.word.fa9a2728 | كُوِّرَتْ | 28 | `p028.wav` | 386.25 | 387.95 |
+| ar.word.098389dd | اَلَّذِىْ | 28 | `p028.wav` | 389.10 | 391.00 |
+| ar.word.aa9f863d | نُسَبِّحُكَ | 28 | `p028.wav` | 392.20 | 394.65 |
+| ar.word.e17ecc1a | فَكَذَّبَ وَعَصٰى | 28 | `p028.wav` | 396.65 | 400.20 |
+| ar.word.ae90c29c | سَيَذَّكَّرُ | 28 | `p028.wav` | 401.95 | 404.50 |
+| ar.word.a4d48249 | لِيَدَّبَّرُ | 28 | `p028.wav` | 406.05 | 408.80 |
+| ar.word.27f18a87 | وَالصَّيْفِ | 29 | `p029.wav` | 1.00 | 2.95 |
+| ar.word.4a8de50a | وَالصُّبْحِ | 29 | `p029.wav` | 4.50 | 6.65 |
+| ar.word.88cb32b8 | وَالشَّفْعِ | 29 | `p029.wav` | 8.50 | 10.65 |
+| ar.word.ebd2aa66 | وَالتِّيْنِ | 29 | `p029.wav` | 12.35 | 14.55 |
+| ar.word.f9f5eadb | بِالصَّبْرِ | 29 | `p029.wav` | 16.65 | 18.90 |
+| ar.word.795886f3 | اِلَّاالَّذِيْنَ | 29 | `p029.wav` | 20.50 | 23.20 |
+| ar.word.46ccff94 | وَالَّيْلِ | 29 | `p029.wav` | 25.10 | 27.05 |
+| ar.word.8eb5a2b4 | مَاالطَّارِقُ | 29 | `p029.wav` | 28.80 | 31.45 |
+| ar.word.30db3b76 | بِالشَّرِّ | 29 | `p029.wav` | 33.25 | 35.35 |
+| ar.word.0f1c05df | يَعْلَمُ السِّرَّ | 29 | `p029.wav` | 36.95 | 39.95 |
+| ar.word.cef805cc | اِذْ ذَّهَبَ | 29 | `p029.wav` | 41.55 | 43.55 |
+| ar.word.e82327ea | اِذْ ظَّلَمْتُمْ | 29 | `p029.wav` | 45.35 | 47.80 |
+| ar.word.4a3a5ed3 | يَلْهَثْ ذّٰلِكَ | 29 | `p029.wav` | 49.65 | 52.70 |
+| ar.word.862d9841 | اَحَطْتُّ | 29 | `p029.wav` | 54.90 | 56.80 |
+| ar.word.e9f8b9aa | يَجْعَلْ لَّكُمْ | 29 | `p029.wav` | 59.00 | 61.50 |
+| ar.word.185a917f | مَا عَبَدْتُّمْ | 29 | `p029.wav` | 63.00 | 65.55 |
+| ar.word.278801cc | مَاوَعَدْتَّنَا | 29 | `p029.wav` | 67.25 | 70.50 |
+| ar.word.7b593e5f | نَجْعَلْ لَّهُ | 29 | `p029.wav` | 72.25 | 75.20 |
+| ar.word.9fb1b57e | نَخْلُقْكُّمْ | 29 | `p029.wav` | 77.20 | 79.75 |
+| ar.word.bffa004e | فَلَمَّا | 29 | `p029.wav` | 181.40 | 184.65 |
+| ar.word.bf4a3fc7 | ظَنَنَّا | 29 | `p029.wav` | 187.00 | 190.20 |
+| ar.word.eeecfd54 | وَالنَّجْمِ | 29 | `p029.wav` | 190.85 | 194.35 |
+| ar.word.3eed13ed | وَتَبَّتْ | 29 | `p029.wav` | 195.75 | 197.65 |
+| ar.word.5669f023 | وَاَمَّا مَنْ | 29 | `p029.wav` | 199.40 | 203.25 |
+| ar.word.630afd58 | ثُمَّ اِنَّهُمْ | 29 | `p029.wav` | 205.05 | 210.10 |
+| ar.word.a5b3300f | اِنَّ جَهَنَّمَ | 29 | `p029.wav` | 211.55 | 216.20 |
+| ar.word.caff7fc0 | مُزَّمِّلُ | 29 | `p029.wav` | 218.05 | 221.45 |
+| ar.word.eca0d6b4 | لَهَمَّتْ | 29 | `p029.wav` | 223.05 | 226.40 |
+| ar.word.792af4bd | قُلْ اِنِّيْ | 29 | `p029.wav` | 228.75 | 232.80 |
+| ar.word.264d63a5 | اَللّٰهُ | 30 | `p030.wav` | 0.85 | 2.95 |
+| ar.word.a90c91dd | اَللّٰهُ اَكْبَرُ | 30 | `p030.wav` | 4.40 | 7.75 |
+| ar.word.a79cb85a | رَسُوْلُ اللّٰهِ | 30 | `p030.wav` | 9.60 | 12.90 |
+| ar.word.91412402 | وَمَا اللّٰهُ | 30 | `p030.wav` | 14.55 | 17.30 |
+| ar.word.4b188cee | اَسْتَغْفِرُ اللّٰهَ | 30 | `p030.wav` | 19.10 | 22.80 |
+| ar.word.8b87363e | قُلْ هُوَ اللّٰهُ | 30 | `p030.wav` | 24.60 | 27.95 |
+| ar.word.b5680410 | اَعُوْذُ بِاللّٰهِ | 30 | `p030.wav` | 29.85 | 33.20 |
+| ar.word.bf4be4b4 | بِسْمِ اللّٰهِ | 30 | `p030.wav` | 35.05 | 38.05 |
+| ar.word.1029f7d4 | اَلْحَمْدُ لِلّٰهِ | 30 | `p030.wav` | 40.25 | 44.05 |
+| ar.word.fac0f138 | اِنَّا لِلّٰهِ | 30 | `p030.wav` | 45.95 | 50.00 |
+| ar.word.1639e62d | فِيْ دِيْنِ اللّٰهِ | 30 | `p030.wav` | 51.80 | 55.55 |
+| ar.word.580c01d3 | فَاِنَّ الْجَنَّةَ | 30 | `p030.wav` | 57.30 | 61.70 |
+| ar.word.aad6899c | فَمَهِّلِ الْكٰفِرِيْنَ | 30 | `p030.wav` | 63.30 | 67.70 |
+| ar.word.47546fb1 | هُمُ الْبَيِّنَةُ | 30 | `p030.wav` | 69.70 | 72.60 |
+| ar.word.46ddad96 | وَالنّٰزِعٰتِ | 30 | `p030.wav` | 74.40 | 78.75 |
+| ar.word.3ef3a3c1 | وَالنّٰشِطٰتِ | 30 | `p030.wav` | 80.75 | 84.85 |
+| ar.word.7054e400 | وَالسّٰبِحٰتِ | 30 | `p030.wav` | 87.30 | 90.55 |
+| ar.word.1368a9ac | فَالسّٰبِقٰتِ | 30 | `p030.wav` | 92.65 | 95.85 |
+| ar.word.12db765d | فَالْمُدَبِّرٰتِ | 30 | `p030.wav` | 97.35 | 100.70 |
+| ar.word.47aff4b2 | لِحُبِّ الْخَيْرِ | 30 | `p030.wav` | 101.90 | 104.90 |
+| ar.word.b91faf74 | وَالتِّيْنِ وَالزَّيْتُوْنِ | 30 | `p030.wav` | 106.60 | 110.95 |
+| ar.word.628cbd1e | وَتُحِبُّوْنَ الْمَالَ | 30 | `p030.wav` | 112.75 | 116.70 |
+| ar.verse.26b927e4 | لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ | 30 | `p030.wav` | 118.50 | 124.70 |
+| ar.verse.f602df53 | اِلَّا الَّذِيْنَ اٰمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ | 30 | `p030.wav` | 126.80 | 134.85 |
+| ar.word.549efe6b | وَكَانَ اللّٰهُ | 30 | `p030.wav` | 137.00 | 140.15 |
+| ar.word.39f90747 | وَبِنِعْمَةِ اللّٰهِ | 30 | `p030.wav` | 141.75 | 145.40 |
+| ar.word.01d238f3 | بِنَصْرِ اللّٰهِ | 30 | `p030.wav` | 147.25 | 150.55 |
+| ar.word.5767fe9e | اِنَّ اَجَلَ اللّٰهِ | 30 | `p030.wav` | 152.45 | 156.40 |
+| ar.word.982a245a | وَلَذِكْرُ اللّٰهِ | 30 | `p030.wav` | 158.35 | 161.80 |
+| ar.word.e251db91 | فَضْلُ اللّٰهِ | 30 | `p030.wav` | 163.45 | 166.10 |
+| ar.word.9f51d5e2 | بِالْخُنَّسِ الْجَوَارِ الْكُنَّسِ | 30 | `p030.wav` | 168.10 | 175.20 |
+| ar.word.a3f14029 | لَفِيْ عِلِّيِّيْنَ | 30 | `p030.wav` | 177.50 | 181.45 |
+| ar.word.e73561be | يَشْهَدُهُ الْمُقَرَّبُوْنَ | 30 | `p030.wav` | 183.00 | 187.50 |
+| ar.word.f5ab6636 | ثُمَّ شَقَقْنَا الْاَرْضَ | 30 | `p030.wav` | 189.30 | 193.55 |
+| ar.word.c4352bcb | لَا يَتَكَلَّمُوْنَ | 30 | `p030.wav` | 195.55 | 199.15 |
+| ar.verse.2e69bd61 | فَاَخَذَهُ اللّٰهُ نَكَالَ الْاٰخِرَةِ وَالْاُوْلٰى | 30 | `p030.wav` | 201.10 | 209.60 |
+| ar.word.d86ca325 | ثُمَّ السَّبِيْلَ يَسَّرَهُ | 30 | `p030.wav` | 211.50 | 216.50 |
+| ar.verse.3aaa26ae | رَبِّ السَّمٰوٰتِ وَالْاَرْضِ وَمَا بَيْنَهُمَا الرَّحْمٰنِ | 30 | `p030.wav` | 218.85 | 228.25 |
+| ar.word.02a860c3 | اَوْ يَذَّكَّرُ | 30 | `p030.wav` | 229.85 | 232.95 |
+| ar.word.188b5de7 | يَوْمَ يَقُوْمُ الرُّوْحُ | 30 | `p030.wav` | 234.50 | 238.80 |
 
-## Pages 43–44 — cut from Noorani Qaida lesson 14 (ر rules, this book's lesson 11)
+## Pages 32–35 — words and phrases, new recordings (2026-12-21)
 
-Audio from **Qamar Apps**, *Noorani Qaida – Indian Edition, Lesson 14* ("تختی نمبر ۱۴ — راء ساکنہ و
-مشددہ", heavy and light ر), used with the same permission as lesson 01 (see `../lectures/CREDITS.md`).
-Source file `docs/audio/audio-file/audio (14).mp3` (5:31); the app owner asked for these cuts on
-2026-12-19. Cut the same way as the lessons 08–13 clips above: the ElevenLabs Scribe transcript locates
-each item, and the cut starts at the first spelled syllable (the reciter's opening reading of the
-whole word is left out) and ends after his final whole-word reading. Every clip starts and ends in a pause
-at least 35 dB quieter than the speech. Only items that occur verbatim in this book were cut; the
-lecture's other words (e.g. قرآن، رؤوف، مستقر، مرة، بر، منهمر، دري، مستمر، تحرموا) are not on pages 43–49
-in that form. Times are seconds in the source file. Not yet approved by the Qari.
+Cut from `recordings/p032.wav`, `recordings/p033.wav`, `recordings/p034.wav`, `recordings/p035.wav`, supplied by the app owner on 2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
 
-| Audio ID | Item | Page | Source | Cut (s) |
-|---|---|---|---|---|
-| ar.word.5458cc15 | رُبَمَا | 43 | `audio (14).mp3`, lesson 14 | 71.64–79.47 |
-| ar.word.323d7d8d | رَبِّ ارْجِعُونِ | 44 | `audio (14).mp3`, lesson 14 | 127.90–146.93 |
-| ar.word.ab1ac3df | اَمِ ارْتَابُوا | 44 | `audio (14).mp3`, lesson 14 | 149.28–164.86 |
-| ar.word.2d76f11d | فِرْقَةٌ | 44 | `audio (14).mp3`, lesson 14 | 176.47–185.08 |
-| ar.word.bdb82a8c | مِرْصَادًا | 44 | `audio (14).mp3`, lesson 14 | 187.27–197.07 |
-| ar.word.5c5c4529 | قِرْطَاسٍ | 44 | `audio (14).mp3`, lesson 14 | 199.16–208.79 |
-| ar.word.16546b80 | اُمِرْتُ | 44 | `audio (14).mp3`, lesson 14 | 214.65–222.20 |
-| ar.word.343b9f18 | وَاصْبِرْ | 44 | `audio (14).mp3`, lesson 14 | 233.83–239.37 |
-| ar.word.41ed8515 | مِنْ شَرِّ | 44 | `audio (14).mp3`, lesson 14 | 243.26–256.12 |
+- Every item is read whole (page 32: 1.8–8 s, page 33: 1.6–3.7 s, page 34: 2.4–13.1 s, page 35: 3.7–9.4 s). The split
+  found 108 pieces for 103 items; a piece that follows another almost without a pause is part of the same item.
+  On page 32, هٰ هٖ هٗ لٰ لٖ لٗ is two groups of three with a 1 s pause, kept as one clip.
+- Order check: the hiss of س and ص falls inside exactly the items that contain them.
+
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.word.279c1d0f | مدّ طبيعي | 32 | `p032.wav` | 1.02 | 3.38 |
+| ar.word.e82ecc16 | مدّ بدل | 32 | `p032.wav` | 3.98 | 5.78 |
+| ar.word.198c5d22 | مدّ لين | 32 | `p032.wav` | 7.05 | 9.22 |
+| ar.word.c59ebfe8 | مدّ عارضي | 32 | `p032.wav` | 10.20 | 12.47 |
+| ar.word.6ee15a22 | مدّ منفصل | 32 | `p032.wav` | 13.70 | 15.85 |
+| ar.verse.52d64edd | مدّ لازم حرفي مخفّف | 32 | `p032.wav` | 17.27 | 21.57 |
+| ar.verse.a99a0469 | مدّ لازم حرفي مثقّل | 32 | `p032.wav` | 23.15 | 27.62 |
+| ar.verse.d1c07633 | مدّ لازم كلمي مخفّف | 32 | `p032.wav` | 29.35 | 33.40 |
+| ar.verse.ac59ead1 | مدّ لازم كلمي مثقّل | 32 | `p032.wav` | 34.88 | 38.95 |
+| ar.word.1809360b | مدّ متّصل | 32 | `p032.wav` | 40.52 | 42.73 |
+| ar.word.232abd06 | نُوْحِيْهَا | 32 | `p032.wav` | 45.23 | 48.40 |
+| ar.verse.7b5128f8 | هٰ هٖ هٗ لٰ لٖ لٗ | 32 | `p032.wav` | 50.50 | 58.55 |
+| ar.word.8c8823c9 | كُلَّهَا | 32 | `p032.wav` | 60.05 | 62.00 |
+| ar.word.283279ee | وَبَنٰتِ | 32 | `p032.wav` | 63.50 | 65.75 |
+| ar.word.eefca941 | يَكُوْنُوْنَ | 32 | `p032.wav` | 67.62 | 70.65 |
+| ar.word.11d8e890 | وَمَاكَانُوْ | 32 | `p032.wav` | 71.92 | 74.90 |
+| ar.word.ccf6c2a4 | وَكُتُبِهٖ | 32 | `p032.wav` | 76.72 | 79.62 |
+| ar.word.7dba4f7d | وَرَسُوْلِهٖ | 32 | `p032.wav` | 81.50 | 84.78 |
+| ar.word.61c6b39d | تِلَاوَتِهٖ | 32 | `p032.wav` | 86.38 | 89.28 |
+| ar.word.c691d23a | بِصَلَاتِكَ | 32 | `p032.wav` | 90.83 | 93.38 |
+| ar.word.9f1c9aa1 | سَبِيْلِكَ | 32 | `p032.wav` | 95.25 | 97.55 |
+| ar.word.ea339961 | خَلَقَنِيْ | 32 | `p032.wav` | 99.22 | 101.60 |
+| ar.word.0863e326 | وَبَالَ اَمْرِهَا | 32 | `p032.wav` | 103.50 | 106.95 |
+| ar.word.4310b534 | وَجَعَلَنِيْ | 32 | `p032.wav` | 108.40 | 111.08 |
+| ar.word.f9e03e72 | وَيَسْئَلُوْنَكَ | 32 | `p032.wav` | 113.00 | 116.00 |
+| ar.word.0450fb66 | ءٰ ءٖ ءٗ | 33 | `p033.wav` | 1.35 | 4.75 |
+| ar.word.4dd25372 | اُوْمِنَ | 33 | `p033.wav` | 7.58 | 9.90 |
+| ar.word.0116008a | اِيْمَانًا | 33 | `p033.wav` | 10.57 | 13.25 |
+| ar.word.2ccab4b7 | وَلَلْاٰخِرَةُ | 33 | `p033.wav` | 14.68 | 17.52 |
+| ar.word.e1e3e3aa | وَالْاُوْلٰى | 33 | `p033.wav` | 19.23 | 21.77 |
+| ar.word.6bb99166 | اُوْتُوا الْكِتٰبَ | 33 | `p033.wav` | 23.18 | 26.18 |
+| ar.word.8b546e37 | اٰيَةُ الْكُبْرٰى | 33 | `p033.wav` | 27.85 | 31.27 |
+| ar.word.771e7684 | قُرَيْشِ | 33 | `p033.wav` | 44.35 | 46.15 |
+| ar.word.e061fc6e | عَيْنَيْنِ | 33 | `p033.wav` | 52.10 | 55.10 |
+| ar.word.1edece9c | نَجْدَيْنِ | 33 | `p033.wav` | 56.35 | 59.55 |
+| ar.word.cf3fdb9c | وَاخْشَوْنِ | 33 | `p033.wav` | 61.62 | 64.67 |
+| ar.word.0d98313d | وَشَفَتَيْنِ | 33 | `p033.wav` | 67.50 | 70.38 |
+| ar.word.2313340c | مَاالْعَقَبَةُ | 33 | `p033.wav` | 71.47 | 74.03 |
+| ar.word.3b224884 | اَلْقَارِعَةُ | 33 | `p033.wav` | 75.60 | 78.22 |
+| ar.word.529ad07e | فَكُّ رَقَبَةٍ | 33 | `p033.wav` | 79.90 | 82.55 |
+| ar.word.c5f9494e | مَاالْقَارِعَةُ | 33 | `p033.wav` | 84.38 | 87.30 |
+| ar.word.8b131360 | تَوَّابًا | 33 | `p033.wav` | 88.83 | 91.25 |
+| ar.word.13fc7be5 | اَفْوَاجًا | 33 | `p033.wav` | 92.38 | 94.95 |
+| ar.word.99fabfe5 | مُسَمًّى | 33 | `p033.wav` | 96.55 | 100.28 |
+| ar.word.30b04447 | كَرِيْمًا | 33 | `p033.wav` | 101.78 | 104.25 |
+| ar.word.52cb9226 | تَقْوِيْمٍ | 34 | `p034.wav` | 1.07 | 4.85 |
+| ar.word.6edda803 | رَحِيْمِ | 34 | `p034.wav` | 6.20 | 9.90 |
+| ar.word.77babe00 | مُسْلِمِيْنَ | 34 | `p034.wav` | 17.55 | 22.48 |
+| ar.word.fe461879 | يَفْقَهُوْنَ | 34 | `p034.wav` | 24.38 | 29.20 |
+| ar.word.b31942e7 | مُرْسَلُوْنَ | 34 | `p034.wav` | 30.82 | 35.98 |
+| ar.word.aeb012d5 | حَمِيْدٌ | 34 | `p034.wav` | 37.88 | 41.77 |
+| ar.word.244641b4 | اَلْجَبَّارُ | 34 | `p034.wav` | 43.48 | 47.88 |
+| ar.word.6beae30b | خَالِدِيْنَ | 34 | `p034.wav` | 49.45 | 54.58 |
+| ar.word.261b346d | حَكِيْمٍ | 34 | `p034.wav` | 56.15 | 60.65 |
+| ar.word.1939daf8 | يُشْرِكُوْنَ | 34 | `p034.wav` | 62.50 | 68.33 |
+| ar.word.ce4e446e | خَبِيْرٌ | 34 | `p034.wav` | 69.90 | 74.75 |
+| ar.word.62d4b704 | مَآ اَغْنٰى | 34 | `p034.wav` | 75.47 | 79.30 |
+| ar.word.71653843 | قَالُوْٓا اٰمَنَّا | 34 | `p034.wav` | 80.85 | 87.08 |
+| ar.word.0e993fdf | اِنِّيْٓ اَخَافُ | 34 | `p034.wav` | 89.88 | 94.80 |
+| ar.word.0f55c24d | يٰٓاَبَتِ | 34 | `p034.wav` | 96.70 | 101.47 |
+| ar.word.f69fb722 | اِلٰٓى اَبِيْكُمْ | 34 | `p034.wav` | 103.03 | 107.90 |
+| ar.word.7bd74c7a | كَمَآ اَرْسَلْنَا | 34 | `p034.wav` | 109.42 | 114.25 |
+| ar.word.42c9bfed | اَلَّذِيْٓ اَطْعَمَهُمْ | 34 | `p034.wav` | 116.08 | 121.85 |
+| ar.word.ff334ffd | فِيْٓ اَمْرِنَا | 34 | `p034.wav` | 123.70 | 128.65 |
+| ar.word.43bf9b4b | اِلَّآ اِبْلِيْسَ | 34 | `p034.wav` | 130.12 | 136.50 |
+| ar.word.04224ec2 | وَمَآ اَمْرُنَا | 34 | `p034.wav` | 138.15 | 142.93 |
+| ar.word.b4a9e680 | فِيْٓ اٰذَانِهِمْ | 34 | `p034.wav` | 144.95 | 150.45 |
+| ar.word.ba281b13 | اِنَّمَآ اَمْرُهٗ | 34 | `p034.wav` | 152.62 | 159.18 |
+| ar.word.6a863982 | الٓمّٓرٰ | 34 | `p034.wav` | 160.22 | 169.07 |
+| ar.word.4a652c41 | الٓمّٓصٓ | 34 | `p034.wav` | 178.90 | 190.05 |
+| ar.word.9dda2ecc | كٓهٰيٰعٓصٓ | 34 | `p034.wav` | 216.95 | 230.07 |
+| ar.word.9f95f242 | حَآجَّةُ | 35 | `p035.wav` | 7.88 | 12.00 |
+| ar.word.a5630452 | دَآبَّةٍ | 35 | `p035.wav` | 14.07 | 18.15 |
+| ar.word.01f7bc80 | صَآخَّةُ | 35 | `p035.wav` | 18.70 | 22.40 |
+| ar.word.36002db0 | لَضَآلُّوْنَ | 35 | `p035.wav` | 24.43 | 29.05 |
+| ar.word.2c70881e | طَآمَّةُ | 35 | `p035.wav` | 30.45 | 34.27 |
+| ar.word.231aaa06 | اَلْحَآقَّةُ | 35 | `p035.wav` | 36.05 | 40.10 |
+| ar.word.adf83a8f | مَاالْحَآقَّةُ | 35 | `p035.wav` | 41.58 | 45.25 |
+| ar.word.9412233d | لَرَآدُّكَ | 35 | `p035.wav` | 46.90 | 51.50 |
+| ar.word.10457b98 | وَلَا تَحٰٓضُّوْنَ | 35 | `p035.wav` | 52.88 | 58.12 |
+| ar.word.49479474 | تَاْمُرُوْٓنِّيْ | 35 | `p035.wav` | 59.40 | 65.33 |
+| ar.word.107a2dcc | اَتُحَآجُّوْٓنِّيْ | 35 | `p035.wav` | 67.40 | 76.80 |
+| ar.word.ff39e78f | وَلَا الضَّآلِّيْنَ | 35 | `p035.wav` | 78.90 | 85.55 |
+
+## Pages 36–43 — words and phrases, new recordings (2026-12-21)
+
+Cut from `recordings/p036.wav`, `recordings/p037.wav`, `recordings/p038.wav`, `recordings/p039.wav`, `recordings/p040.wav`, `recordings/p041.wav`, `recordings/p042.wav`, `recordings/p043.wav`, supplied by the app owner on 2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
+
+- The split found 290 pieces for 273 items. On page 37 each of the six pair cells (e.g. بَنْ - بًا) is two pieces, one per
+  form. The other joins are a piece that follows almost without a pause, or a long line the reciter breathes in
+  (page 36 فَلَآ اُقْسِمُ طٰسٓمّٓ; page 41 lines 4, 6 and 9; page 43 line 5).
+- Order check: the hiss of س and ص falls inside the items that contain them, and on pages 37, 40 and 41 so does the
+  noise of ش.
+
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.word.3007860d | اُولٰٓئِكَ | 36 | `p036.wav` | 11.05 | 15.22 |
+| ar.word.5c95c60d | اَوْلِيَآءَ | 36 | `p036.wav` | 16.50 | 20.35 |
+| ar.word.11f0fe18 | سِيْٓئَتْ | 36 | `p036.wav` | 21.27 | 24.50 |
+| ar.word.f1a0aa52 | حَدَآئِقَ | 36 | `p036.wav` | 30.77 | 34.95 |
+| ar.word.78f14839 | مَلٰٓئِكَةُ | 36 | `p036.wav` | 36.62 | 40.90 |
+| ar.word.a77d028c | اَشِدَّآءُ | 36 | `p036.wav` | 42.45 | 47.17 |
+| ar.word.ebca2072 | شَعَآئِرِ | 36 | `p036.wav` | 48.83 | 52.42 |
+| ar.word.c05016c6 | مِنَ السَّمَآءِ | 36 | `p036.wav` | 54.08 | 58.58 |
+| ar.word.3ee9b311 | جَزَآؤُهٗ | 36 | `p036.wav` | 60.02 | 64.50 |
+| ar.word.e2021438 | شُهَدَآءُ | 36 | `p036.wav` | 65.95 | 69.80 |
+| ar.word.c6a6c576 | اِسْرَآئِيْلَ | 36 | `p036.wav` | 71.38 | 75.95 |
+| ar.word.e1e7ea97 | مَاشَآءَ | 36 | `p036.wav` | 77.95 | 82.72 |
+| ar.word.7df4e53c | يُرَآءُوْنَ | 36 | `p036.wav` | 84.38 | 91.40 |
+| ar.word.828b6f36 | وَلَا تَجْهَرْ بِصَلَاتِكَ | 36 | `p036.wav` | 93.15 | 97.92 |
+| ar.word.52676be8 | وَرُهْبَانَهُمْ | 36 | `p036.wav` | 99.72 | 102.65 |
+| ar.verse.da3872bb | اِنَّكَ لَا تُخْلِفُ الْمِيْعَادِ | 36 | `p036.wav` | 104.12 | 111.50 |
+| ar.verse.3de8e9c9 | وَوَجَدُوْا مَا عَمِلُوْا حَاضِرًا | 36 | `p036.wav` | 113.55 | 119.47 |
+| ar.verse.768a6016 | وَلَا يَظْلِمُ رَبُّكَ اَحَدًا | 36 | `p036.wav` | 121.30 | 127.15 |
+| ar.word.c0349187 | فَاَمَّا | 36 | `p036.wav` | 128.88 | 132.80 |
+| ar.word.7590aa4d | ذٰلِكَ الْكِتٰبُ | 36 | `p036.wav` | 134.35 | 137.95 |
+| ar.verse.57ec886c | وَاِذْ قُلْنَا لِلْمَلٰٓئِكَةِ اسْجُدُوْا | 36 | `p036.wav` | 140.18 | 147.93 |
+| ar.word.d346c38f | لِاٰدَمَ فَسَجَدُوْآ | 36 | `p036.wav` | 149.53 | 155.75 |
+| ar.word.102efabb | وَالْقُرْاٰنِ الْمَجِيْدِ | 36 | `p036.wav` | 157.90 | 164.07 |
+| ar.word.3939f060 | وَالصّٰٓفّٰتِ | 36 | `p036.wav` | 166.47 | 171.30 |
+| ar.word.70967f7a | نٓ وَالْقَلَمِ | 36 | `p036.wav` | 172.95 | 178.25 |
+| ar.word.ae5e2102 | اُنْزِلَ وَمَا يَسْطُرُوْنَ | 36 | `p036.wav` | 180.32 | 188.62 |
+| ar.word.b78e7331 | فَلَآ اُقْسِمُ طٰسٓمّٓ | 36 | `p036.wav` | 190.70 | 203.05 |
+| ar.word.703ec297 | وَرَآءَ ذٰلِكَ | 36 | `p036.wav` | 205.57 | 209.65 |
+| ar.verse.83aad9b5 | فَبِاَيِّ اٰلَآءِ رَبِّكُمَا تُكَذِّبٰنِ | 36 | `p036.wav` | 211.28 | 221.80 |
+| ar.word.f276f047 | اَيُّهَا الضَّآلُّوْنَ | 36 | `p036.wav` | 223.35 | 229.45 |
+| ar.word.4c26d0b5 | فَاُولٰٓئِكَ هُمُ الْعٰدُوْنَ | 36 | `p036.wav` | 231.10 | 237.35 |
+| ar.word.f483c4cc | نَجْعَلْ لَّهٗ عَيْنَيْنِ | 36 | `p036.wav` | 239.15 | 245.80 |
+| ar.word.b292801c | بَنْ - بًا | 37 | `p037.wav` | 1.05 | 6.72 |
+| ar.word.4cec181e | بِنْ - بٍ | 37 | `p037.wav` | 7.45 | 12.78 |
+| ar.word.80793832 | بُنْ - بٌ | 37 | `p037.wav` | 13.60 | 19.27 |
+| ar.word.50247720 | جَنْ - جًا | 37 | `p037.wav` | 19.98 | 26.65 |
+| ar.word.26693ef7 | جِنْ - جٍ | 37 | `p037.wav` | 27.43 | 34.02 |
+| ar.word.a5f85763 | جُنْ - جٌ | 37 | `p037.wav` | 34.90 | 41.23 |
+| ar.word.32fe44c2 | طَيْرًا | 37 | `p037.wav` | 333.65 | 335.30 |
+| ar.word.5ec62a6c | شَرَابًا | 37 | `p037.wav` | 341.62 | 343.82 |
+| ar.word.8552a61d | حَاسِدٍ | 37 | `p037.wav` | 345.25 | 347.60 |
+| ar.word.e7dd9df7 | حَافِظٌ | 37 | `p037.wav` | 348.77 | 351.18 |
+| ar.word.32bd59c2 | مَالًا | 37 | `p037.wav` | 352.30 | 354.52 |
+| ar.word.5619b86b | دَافِقٍ | 37 | `p037.wav` | 355.48 | 357.88 |
+| ar.word.b81dfaed | سُبَاتًا | 37 | `p037.wav` | 362.68 | 365.30 |
+| ar.word.c117e46b | شَاهِدٍ | 37 | `p037.wav` | 366.27 | 368.60 |
+| ar.word.c7d667d3 | مَهْدًا | 37 | `p037.wav` | 372.80 | 374.90 |
+| ar.word.4f6cdcb5 | مُطَاعٍ | 37 | `p037.wav` | 375.95 | 378.18 |
+| ar.word.59f2fdcf | شُهُودٌ | 37 | `p037.wav` | 379.15 | 381.32 |
+| ar.word.9a701985 | وِفَاقًا | 37 | `p037.wav` | 382.43 | 384.68 |
+| ar.word.f1f7935b | مُحِيطٌ | 37 | `p037.wav` | 388.38 | 390.50 |
+| ar.word.c97ef789 | عَطَآءً | 37 | `p037.wav` | 391.40 | 394.80 |
+| ar.word.b9e3b3a1 | غُثَآءً | 37 | `p037.wav` | 396.05 | 399.12 |
+| ar.word.4d8b5611 | قُعُودٌ | 37 | `p037.wav` | 403.40 | 405.38 |
+| ar.word.c4cde6f7 | قَيِّمَةٌ | 37 | `p037.wav` | 407.25 | 409.35 |
+| ar.word.d934d126 | عَشِيَّةً | 37 | `p037.wav` | 410.32 | 412.57 |
+| ar.word.560fdaa0 | تَوَّابًا ثَجَّاجًا | 37 | `p037.wav` | 413.98 | 418.98 |
+| ar.word.b42a35e5 | غَسَّاقًا | 37 | `p037.wav` | 420.27 | 422.90 |
+| ar.word.754ae760 | فَعَّالٌ | 37 | `p037.wav` | 423.98 | 426.32 |
+| ar.word.76de0f2d | اٰنِيَةٍ | 37 | `p037.wav` | 427.45 | 429.82 |
+| ar.word.f1fc1f60 | كِذّٰبًا | 37 | `p037.wav` | 431.12 | 433.45 |
+| ar.word.e3f6c131 | وَهَّاجًا | 37 | `p037.wav` | 434.98 | 437.65 |
+| ar.word.fa98b452 | مُسَنَّدَةٍ | 37 | `p037.wav` | 438.80 | 442.60 |
+| ar.word.f5ae66ba | مُكَرَّمَةٍ | 37 | `p037.wav` | 443.70 | 446.23 |
+| ar.word.4462ba3a | مُطَهَّرَةٍ | 37 | `p037.wav` | 447.32 | 449.90 |
+| ar.word.2058ca6d | مَوْضُوعَةٌ | 37 | `p037.wav` | 450.93 | 453.75 |
+| ar.word.cb96c555 | مِنْۢ بَعْدِ | 38 | `p038.wav` | 0.41 | 3.10 |
+| ar.word.6e7b7313 | خَبِيرًۢا بَصِيرًا | 38 | `p038.wav` | 4.12 | 8.57 |
+| ar.word.b90d0e29 | حَدِيثٍۢ بَعْدَهٗ | 38 | `p038.wav` | 9.75 | 14.12 |
+| ar.word.32b6277c | ضَلٰلٍۢ بَعِيدٍ | 38 | `p038.wav` | 15.18 | 20.85 |
+| ar.word.696c57c2 | لَيُنْۢبَذَنَّ | 38 | `p038.wav` | 22.45 | 26.80 |
+| ar.word.eef2566d | اِذِ انْۢبَعَثَ | 38 | `p038.wav` | 28.32 | 31.75 |
+| ar.word.8bbd8683 | بِذَنْۢبِهِمْ | 38 | `p038.wav` | 33.40 | 36.45 |
+| ar.word.64e8e0db | سَمِيعًۢا بَصِيرًا | 38 | `p038.wav` | 37.75 | 42.27 |
+| ar.word.e54ea165 | رَجْعٌۢ بَعِيدٌ | 38 | `p038.wav` | 44.02 | 48.42 |
+| ar.word.901383ea | مَكَانٍۢ بَعِيدٍ | 38 | `p038.wav` | 49.75 | 53.98 |
+| ar.word.dddc4628 | مِنْۢ بَاْسٍ | 38 | `p038.wav` | 55.00 | 57.90 |
+| ar.word.7b2bdc1c | وَاقِعٌۢ بِهِمْ | 38 | `p038.wav` | 59.20 | 62.90 |
+| ar.word.b80b677d | حَبْلٌ مِّنْ مَّسَدٍ | 38 | `p038.wav` | 64.53 | 69.38 |
+| ar.word.ac9b028a | لَهَبٍ وَّتَبَّ | 38 | `p038.wav` | 70.47 | 74.20 |
+| ar.word.13a1f2d0 | مَنْ يَّشَآءُ | 38 | `p038.wav` | 75.72 | 79.97 |
+| ar.word.059adb81 | فَمَنْ يَّنْكُثْ | 38 | `p038.wav` | 81.25 | 85.10 |
+| ar.word.2e5d67a5 | سَنَةً يَّتِيهُونَ | 38 | `p038.wav` | 86.30 | 92.28 |
+| ar.word.b2de6d67 | جَنّٰتٍ وَّعُيُونٍ | 38 | `p038.wav` | 94.58 | 101.40 |
+| ar.word.d93c4c5a | اِلٰى شَيْءٍ نُّكُرٍ | 38 | `p038.wav` | 102.97 | 107.17 |
+| ar.word.3020908f | مَنْ يَّفْعَلْ | 38 | `p038.wav` | 108.50 | 111.72 |
+| ar.word.47be1252 | صِرَاطًا مُّسْتَقِيمًا | 38 | `p038.wav` | 113.10 | 118.28 |
+| ar.word.daec31da | قَوْمٌ يَّعْلَمُونَ | 38 | `p038.wav` | 119.50 | 123.72 |
+| ar.word.bcd1653b | مِنْ نِّعْمَةٍ | 38 | `p038.wav` | 124.60 | 127.90 |
+| ar.word.680581a3 | نُورًا نَّهْدِي | 38 | `p038.wav` | 129.10 | 134.22 |
+| ar.word.effccb65 | قِنْوَانٌ | 39 | `p039.wav` | 0.72 | 3.10 |
+| ar.word.e5fb186e | صِنْوَانٌ | 39 | `p039.wav` | 3.70 | 6.38 |
+| ar.word.ba83ff74 | بُنْيَانٌ | 39 | `p039.wav` | 7.30 | 9.88 |
+| ar.word.3f8d6842 | دُنْيَا | 39 | `p039.wav` | 10.65 | 12.65 |
+| ar.word.e9665c2c | مِنْ رَّبِّكَ | 39 | `p039.wav` | 14.18 | 16.40 |
+| ar.word.22d14937 | غَفُورًا رَّحِيمًا | 39 | `p039.wav` | 17.50 | 21.10 |
+| ar.word.a194f880 | رَحْمَةٌ لِّلْعٰلَمِينَ | 39 | `p039.wav` | 22.43 | 27.05 |
+| ar.word.330bc9f1 | اِنْ لَّكُمْ | 39 | `p039.wav` | 28.50 | 30.30 |
+| ar.word.23fba7da | رِزْقًا لَّكُمْ | 39 | `p039.wav` | 31.45 | 34.12 |
+| ar.word.822196a8 | يَكُنْ لَّهٗ | 39 | `p039.wav` | 35.77 | 38.33 |
+| ar.word.9069b814 | عَزِيزٌ رَّحِيمٌ | 39 | `p039.wav` | 39.65 | 44.15 |
+| ar.word.c2fcc07e | مِنْ رَّحْمَةٍ | 39 | `p039.wav` | 45.35 | 47.92 |
+| ar.word.b83e7a1d | وَانْحَرْ | 39 | `p039.wav` | 52.00 | 53.65 |
+| ar.word.250a4333 | مِنْ غَيْرِ | 39 | `p039.wav` | 54.75 | 56.83 |
+| ar.word.0122df8e | مِنْ خَوْفٍ | 39 | `p039.wav` | 57.98 | 60.25 |
+| ar.word.efe03f98 | فَلَا تَنْهَرْ | 39 | `p039.wav` | 61.25 | 63.85 |
+| ar.word.29ac56bf | اَجْرٌ غَيْرُ | 39 | `p039.wav` | 64.88 | 67.55 |
+| ar.word.0d729d17 | مِنْ اَجْلِ | 39 | `p039.wav` | 68.80 | 70.90 |
+| ar.word.e105f09e | يَنْعِقُ | 39 | `p039.wav` | 72.05 | 73.80 |
+| ar.word.35cbe94f | عَلِيمٌ خَبِيرٌ | 39 | `p039.wav` | 74.65 | 78.17 |
+| ar.word.f77dbab1 | شَيْءٍ عِلْمًا | 39 | `p039.wav` | 79.08 | 82.08 |
+| ar.word.49d8b770 | مَآءً غَدَقًا | 39 | `p039.wav` | 82.78 | 86.38 |
+| ar.word.8fc74be4 | عَزِيزٌ حَكِيمٌ | 39 | `p039.wav` | 87.53 | 91.25 |
+| ar.word.3c0e044e | عَلِيًّا حَكِيمًا | 39 | `p039.wav` | 92.47 | 96.08 |
+| ar.word.03034809 | وَجَنّٰتٍ اَلْفَافًا | 39 | `p039.wav` | 97.30 | 102.70 |
+| ar.word.992a14c0 | لَطِيفًا خَبِيرًا | 39 | `p039.wav` | 103.80 | 107.50 |
+| ar.word.aad3ab0e | وَلِيٌّ حَمِيمٌ | 39 | `p039.wav` | 108.33 | 113.28 |
+| ar.word.8b5e919f | اٰمَنْتُ | 40 | `p040.wav` | 0.55 | 3.85 |
+| ar.word.21de11ad | عِنْدَكَ | 40 | `p040.wav` | 8.75 | 11.30 |
+| ar.word.e0a276e5 | اُنْثٰى | 40 | `p040.wav` | 12.12 | 15.18 |
+| ar.word.0428c54f | نَارًا ذَاتَ | 40 | `p040.wav` | 16.18 | 19.85 |
+| ar.word.3d19f183 | اُنْزِلَ | 40 | `p040.wav` | 20.95 | 23.98 |
+| ar.word.07704375 | مِنْ سِجِّيلٍ | 40 | `p040.wav` | 25.20 | 29.07 |
+| ar.word.ea5628dd | صَفًّا صَفًّا | 40 | `p040.wav` | 30.15 | 34.95 |
+| ar.word.5420c7d6 | يَنْطِقُ | 40 | `p040.wav` | 36.25 | 39.50 |
+| ar.word.42652931 | عَنْ طَبَقٍ | 40 | `p040.wav` | 40.77 | 44.15 |
+| ar.word.fbcc50f2 | نَفْسٌ شَيْئًا | 40 | `p040.wav` | 45.33 | 49.58 |
+| ar.word.184c3895 | نُوحٌ سَاَلَهُمْ | 40 | `p040.wav` | 52.20 | 56.92 |
+| ar.word.a7de10c3 | فَمَنْ كَانَ | 40 | `p040.wav` | 58.20 | 61.73 |
+| ar.word.eabaec87 | يَنْظُرُونَ | 40 | `p040.wav` | 63.00 | 66.30 |
+| ar.word.d4442b9d | رَسُولٍ كَرِيمٍ | 40 | `p040.wav` | 67.28 | 71.58 |
+| ar.word.2301946a | مَلَكٌ كَرِيمٌ | 40 | `p040.wav` | 72.72 | 78.03 |
+| ar.word.4a14157b | مُنْفَكِّينَ | 40 | `p040.wav` | 79.60 | 83.22 |
+| ar.word.660f0f37 | غَمْرَةٍ سَاهُونَ | 40 | `p040.wav` | 85.97 | 91.55 |
+| ar.word.207c168f | عَنْ صَلَاتِهِمْ | 40 | `p040.wav` | 92.95 | 96.65 |
+| ar.word.a80e915b | فَصَبْرٌ جَمِيلٌ | 40 | `p040.wav` | 97.97 | 103.72 |
+| ar.word.f1be01da | قِسْمَةٌ ضِيزٰى | 40 | `p040.wav` | 105.30 | 109.33 |
+| ar.word.17cb68fa | جَنّٰتٍ تَجْرِي | 40 | `p040.wav` | 110.25 | 115.97 |
+| ar.word.f60e21d5 | قَوْمٌ ظَلَمُوا | 40 | `p040.wav` | 117.10 | 120.60 |
+| ar.word.96722a9f | مَكَانٍ قَرِيبٍ | 40 | `p040.wav` | 121.20 | 126.58 |
+| ar.word.c71a0c2c | عَذَابًا قَرِيبًا | 40 | `p040.wav` | 127.62 | 132.22 |
+| ar.word.01dbcf25 | سَمٰوٰتٍ طِبَاقًا | 40 | `p040.wav` | 133.55 | 138.68 |
+| ar.word.50c269c8 | عَشَرَةٌ كَامِلَةٌ | 40 | `p040.wav` | 140.28 | 145.18 |
+| ar.verse.3af2eb7f | مِنْۢ بَيْنِ الصُّلْبِ وَالتَّرَآئِبِ | 41 | `p041.wav` | 0.46 | 7.40 |
+| ar.verse.cb3162b5 | جَزَآءًۢ بِمَا كَانُوا يَكْسِبُونَ | 41 | `p041.wav` | 8.18 | 16.27 |
+| ar.verse.dc798e34 | اِنَّهٗ عَلِيمٌۢ بِذَاتِ الصُّدُورِ | 41 | `p041.wav` | 17.55 | 25.82 |
+| ar.verse.d7542f7a | يَغْفِرُ لِمَنْ يَّشَآءُ وَيُعَذِّبُ مَنْ يَّشَآءُ | 41 | `p041.wav` | 27.25 | 41.67 |
+| ar.verse.b3721e6b | نُورًا نَّهْدِي بِهٖ مَنْ نَّشَآءُ | 41 | `p041.wav` | 42.65 | 51.50 |
+| ar.verse.6c9eadf6 | وَقَالَ نُوحٌ رَّبِّ لَا تَذَرْ عَلَى الْاَرْضِ مَثَلًا لِّبَنِيٓ اِسْرَآءِيلَ | 41 | `p041.wav` | 52.80 | 69.17 |
+| ar.verse.72df283b | وَاَرْسَلَ عَلَيْهِمْ طَيْرًا اَبَابِيلَ | 41 | `p041.wav` | 70.55 | 77.40 |
+| ar.verse.e21418a7 | ذٰلِكَ لِمَنْ خَشِيَ رَبَّهٗ | 41 | `p041.wav` | 78.65 | 84.28 |
+| ar.verse.256bda21 | قَدْ اَفْلَحَ مَنْ زَكّٰهَا عَذَابًا شَدِيدًا | 41 | `p041.wav` | 85.62 | 97.75 |
+| ar.word.71fb56fc | مِنْ وَّرَآئِهٖ | 41 | `p041.wav` | 98.88 | 105.42 |
+| ar.word.bafabbd8 | تِلْكَ عَشَرَةٌ كَامِلَةٌ | 41 | `p041.wav` | 106.30 | 111.83 |
+| ar.word.7e934941 | تَرْمِيهِمْ بِحِجَارَةٍ | 42 | `p042.wav` | 0.82 | 5.53 |
+| ar.word.569cf93a | عَلَيْهِمْ بِمُصَيْطِرٍ | 42 | `p042.wav` | 6.85 | 11.35 |
+| ar.word.7820a51c | لَهُمْ بِالْخَيْرِ | 42 | `p042.wav` | 12.68 | 16.25 |
+| ar.word.3ebac935 | رَبَّهُمْ بِالْغَيْبِ | 42 | `p042.wav` | 17.35 | 22.00 |
+| ar.word.b60c2d50 | وَمَا هُمْ بِمُؤْمِنِينَ | 42 | `p042.wav` | 23.25 | 28.15 |
+| ar.word.368b6532 | يَعْتَصِمْ بِاللّٰهِ | 42 | `p042.wav` | 29.55 | 33.90 |
+| ar.word.a88261af | لَهُمْ مَّا يَشَآءُ | 42 | `p042.wav` | 34.83 | 41.55 |
+| ar.word.52211ea4 | وَاٰمَنَهُمْ مِّنْ خَوْفٍ | 42 | `p042.wav` | 43.55 | 49.75 |
+| ar.word.6d711fd7 | عَلَيْهِمْ مُّؤْصَدَةٌ | 42 | `p042.wav` | 51.60 | 56.55 |
+| ar.word.24297a37 | عَلَيْهِمْ مَّطَرًا | 42 | `p042.wav` | 57.80 | 62.27 |
+| ar.word.930bc9aa | اِلَيْكُمْ مُّرْسَلُونَ | 42 | `p042.wav` | 63.73 | 68.53 |
+| ar.word.401ae7be | وَهُمْ مُّهْتَدُونَ | 42 | `p042.wav` | 69.75 | 74.42 |
+| ar.word.8005efb2 | اَلَمْ تَرَ كَيْفَ | 43 | `p043.wav` | 0.72 | 3.70 |
+| ar.word.3b582ab9 | اَلَمْ يَجْعَلْ | 43 | `p043.wav` | 4.78 | 7.12 |
+| ar.word.b8a95975 | وَلَمْ يُولَدْ | 43 | `p043.wav` | 8.75 | 11.22 |
+| ar.word.c019a3df | وَبِحَمْدِكَ | 43 | `p043.wav` | 12.75 | 15.03 |
+| ar.verse.4266e0d5 | اَللّٰهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ | 43 | `p043.wav` | 16.82 | 28.68 |
+| ar.word.9f9e0232 | رَحِيمٌ | 43 | `p043.wav` | 29.88 | 32.02 |
+| ar.word.71231425 | رَبَّنَا | 43 | `p043.wav` | 32.85 | 34.88 |
+| ar.word.e0b86585 | رُزِقُوا | 43 | `p043.wav` | 35.48 | 37.42 |
+| ar.word.5458cc15 | رُبَمَا | 43 | `p043.wav` | 38.42 | 40.20 |
+| ar.word.f1e2ff6d | رَسُولٌ | 43 | `p043.wav` | 41.75 | 43.92 |
+| ar.word.b89a227d | حُشِرَتْ | 43 | `p043.wav` | 44.75 | 46.23 |
+| ar.word.d2dfdc15 | اَلرَّحْمٰنُ | 43 | `p043.wav` | 47.45 | 50.00 |
+
+## Pages 44–50 — words, phrases and verses, new recordings (2026-12-21)
+
+Cut from `recordings/p044.wav`, `recordings/p045.wav`, `recordings/p046.wav`, `recordings/p047.wav`, `recordings/p048.wav`, `recordings/p049.wav`, `recordings/p050.wav`, supplied by the app owner on 2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
+
+- The split found 141 pieces for 127 items. The joins are pieces that follow almost without a pause, or a long line the
+  reciter breathes in (page 49 lines 18 and 19, page 50 lines 1 and 2).
+- Page 50: the book breaks the opening dua between وَتَبَارَكَ and اسْمُكَ, but the reciter joins the two words. The first
+  clip ends and the second starts at the boundary between them (10.35 s, where the س begins), so neither clip holds a
+  word of the other line.
+- Each take opens with a soft click (about 0.25–0.6 s). The first clips of pages 45, 49 and 50 start after it, and so do
+  the first clips of pages 22, 27, 38, 40 and 41, re-cut the same day. On pages 8 and 13 the voice starts during the
+  click, so it is still in those two clips.
+- Order check: the noise of س ص ش falls inside the items that contain them.
+
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.word.5b6ceb44 | يَرْحَمُ | 44 | `p044.wav` | 1.05 | 2.80 |
+| ar.word.22b9a86a | تُرْحَمُ | 44 | `p044.wav` | 4.22 | 5.83 |
+| ar.word.b0aff327 | تَرْمِيهِمْ | 44 | `p044.wav` | 7.03 | 9.65 |
+| ar.word.e368425b | تُرْجَعُونَ | 44 | `p044.wav` | 10.65 | 12.95 |
+| ar.word.90b35292 | مَنِ ارْتَضٰى | 44 | `p044.wav` | 14.07 | 16.48 |
+| ar.word.b1af0475 | اِنِ ارْتَبْتُمْ | 44 | `p044.wav` | 18.50 | 20.90 |
+| ar.word.323d7d8d | رَبِّ ارْجِعُونِ | 44 | `p044.wav` | 22.38 | 26.82 |
+| ar.word.ab1ac3df | اَمِ ارْتَابُوا | 44 | `p044.wav` | 28.10 | 30.57 |
+| ar.word.5c5c4529 | قِرْطَاسٍ | 44 | `p044.wav` | 31.48 | 33.80 |
+| ar.word.2d76f11d | فِرْقَةٌ | 44 | `p044.wav` | 34.52 | 36.58 |
+| ar.word.bdb82a8c | مِرْصَادًا | 44 | `p044.wav` | 37.65 | 40.33 |
+| ar.word.3abcacb6 | لَيْلَةِ الْقَدْرِ | 44 | `p044.wav` | 41.42 | 44.60 |
+| ar.word.0a124c39 | لَفِي خُسْرٍ | 44 | `p044.wav` | 47.50 | 49.73 |
+| ar.word.d02eda7a | وَالْفَجْرِ | 44 | `p044.wav` | 51.20 | 52.90 |
+| ar.word.860bc623 | وَالْعَصْرِ | 44 | `p044.wav` | 54.02 | 55.88 |
+| ar.word.9c93a48c | رِجَالٌ | 44 | `p044.wav` | 57.02 | 59.12 |
+| ar.word.c05fa9d3 | رِزْقًا | 44 | `p044.wav` | 59.75 | 61.62 |
+| ar.word.41ed8515 | مِنْ شَرِّ | 44 | `p044.wav` | 62.38 | 65.05 |
+| ar.word.9ea85629 | اَمْرِنَا | 44 | `p044.wav` | 66.45 | 68.30 |
+| ar.word.f342bd48 | جَارِيَةٌ | 44 | `p044.wav` | 69.25 | 71.78 |
+| ar.word.22770144 | فِرْعَوْنَ | 44 | `p044.wav` | 72.65 | 74.50 |
+| ar.word.8ac3bfeb | مِرْفَقًا | 44 | `p044.wav` | 75.80 | 77.83 |
+| ar.word.16546b80 | اُمِرْتُ | 44 | `p044.wav` | 78.78 | 80.38 |
+| ar.word.343b9f18 | وَاصْبِرْ | 44 | `p044.wav` | 81.25 | 82.83 |
+| ar.word.724ecbca | بَصِيرٌ | 45 | `p045.wav` | 3.52 | 6.15 |
+| ar.word.974032d1 | قَدِيرٌ | 45 | `p045.wav` | 7.28 | 9.80 |
+| ar.word.1cd9f31d | خَبِيرٌ | 45 | `p045.wav` | 11.38 | 14.28 |
+| ar.verse.0c2c31bf | بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ | 45 | `p045.wav` | 24.73 | 31.82 |
+| ar.word.50039dc0 | رَبِّ زِدْنِي عِلْمًا | 45 | `p045.wav` | 33.65 | 37.15 |
+| ar.verse.17e70f8b | اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِينَ | 45 | `p045.wav` | 39.00 | 44.83 |
+| ar.verse.29502307 | عَنْهُ مَالُهٗ وَمَا كَسَبَ | 45 | `p045.wav` | 45.98 | 50.77 |
+| ar.word.97041ddc | مِنْ حَبْلِ الْوَرِيدِ | 45 | `p045.wav` | 52.10 | 55.67 |
+| ar.word.dfdfd115 | اَجْرٌ غَيْرُ مَمْنُونٍ | 45 | `p045.wav` | 56.92 | 61.30 |
+| ar.verse.35bc0946 | يَوْمَئِذٍ يَّصْدُرُ النَّاسُ اَشْتَاتًا | 45 | `p045.wav` | 62.90 | 70.72 |
+| ar.word.de141baf | فَاَنْذَرْتُكُمْ نَارًا تَلَظّٰى | 45 | `p045.wav` | 72.50 | 79.92 |
+| ar.word.8fd54e5f | وَهُوَ الْغَفُورُ الْوَدُودُ | 45 | `p045.wav` | 81.20 | 86.38 |
+| ar.word.da20d17d | فَصَلِّ لِرَبِّكَ وَانْحَرْ | 46 | `p046.wav` | 0.68 | 5.40 |
+| ar.word.fceb6d14 | وَقَالَتْ طَّآئِفَةٌ | 46 | `p046.wav` | 6.10 | 11.12 |
+| ar.verse.67cb1063 | مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ | 46 | `p046.wav` | 12.12 | 19.75 |
+| ar.word.350eb564 | النَّجْمُ الثَّاقِبُ | 46 | `p046.wav` | 21.10 | 25.43 |
+| ar.verse.2b58bf4a | اَنْ لَّنْ يَّقْدِرَ عَلَيْهِ اَحَدٌ | 46 | `p046.wav` | 27.40 | 32.95 |
+| ar.verse.a4060722 | وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ | 46 | `p046.wav` | 34.42 | 40.05 |
+| ar.word.3c79d611 | مِنْ مَّنِيٍّ يُّمْنٰى | 46 | `p046.wav` | 41.27 | 46.45 |
+| ar.verse.5ef44258 | اِنَّمَآ اَمْرُهٗٓ اِذَآ اَرَادَ شَيْئًا | 46 | `p046.wav` | 48.17 | 59.15 |
+| ar.word.bb23542d | فَمَا رَبِحَتْ تِّجَارَتُهُمْ | 46 | `p046.wav` | 60.70 | 65.75 |
+| ar.verse.3db4ff0f | قَالُوْآ اِنَّآ اُرْسِلْنَآ اِلٰى | 46 | `p046.wav` | 67.12 | 76.10 |
+| ar.word.fbaf532e | اِذَا زُلْزِلَتِ الْاَرْضُ | 46 | `p046.wav` | 77.58 | 81.67 |
+| ar.verse.fb104bc4 | وَلَقَدْ يَسَّرْنَا الْقُرْاٰنَ لِلذِّكْرِ فَهَلْ مِنْ مُّدَّكِرٍ | 46 | `p046.wav` | 82.90 | 93.20 |
+| ar.verse.dfe0d432 | الرَّحْمٰنُ عَلَى الْعَرْشِ اسْتَوٰى | 46 | `p046.wav` | 94.92 | 100.55 |
+| ar.verse.bf30001c | وَمَا تِلْكَ بِيَمِيْنِكَ يٰمُوْسٰى | 46 | `p046.wav` | 101.88 | 108.42 |
+| ar.word.0bce7ca9 | وَفِرْعَوْنَ ذِي الْاَوْتَادِ | 46 | `p046.wav` | 109.60 | 114.10 |
+| ar.verse.e89a11d4 | سَلٰمٌ قَوْلًا مِّنْ رَّبٍّ رَّحِيْمٍ | 47 | `p047.wav` | 0.80 | 7.05 |
+| ar.word.48792267 | وَنَخِيْلٌ صِنْوَانٌ | 47 | `p047.wav` | 7.95 | 12.45 |
+| ar.word.2ab28bb1 | مِنْ مَّآءٍ صَدِيْدٍ | 47 | `p047.wav` | 13.68 | 19.38 |
+| ar.word.bffd3efd | ذُرِّيَّةً ضِعٰفًا | 47 | `p047.wav` | 20.30 | 24.60 |
+| ar.word.f49deba4 | قُوَّةٍ ضَعْفًا | 47 | `p047.wav` | 25.93 | 29.40 |
+| ar.verse.b107a8af | تِلْكَ اِذًا قِسْمَةٌ ضِيْزًا | 47 | `p047.wav` | 30.82 | 36.23 |
+| ar.word.d94276dd | صَعِيْدًا طَيِّبًا | 47 | `p047.wav` | 37.55 | 42.35 |
+| ar.word.beaec85b | خَالِدًا فِيْهَا | 47 | `p047.wav` | 43.73 | 47.75 |
+| ar.word.6b598415 | وَمَا يَنْطِقُ | 47 | `p047.wav` | 49.27 | 52.67 |
+| ar.word.2dd49e6f | قَوْمٌ طَاغُوْنَ | 47 | `p047.wav` | 53.83 | 57.33 |
+| ar.word.479d188a | فَاكِهَةٍ زَوْجُهَا | 47 | `p047.wav` | 58.30 | 62.70 |
+| ar.word.fe03512f | رُكَّعًا سُجَّدًا | 47 | `p047.wav` | 64.03 | 68.85 |
+| ar.word.262b5d2c | يَبْتَغُوْنَ فَضْلًا | 47 | `p047.wav` | 70.03 | 73.75 |
+| ar.word.b1e93f41 | سَنَةً يَّتِيْهُوْنَ | 47 | `p047.wav` | 74.72 | 78.88 |
+| ar.word.d625c14c | صِرَاطًا مُّسْتَقِيْمًا | 47 | `p047.wav` | 79.95 | 85.10 |
+| ar.word.f50a8015 | مَلْجَاً يَّوْمَئِذٍ | 47 | `p047.wav` | 87.00 | 91.28 |
+| ar.word.30de9c07 | مِنْ وَّرَآئِهِمْ | 47 | `p047.wav` | 92.78 | 96.90 |
+| ar.word.fcc611de | مَغْفِرَةً وَّاَجْرًا | 47 | `p047.wav` | 98.50 | 102.78 |
+| ar.verse.22f0e863 | اَمْ لَهُمْ سُلَّمٌ يَّسْتَمِعُوْنَ | 47 | `p047.wav` | 104.05 | 109.67 |
+| ar.word.79953f13 | مِنْ وَّلِيٍّ | 47 | `p047.wav` | 110.95 | 113.88 |
+| ar.word.247608cb | مِنْ مِّثْلِهٖ | 47 | `p047.wav` | 114.92 | 118.40 |
+| ar.word.62a62a67 | جَنّٰتٍ وَّعُيُوْنٍ | 47 | `p047.wav` | 119.22 | 124.30 |
+| ar.verse.2a441bbc | هٰذَا نَذِيْرٌ مِّنَ النُّذُرِ الْاُوْلٰى | 47 | `p047.wav` | 125.65 | 132.55 |
+| ar.word.f27ef163 | رَحِيْمٌ وَّدُوْدٌ | 47 | `p047.wav` | 133.65 | 138.47 |
+| ar.word.ac86ec35 | نُوْرًا نَّهْدِيْ بِهٖ | 47 | `p047.wav` | 139.30 | 143.75 |
+| ar.word.9fddc5f8 | شَاعِرٌ نَّتَرَبَّصُ | 47 | `p047.wav` | 144.72 | 149.20 |
+| ar.word.02957e8e | فَمَنْ نَّكَثَ | 47 | `p047.wav` | 149.97 | 152.93 |
+| ar.word.126fd935 | كَثِيْرًا تَاْخُذُوْنَهَا | 47 | `p047.wav` | 154.95 | 160.62 |
+| ar.verse.8502c075 | مِنْ بَيْنِ الصُّلْبِ وَالتَّرَآئِبِ | 48 | `p048.wav` | 0.97 | 7.30 |
+| ar.word.f1818016 | فَعَّالٌ لِّمَا يُرِيْدُ | 48 | `p048.wav` | 8.35 | 12.15 |
+| ar.verse.55ae9865 | وَلَا تُخَاطِبْنِيْ فِي الَّذِيْنَ ظَلَمُوْا | 48 | `p048.wav` | 13.32 | 19.35 |
+| ar.word.ac64068b | رَبِّ مُوْسٰى وَهٰرُوْنَ | 48 | `p048.wav` | 20.35 | 24.48 |
+| ar.verse.21272b32 | لَهُمْ مَّا يَشَآءُوْنَ فِيْهَا وَلَدَيْنَا مَزِيْدٌ | 48 | `p048.wav` | 25.82 | 38.05 |
+| ar.word.95f3c53a | اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ | 48 | `p048.wav` | 39.80 | 45.25 |
+| ar.verse.caf64e64 | لَقَدْ خَلَقْنَا الْاِنْسَانَ فِيْٓ اَحْسَنِ تَقْوِيْمٍ | 48 | `p048.wav` | 46.42 | 57.35 |
+| ar.verse.d5cd49f8 | يَوْمَ يَكُوْنُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوْثِ | 48 | `p048.wav` | 59.25 | 69.38 |
+| ar.word.1c8aecf5 | ذُو الْعَرْشِ الْمَجِيْدُ | 48 | `p048.wav` | 71.05 | 74.70 |
+| ar.word.7992381e | لَنَسْفَعًا بِالنَّاصِيَةِ | 48 | `p048.wav` | 75.80 | 80.75 |
+| ar.word.6bd1f5c2 | كَطَيِّ السِّجِلِّ لِلْكُتُبِ | 48 | `p048.wav` | 82.03 | 86.58 |
+| ar.word.de1fcfcc | اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ | 48 | `p048.wav` | 88.20 | 95.10 |
+| ar.word.c49476ff | جَآءَتِ الطَّآمَّةُ الْكُبْرٰى | 48 | `p048.wav` | 96.70 | 104.92 |
+| ar.word.8dfada0d | هُدًى لِّلْمُتَّقِيْنَ | 48 | `p048.wav` | 106.42 | 110.35 |
+| ar.verse.d7349158 | سَيُهْزَمُ الْجَمْعُ وَيُوَلُّوْنَ الدُّبُرَ | 48 | `p048.wav` | 111.55 | 118.17 |
+| ar.word.ee76e26a | كَثِيْرًا وَّنِسَآءً | 48 | `p048.wav` | 119.53 | 126.03 |
+| ar.verse.718987bf | بَسْطَةً فِي الْعِلْمِ وَالْجِسْمِ | 49 | `p049.wav` | 0.50 | 5.92 |
+| ar.word.5ec4bd95 | اِلَى اللّٰهِ | 49 | `p049.wav` | 7.53 | 9.75 |
+| ar.word.7857d8da | لٰكِنَّا۟ هُوَ اللّٰهُ | 49 | `p049.wav` | 10.93 | 15.05 |
+| ar.word.28b95378 | اَفَا۟ئِنْ مَّاتَ | 49 | `p049.wav` | 16.75 | 19.88 |
+| ar.word.282290e1 | بِسْمِ اللّٰهِ مَجْرٖهَا | 49 | `p049.wav` | 21.27 | 25.55 |
+| ar.word.1d357298 | اِنَّ اِلَيْنَآ اِيَابَهُمْ | 49 | `p049.wav` | 27.00 | 32.98 |
+| ar.word.9259dbb0 | فَلَا تَخْشَوْهُمْ وَاخْشَوْنِيْ | 49 | `p049.wav` | 34.85 | 39.75 |
+| ar.verse.9a5f5a3a | وَلِاُتِمَّ نِعْمَتِيْ عَلَيْكُمْ وَلَعَلَّكُمْ تَهْتَدُوْنَ | 49 | `p049.wav` | 41.15 | 52.35 |
+| ar.verse.5e49cbbc | وَيَنْقَلِبُ اِلٰىٓ اَهْلِهٖ مَسْرُوْرًا | 49 | `p049.wav` | 54.48 | 62.02 |
+| ar.verse.8cf8e2f9 | اِنَّ رَبَّهُمْ بِهِمْ يَوْمَئِذٍ لَّخَبِيْرٌ | 49 | `p049.wav` | 63.95 | 74.20 |
+| ar.word.15a55edc | قَالَ لَا تَخَفْ | 49 | `p049.wav` | 76.10 | 78.85 |
+| ar.verse.6695e5d3 | يَوْمَ نَبْطِشُ الْبَطْشَةَ الْكُبْرٰى | 49 | `p049.wav` | 80.42 | 86.05 |
+| ar.word.bfaa37bb | مِلَّةَ اَبِيْكُمْ اِبْرَاهِيْمَ | 49 | `p049.wav` | 87.55 | 92.85 |
+| ar.verse.dedc6654 | فَاِنَّمَا يَسَّرْنٰهُ بِلِسَانِكَ لَعَلَّهُمْ يَتَذَكَّرُوْنَ | 49 | `p049.wav` | 94.35 | 108.15 |
+| ar.verse.c9d39f0e | وَقُلْ رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِيْ صَغِيْرًا | 49 | `p049.wav` | 109.67 | 118.60 |
+| ar.word.70d45637 | وَابْتَغُوْآ اِلَيْهِ الْوَسِيْلَةَ | 49 | `p049.wav` | 120.15 | 127.00 |
+| ar.verse.7acf5ba9 | قَالَ فَمَا بَالُ الْقُرُوْنِ الْاُوْلٰى | 49 | `p049.wav` | 127.95 | 133.97 |
+| ar.verse.1352a384 | وَاِنْ كُنْتُمْ فِيْ رَيْبٍ مِّمَّا نَزَّلْنَا عَلٰى عَبْدِنَا فَاْتُوْا بِسُوْرَةٍ مِّنْ مِّثْلِهٖ ص وَادْعُوْا شُهَدَآءَكُمْ مِّنْ دُوْنِ اللّٰهِ اِنْ كُنْتُمْ صٰدِقِيْنَ | 49 | `p049.wav` | 136.00 | 173.32 |
+| ar.verse.b3af7836 | رَبَّنَآ اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَّفِي الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ | 49 | `p049.wav` | 174.65 | 191.82 |
+| ar.verse.0ae55dd5 | سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ | 50 | `p050.wav` | 0.66 | 10.35 |
+| ar.verse.006a99af | اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ | 50 | `p050.wav` | 10.35 | 21.23 |
+| ar.word.20993d86 | سُبْحَانَ رَبِّيَ الْعَظِيْمِ | 50 | `p050.wav` | 23.27 | 29.57 |
+| ar.verse.7acba0cc | سَمِعَ اللّٰهُ لِمَنْ حَمِدَهٗ | 50 | `p050.wav` | 32.90 | 37.25 |
+| ar.word.f63dea88 | رَبَّنَا لَكَ الْحَمْدُ | 50 | `p050.wav` | 39.42 | 42.98 |
+| ar.word.034188ae | سُبْحَانَ رَبِّيَ الْاَعْلٰى | 50 | `p050.wav` | 44.83 | 49.42 |
+| ar.word.f4fca89b | رَبِّ اغْفِرْ لِيْ | 50 | `p050.wav` | 51.00 | 54.15 |
+
+## Pages 51–54 — duas and surahs, new recordings (2026-12-21)
+
+Cut from `recordings/p051.wav`, `recordings/p052.wav`, `recordings/p053.wav`, `recordings/p054.wav`, supplied by the app owner on 2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
+
+- The split found 110 pieces for 64 items. Page 51's four long recitations (35–67 s) were read phrase by phrase, so each is
+  one clip across 4–16 pieces; the three pauses between them are the longest in the take. The other joins are lines the
+  reciter breathes in.
+- The page 52 sheet leaves out اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ (recorded with page 48). بِسْمِ اللّٰهِ is recorded once, on page 52, and
+  also plays on pages 53 and 54.
+- The first clips of pages 53 and 54 start after the soft click that opens the take.
+- Order check: the noise of س ص ش falls inside the items that contain them.
+
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.verse.561eb9d3 | اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوٰةُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ | 51 | `p051.wav` | 0.72 | 49.02 |
+| ar.verse.967158c5 | اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ | 51 | `p051.wav` | 50.70 | 117.17 |
+| ar.verse.1f09c1ec | اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ | 51 | `p051.wav` | 118.85 | 153.70 |
+| ar.verse.ef94a510 | اَللّٰهُمَّ اِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِيْ عَلَيْكَ الْخَيْرَ، وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَّفْجُرُكَ اَللّٰهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّيْ وَنَسْجُدُ وَاِلَيْكَ نَسْعٰى وَنَحْفِدُ وَنَرْجُوْ رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ اِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ | 51 | `p051.wav` | 156.03 | 220.07 |
+| ar.word.9ef121ff | سُوْرَةُ الْفَاتِحَةِ مَكِّيَّةٌ | 52 | `p052.wav` | 0.80 | 5.67 |
+| ar.verse.5fe534bf | بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ | 52 | `p052.wav` | 6.60 | 13.22 |
+| ar.verse.57fdf9b6 | اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ | 52 | `p052.wav` | 15.05 | 21.38 |
+| ar.word.56e00800 | الرَّحْمٰنِ الرَّحِيْمِ | 52 | `p052.wav` | 22.73 | 27.65 |
+| ar.word.aa8c344d | مٰلِكِ يَوْمِ الدِّيْنِ | 52 | `p052.wav` | 29.07 | 34.40 |
+| ar.verse.a35863c1 | اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ | 52 | `p052.wav` | 36.10 | 44.12 |
+| ar.verse.648eb4c1 | صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ | 52 | `p052.wav` | 46.10 | 65.40 |
+| ar.word.3df1d246 | سُوْرَةُ النَّاسِ مَكِّيَّةٌ | 52 | `p052.wav` | 67.33 | 74.25 |
+| ar.verse.bcc03386 | قُلْ اَعُوْذُ بِرَبِّ النَّاسِ | 52 | `p052.wav` | 76.38 | 82.70 |
+| ar.word.21138cdc | مَلِكِ النَّاسِ | 52 | `p052.wav` | 83.78 | 88.80 |
+| ar.word.18f63204 | اِلٰهِ النَّاسِ | 52 | `p052.wav` | 89.72 | 94.33 |
+| ar.verse.67db2ebc | مِنْ شَرِّ الْوَسْوَاسِۙ الْخَنَّاسِ | 52 | `p052.wav` | 95.38 | 103.33 |
+| ar.verse.95c440d7 | الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ | 52 | `p052.wav` | 105.12 | 113.15 |
+| ar.word.7f794c99 | مِنَ الْجِنَّةِ وَالنَّاسِ | 52 | `p052.wav` | 114.08 | 121.35 |
+| ar.word.af7db5b3 | سُوْرَةُ الْفَلَقِ مَكِّيَّةٌ | 52 | `p052.wav` | 122.45 | 126.70 |
+| ar.verse.d1672686 | قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ | 52 | `p052.wav` | 128.07 | 132.15 |
+| ar.verse.f6557e6e | مِنْ شَرِّ مَا خَلَقَ | 52 | `p052.wav` | 133.40 | 137.28 |
+| ar.verse.850c33bb | وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ | 52 | `p052.wav` | 138.50 | 144.57 |
+| ar.verse.a32f879c | وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ | 52 | `p052.wav` | 146.00 | 153.50 |
+| ar.verse.af5b7fec | وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ | 52 | `p052.wav` | 154.80 | 161.47 |
+| ar.word.c483263e | سُوْرَةُ الْاِخْلَاصِ مَكِّيَّةٌ | 53 | `p053.wav` | 0.63 | 4.75 |
+| ar.verse.1eab59f0 | قُلْ هُوَ اللّٰهُ اَحَدٌ | 53 | `p053.wav` | 5.62 | 8.80 |
+| ar.word.c8a94332 | اَللّٰهُ الصَّمَدُ | 53 | `p053.wav` | 9.55 | 12.12 |
+| ar.verse.5d527903 | لَمْ يَلِدْ وَلَمْ يُوْلَدْ | 53 | `p053.wav` | 13.10 | 16.80 |
+| ar.word.e216628c | سُوْرَةُ اللَّهَبِ مَكِّيَّةٌ | 53 | `p053.wav` | 19.75 | 23.62 |
+| ar.verse.f80d6cc7 | تَبَّتْ يَدَا اَبِيْ لَهَبٍ وَّتَبَّ | 53 | `p053.wav` | 25.60 | 31.98 |
+| ar.verse.0c97166b | مَآ اَغْنٰى عَنْهُ مَالُهٗ وَمَا كَسَبَ | 53 | `p053.wav` | 33.45 | 40.40 |
+| ar.verse.c2b5e4b6 | سَيَصْلٰى نَارًا ذَاتَ لَهَبٍ | 53 | `p053.wav` | 42.20 | 47.48 |
+| ar.word.5864a351 | وَّامْرَاَتُهٗؕ حَمَّالَةَ الْحَطَبِ | 53 | `p053.wav` | 49.00 | 56.23 |
+| ar.verse.5fc70508 | فِيْ جِيْدِهَا حَبْلٌ مِّنْ مَّسَدٍ | 53 | `p053.wav` | 58.05 | 64.75 |
+| ar.word.0ba2cc24 | سُوْرَةُ النَّصْرِ مَدَنِيَّةٌ | 53 | `p053.wav` | 67.20 | 72.40 |
+| ar.verse.95ed0d0e | اِذَا جَآءَ نَصْرُ اللّٰهِ وَالْفَتْحُ | 53 | `p053.wav` | 74.22 | 80.33 |
+| ar.verse.f03ac80f | وَرَاَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ اَفْوَاجًا | 53 | `p053.wav` | 81.97 | 93.55 |
+| ar.verse.ddd7dee7 | فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ؕ اِنَّهٗ كَانَ تَوَّابًا | 53 | `p053.wav` | 94.95 | 107.70 |
+| ar.word.e72b8213 | سُوْرَةُ الْكٰفِرُوْنَ مَكِّيَّةٌ | 53 | `p053.wav` | 109.45 | 114.33 |
+| ar.word.373e4fd5 | قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ | 53 | `p053.wav` | 115.90 | 124.20 |
+| ar.verse.c3ea4d89 | لَآ اَعْبُدُ مَا تَعْبُدُوْنَ | 53 | `p053.wav` | 125.55 | 132.25 |
+| ar.verse.c860ed68 | وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ | 53 | `p053.wav` | 133.38 | 143.38 |
+| ar.verse.7bfb4504 | وَلَآ اَنَا* عَابِدٌ مَّا عَبَدْتُّمْ | 53 | `p053.wav` | 144.32 | 152.00 |
+| ar.word.b6e62de5 | سُوْرَةُ الْكَوْثَرِ مَكِّيَّةٌ | 54 | `p054.wav` | 0.64 | 4.83 |
+| ar.verse.ef2631b5 | اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ | 54 | `p054.wav` | 6.30 | 11.35 |
+| ar.word.0635a69b | سُوْرَةُ الْمَاعُوْنِ مَكِّيَّةٌ | 54 | `p054.wav` | 12.93 | 17.32 |
+| ar.verse.9633cc6d | اَرَاَيْتَ الَّذِيْ يُكَذِّبُ بِالدِّيْنِ | 54 | `p054.wav` | 18.88 | 25.27 |
+| ar.verse.698bc67d | فَذٰلِكَ الَّذِيْ يَدُعُّ الْيَتِيْمَ | 54 | `p054.wav` | 27.45 | 34.02 |
+| ar.verse.95134157 | وَلَا يَحُضُّ عَلٰى طَعَامِ الْمِسْكِيْنِ | 54 | `p054.wav` | 35.15 | 42.77 |
+| ar.word.d63c6a33 | فَوَيْلٌ لِّلْمُصَلِّيْنَ | 54 | `p054.wav` | 44.75 | 50.52 |
+| ar.verse.dc10f290 | الَّذِيْنَ هُمْ عَنْ صَلَاتِهِمْ سَاهُوْنَ | 54 | `p054.wav` | 52.10 | 60.98 |
+| ar.word.e8a068e9 | الَّذِيْنَ هُمْ يُرَآءُوْنَ | 54 | `p054.wav` | 63.10 | 69.38 |
+| ar.word.83b5d30d | وَيَمْنَعُوْنَ الْمَاعُوْنَ | 54 | `p054.wav` | 70.55 | 77.17 |
+| ar.word.08fc7d41 | سُوْرَةُ قُرَيْشٍ مَكِّيَّةٌ | 54 | `p054.wav` | 78.22 | 82.72 |
+| ar.word.733e2f23 | لِاِيْلٰفِ قُرَيْشٍ | 54 | `p054.wav` | 84.10 | 88.10 |
+| ar.verse.6f0f4198 | اٖلٰفِهِمْ رِحْلَةَ الشِّتَآءِ وَالصَّيْفِ | 54 | `p054.wav` | 88.72 | 96.62 |
+| ar.verse.77c0ffbe | فَلْيَعْبُدُوْا رَبَّ هٰذَا الْبَيْتِ | 54 | `p054.wav` | 98.85 | 105.25 |
+| ar.verse.d9eee87b | الَّذِيْ اَطْعَمَهُمْ مِّنْ جُوْعٍ ۙ وَّاٰمَنَهُمْ مِّنْ خَوْفٍ | 54 | `p054.wav` | 106.97 | 122.22 |
+| ar.word.d31a9c76 | سُوْرَةُ الْفِيْلِ مَكِّيَّةٌ | 54 | `p054.wav` | 123.92 | 128.38 |
+| ar.verse.8eeaa5a2 | اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحٰبِ الْفِيْلِ | 54 | `p054.wav` | 130.32 | 140.05 |
+| ar.verse.53e059e2 | اَلَمْ يَجْعَلْ كَيْدَهُمْ فِيْ تَضْلِيْلٍ | 54 | `p054.wav` | 141.35 | 147.93 |
+| ar.verse.516bda67 | وَاَرْسَلَ عَلَيْهِمْ طَيْرًا اَبَابِيْلَ | 54 | `p054.wav` | 149.07 | 156.50 |
+| ar.verse.13892b48 | تَرْمِيْهِمْ بِحِجَارَةٍ مِّنْ سِجِّيْلٍ | 54 | `p054.wav` | 157.82 | 167.30 |
+| ar.word.2d88f446 | فَجَعَلَهُمْ كَعَصْفٍ مَّاْكُوْلٍ | 54 | `p054.wav` | 168.70 | 178.90 |
+
+## History: Qamar Apps cuts on pages 37, 40 and 43 (replaced 2026-12-21)
+
+Four page 37 pair cells, طَيْرًا and حَاسِدٍ (page 37), نَارًا ذَاتَ (page 40) and رُبَمَا (page 43) were cut from **Qamar Apps**,
+*Noorani Qaida – Indian Edition*, lessons 08, 09, 10 and 14, whose permission is recorded in
+`../lectures/CREDITS.md`. All are now replaced by the new recordings above. Their cut times are in git history.
+
+## History: Qamar Apps cuts on page 44 (replaced 2026-12-21)
+
+Eight page 44 items (رَبِّ ارْجِعُونِ, اَمِ ارْتَابُوا, فِرْقَةٌ, مِرْصَادًا, قِرْطَاسٍ, اُمِرْتُ, وَاصْبِرْ, مِنْ شَرِّ) were cut from **Qamar Apps**,
+*Noorani Qaida – Indian Edition, Lesson 14*, whose permission is recorded in `../lectures/CREDITS.md`. All are now
+replaced by the new recordings above. Their cut times are in git history.

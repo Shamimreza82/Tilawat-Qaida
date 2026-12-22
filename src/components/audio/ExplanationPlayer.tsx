@@ -7,7 +7,8 @@ import { bnNum, MIN_TOUCH, radius, space, type Palette } from '@/constants/theme
 import { useTheme } from '@/hooks/useSettings';
 import { audio, useAudioState } from '@/services/audio';
 
-const mmss = (s: number) => {
+/** Seconds as m:ss in Bengali digits. */
+export const mmss = (s: number) => {
   const t = Math.max(0, Math.floor(s));
   return bnNum(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`);
 };

@@ -472,3 +472,210 @@ describe('AudioService — listening aids', () => {
     expect(svc.getState().clip.status).toBe('idle');
   });
 });
+
+describe('clip player controls', () => {
+  afterEach(() => jest.useRealTimers());
+
+  const PAGE = [
+    { audioId: 'ar.letter.ba', elementId: 'a' },
+    { audioId: 'ar.letter.jim', elementId: 'b' }, // no recording
+    { audioId: 'ar.letter.ta', elementId: 'c' },
+  ];
+
+  it('pauses and resumes from the same place, without a seek', async () => {
+    const { svc, players } = setup();
+    await svc.playClip('ar.letter.ba', 'a');
+    const p = players[0];
+    p.emit({ currentTime: 1, duration: 4 });
+    expect(svc.getState().clipProgress).toEqual({ position: 1, duration: 4 });
+    p.calls = [];
+    await svc.toggleClip();
+    expect(svc.getState().clip).toMatchObject({ id: 'ar.letter.ba', elementId: 'a', status: 'paused' });
+    await svc.toggleClip();
+    expect(svc.getState().clip.status).toBe('playing');
+    expect(p.calls).toEqual(['pause', 'play']);
+  });
+
+  it('progress ticks leave the clip object alone, so items do not redraw', async () => {
+    const { svc, players } = setup();
+    await svc.playClip('ar.letter.ba', 'a');
+    const before = svc.getState().clip;
+    players[0].emit({ currentTime: 1, duration: 4 });
+    expect(svc.getState().clip).toBe(before);
+  });
+
+  it('play after the end plays the clip again; the position goes back to 0', async () => {
+    const { svc, players } = setup();
+    await svc.playClip('ar.letter.ba', 'a');
+    const p = players[0];
+    p.emit({ currentTime: 4, duration: 4, didJustFinish: true });
+    expect(svc.getState().clip).toMatchObject({ id: 'ar.letter.ba', status: 'idle' });
+    expect(svc.getState().clipProgress).toEqual({ position: 0, duration: 4 });
+    p.calls = [];
+    const again = svc.toggleClip();
+    await p.flush();
+    await again;
+    expect(p.calls).toEqual(['pause', 'seek:0', 'play']);
+  });
+
+  it('a pause during a slow restart wins over the restart', async () => {
+    const { svc, players } = setup();
+    await svc.playClip('ar.letter.ba', 'a');
+    const p = players[0];
+    const tap = svc.playClip('ar.letter.ba', 'a');
+    p.calls = [];
+    svc.pauseClip();
+    await p.flush();
+    await tap;
+    expect(p.calls).toEqual(['pause']);
+    expect(svc.getState().clip.status).toBe('paused');
+  });
+
+  it('tapping while paused plays the tapped item from the start', async () => {
+    const { svc, players } = setup();
+    await svc.playClip('ar.letter.ba', 'a');
+    players[0].emit({ currentTime: 1, duration: 4 });
+    svc.pauseClip();
+    await svc.playClip('ar.letter.ta', 'c');
+    expect(svc.getState().clip).toMatchObject({ id: 'ar.letter.ta', elementId: 'c', status: 'playing' });
+    expect(svc.getState().clipProgress).toEqual({ position: 0, duration: 0 });
+  });
+
+  it('pausing in the repeat gap holds the next repetition until resume', async () => {
+    jest.useFakeTimers();
+    const { svc, players } = setup();
+    svc.setClipRepeat(2);
+    await svc.playClip('ar.letter.ba', 'a');
+    const p = players[0];
+    p.emit({ didJustFinish: true });
+    p.calls = [];
+    svc.pauseClip();
+    jest.advanceTimersByTime(REPEAT_GAP_MS * 3);
+    expect(p.calls).toEqual([]);
+    svc.toggleClip();
+    await p.flush();
+    expect(p.calls).toEqual(['seek:0', 'play']);
+    p.emit({ didJustFinish: true });
+    expect(svc.getState().clip.status).toBe('idle');
+  });
+
+  it('a doubled end event counts as one repetition', async () => {
+    jest.useFakeTimers();
+    const { svc, players } = setup();
+    svc.setClipRepeat(3);
+    await svc.playClip('ar.letter.ba', 'a');
+    const p = players[0];
+    p.calls = [];
+    for (let i = 0; i < 2; i++) {
+      p.emit({ didJustFinish: true });
+      p.emit({ didJustFinish: true });
+      jest.advanceTimersByTime(REPEAT_GAP_MS);
+      await p.flush();
+    }
+    expect(p.calls).toEqual(['seek:0', 'play', 'seek:0', 'play']);
+  });
+
+  it('pausing in the gap of "play all" holds the next item until resume', async () => {
+    jest.useFakeTimers();
+    const { svc, players } = setup();
+    await svc.playSequence(PAGE);
+    players[0].emit({ didJustFinish: true });
+    await svc.toggleClip();
+    expect(svc.getState().clip).toMatchObject({ elementId: 'a', status: 'paused' });
+    jest.advanceTimersByTime(SEQUENCE_GAP_MS * 3);
+    expect(svc.getState().clip.elementId).toBe('a');
+    await svc.toggleClip();
+    expect(svc.getState().clip).toMatchObject({ elementId: 'c', status: 'playing' });
+    expect(svc.getState().sequence).toEqual({ active: true, index: 1, total: 2 });
+  });
+
+  it('seek keeps playing, stays paused when paused, and is clamped to the clip', async () => {
+    const { svc, players } = setup();
+    await svc.playClip('ar.letter.ba', 'a');
+    const p = players[0];
+    await svc.seekClip(1); // length not known yet: ignored
+    p.emit({ currentTime: 0, duration: 4 });
+    p.calls = [];
+    let seek = svc.seekClip(2);
+    expect(svc.getState().clipProgress.position).toBe(2);
+    await p.flush();
+    await seek;
+    expect(p.calls).toEqual(['seek:2', 'play']);
+
+    svc.pauseClip();
+    p.calls = [];
+    seek = svc.seekClip(99);
+    await p.flush();
+    await seek;
+    expect(p.calls).toEqual(['seek:3.9']); // just before the end, so it still finishes normally
+    expect(svc.getState().clip.status).toBe('paused');
+  });
+
+  it('seeking after the end waits, paused, at the chosen place', async () => {
+    const { svc, players } = setup();
+    await svc.playClip('ar.letter.ba', 'a');
+    const p = players[0];
+    p.emit({ currentTime: 4, duration: 4, didJustFinish: true });
+    p.calls = [];
+    const seek = svc.seekClip(2);
+    await p.flush();
+    await seek;
+    expect(p.calls).toEqual(['seek:2']);
+    expect(svc.getState().clip.status).toBe('paused');
+  });
+
+  it('skips to the nearest recorded item and stops at the ends of the page', async () => {
+    const { svc, players } = setup();
+    await svc.playClip('ar.letter.ba', 'a');
+    expect(svc.clipNeighbour(-1, PAGE)).toBeNull();
+    await expect(svc.skipClip(1, PAGE)).resolves.toBe('playing');
+    expect(svc.getState().clip).toMatchObject({ elementId: 'c', status: 'playing' });
+    expect(svc.clipNeighbour(1, PAGE)).toBeNull();
+    players[0].calls = [];
+    await expect(svc.skipClip(1, PAGE)).resolves.toBe('none');
+    expect(players[0].calls).toEqual([]);
+  });
+
+  it('quick repeated skips: only the last one plays', async () => {
+    const { svc, players } = setup();
+    // The same sound printed three times, so each skip has to wait for a seek.
+    const same = ['a', 'b', 'c'].map((elementId) => ({ audioId: 'ar.letter.ba', elementId }));
+    await svc.playClip('ar.letter.ba', 'a');
+    const p = players[0];
+    p.calls = [];
+    const skips = [svc.skipClip(1, same), svc.skipClip(1, same)];
+    await p.flush();
+    await Promise.all(skips);
+    expect(svc.getState().clip.elementId).toBe('c');
+    expect(p.calls.filter((c) => c === 'play')).toHaveLength(1);
+  });
+
+  it('a skip during "play all" continues the sequence from there', async () => {
+    jest.useFakeTimers();
+    const { svc, players } = setup();
+    await svc.playSequence(PAGE);
+    await svc.skipClip(1, PAGE);
+    expect(svc.getState().sequence).toEqual({ active: true, index: 1, total: 2 });
+    await svc.skipClip(-1, PAGE);
+    expect(svc.getState().sequence.index).toBe(0);
+    players[0].emit({ didJustFinish: true });
+    jest.advanceTimersByTime(SEQUENCE_GAP_MS);
+    expect(svc.getState().clip).toMatchObject({ elementId: 'c', status: 'playing' });
+  });
+
+  it('stop and background forget the clip, even when it is paused or finished', async () => {
+    const { svc, players } = setup();
+    const gone = { id: null, elementId: null, status: 'idle' };
+    await svc.playClip('ar.letter.ba', 'a');
+    svc.pauseClip();
+    svc.pauseAll();
+    expect(svc.getState().clip).toMatchObject(gone);
+    await svc.playClip('ar.letter.ta', 'c');
+    players[0].emit({ didJustFinish: true });
+    svc.stopClip();
+    expect(svc.getState().clip).toMatchObject(gone);
+    players[0].calls = [];
+    await svc.toggleClip();
+    expect(players[0].calls).toEqual([]);
+  });
+});

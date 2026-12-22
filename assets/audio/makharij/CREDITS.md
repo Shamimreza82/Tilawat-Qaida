@@ -213,10 +213,10 @@ cut from `recordings/p012.wav` … `p015.wav` (5 min 0 s – 5 min 13 s each), w
 | ar.drill.9f963f5c | سَ سُ | 14 | 162.05 | 167.25 |
 | ar.drill.f71a6c2c | سَ سِ | 14 | 167.90 | 173.15 |
 | ar.drill.e2f7455a | سِـسِ | 14 | 173.95 | 179.20 |
-| ar.drill.8d58e5ee | سِـسَ | 14 | 180.05 | 185.35 |
+| ar.drill.8d58e5ee | سِـسَ | 14 | 179.85 | 185.35 |
 | ar.drill.0216955e | سِـسُ | 14 | 186.55 | 191.65 |
 | ar.drill.ef7de7a3 | سُـسُ | 14 | 192.10 | 197.35 |
-| ar.drill.e5277cf1 | سُـسَ | 14 | 198.40 | 203.70 |
+| ar.drill.e5277cf1 | سُـسَ | 14 | 198.15 | 203.70 |
 | ar.drill.dc0e167d | سُـسِ | 14 | 204.80 | 209.80 |
 | ar.drill.0b36258a | زَ زَ | 14 | 210.70 | 215.40 |
 | ar.drill.bbde21af | زَ زُ | 14 | 216.45 | 221.00 |
@@ -299,10 +299,9 @@ takes are quieter than earlier ones (room noise about −46 to −50 dB).
 
 - **Page 16** (42 letter pairs, تَ طَ … كُ قُ; the split found 106 pieces): the reciter spells the first letter,
   spells the second, then reads both joined. In the first half these are usually three pieces; from ءَ یَ on,
-  the two spellings run together and the joined reading follows as a short piece. Clips are 5–7 s. Six
-  have no separate joined reading and are shorter: سَ صَ and سِ صِ (4.9 s), ثَ سَ (4.4 s), ثُ سُ (3.6 s),
-  سُ شُ (4.8 s) and كَ قَ (4.3 s). ثِ سِ (221.15–226.00 s) is taken as three pieces after a 3 s pause;
-  the first of them could also be the joined reading of ثَ سَ.
+  the two spellings run together and the joined reading follows as a short piece. Clips are 5–7 s. Seven
+  clips (سَ صَ, سِ صِ, ثَ سَ, ثِ سِ, ثُ سُ, سُ شُ, كَ قَ) were first cut without their joined reading, because the split
+  dropped its short syllables; they were cut again in full on 2026-12-21.
 - **Page 17** (joined forms با … اا; 34 pieces): one piece per item except ب + ا = با (two pieces) and
   three items whose pieces touch (pause under 0.1 s). These five clips replace the Qamar Apps cuts of
   با تا ثا نا يا (see the history note below).
@@ -312,7 +311,7 @@ takes are quieter than earlier ones (room noise about −46 to −50 dB).
   `../exercises/CREDITS.md`. Eight drill clips replace Qamar Apps cuts.
 - Check: drill lengths stay steady within each run (page 18: the waw row 2.6–3.4 s, the ya row 2.0–2.8 s)
   and page 20 words grow with their number of letters.
-- Check by ear: the six short page 16 pairs above, ثِ سِ, and او on page 18.
+- Check by ear: او on page 18.
 
 | audio ID | text | page | take | start (s) | end (s) |
 |---|---|---|---|---|---|
@@ -328,8 +327,8 @@ takes are quieter than earlier ones (room noise about −46 to −50 dB).
 | ar.drill.bd19fc37 | دَ ضَ | 16 | `p016.wav` | 65.25 | 72.25 |
 | ar.drill.8314c63f | دِ ضِ | 16 | `p016.wav` | 72.70 | 79.85 |
 | ar.drill.fc73ff7f | دُ ضُ | 16 | `p016.wav` | 80.50 | 87.65 |
-| ar.drill.74a4a2b2 | سَ صَ | 16 | `p016.wav` | 88.65 | 93.60 |
-| ar.drill.3f9ecb26 | سِ صِ | 16 | `p016.wav` | 96.25 | 101.15 |
+| ar.drill.74a4a2b2 | سَ صَ | 16 | `p016.wav` | 88.65 | 95.50 |
+| ar.drill.3f9ecb26 | سِ صِ | 16 | `p016.wav` | 96.25 | 103.05 |
 | ar.drill.274dd04e | سُ صُ | 16 | `p016.wav` | 104.00 | 111.00 |
 | ar.drill.43c77cc4 | ءَ یَ | 16 | `p016.wav` | 111.60 | 117.50 |
 | ar.drill.21523519 | ءِ یِ | 16 | `p016.wav` | 117.95 | 123.55 |
@@ -346,16 +345,16 @@ takes are quieter than earlier ones (room noise about −46 to −50 dB).
 | ar.drill.40a9c4df | ذَ ظَ | 16 | `p016.wav` | 191.50 | 198.65 |
 | ar.drill.061338ef | ذِ ظِ | 16 | `p016.wav` | 198.95 | 205.05 |
 | ar.drill.e7eed550 | ذُ ظُ | 16 | `p016.wav` | 206.20 | 212.95 |
-| ar.drill.f6b3edb8 | ثَ سَ | 16 | `p016.wav` | 213.60 | 218.00 |
-| ar.drill.74153a38 | ثِ سِ | 16 | `p016.wav` | 221.15 | 226.00 |
-| ar.drill.73854ac5 | ثُ سُ | 16 | `p016.wav` | 228.00 | 231.60 |
+| ar.drill.f6b3edb8 | ثَ سَ | 16 | `p016.wav` | 213.60 | 220.05 |
+| ar.drill.74153a38 | ثِ سِ | 16 | `p016.wav` | 221.15 | 226.80 |
+| ar.drill.73854ac5 | ثُ سُ | 16 | `p016.wav` | 228.00 | 233.55 |
 | ar.drill.505459fb | سَ شَ | 16 | `p016.wav` | 234.85 | 240.60 |
 | ar.drill.86302120 | سِ شِ | 16 | `p016.wav` | 241.35 | 247.65 |
-| ar.drill.cbaf974c | سُ شُ | 16 | `p016.wav` | 248.50 | 253.30 |
+| ar.drill.cbaf974c | سُ شُ | 16 | `p016.wav` | 248.50 | 254.75 |
 | ar.drill.8afe7b06 | ءَ وَ | 16 | `p016.wav` | 256.00 | 262.85 |
 | ar.drill.34390b9b | ءِ وِ | 16 | `p016.wav` | 263.65 | 269.50 |
 | ar.drill.12b95641 | ءُ وُ | 16 | `p016.wav` | 270.50 | 276.15 |
-| ar.drill.49d5247b | كَ قَ | 16 | `p016.wav` | 277.10 | 281.40 |
+| ar.drill.49d5247b | كَ قَ | 16 | `p016.wav` | 277.10 | 282.70 |
 | ar.drill.6b1b0eb9 | كِ قِ | 16 | `p016.wav` | 283.25 | 289.45 |
 | ar.drill.e782e451 | كُ قُ | 16 | `p016.wav` | 290.85 | 296.90 |
 | ar.drill.e24a793e | با | 17 | `p017.wav` | 6.05 | 7.55 |
@@ -367,9 +366,9 @@ takes are quieter than earlier ones (room noise about −46 to −50 dB).
 | ar.drill.52edd91b | جا | 17 | `p017.wav` | 19.95 | 22.15 |
 | ar.drill.27a8f1f0 | حا | 17 | `p017.wav` | 22.85 | 24.85 |
 | ar.drill.6af5a728 | شا | 17 | `p017.wav` | 25.95 | 28.05 |
-| ar.drill.274e70ed | سا | 17 | `p017.wav` | 29.30 | 31.55 |
+| ar.drill.274e70ed | سا | 17 | `p017.wav` | 29.00 | 31.55 |
 | ar.drill.40ffd771 | ضا | 17 | `p017.wav` | 32.50 | 35.05 |
-| ar.drill.18ada16c | صا | 17 | `p017.wav` | 36.45 | 38.75 |
+| ar.drill.18ada16c | صا | 17 | `p017.wav` | 36.20 | 38.75 |
 | ar.drill.40be9f15 | ظا | 17 | `p017.wav` | 40.25 | 42.30 |
 | ar.drill.6ea2cd47 | طا | 17 | `p017.wav` | 43.40 | 45.10 |
 | ar.drill.44fc40a2 | غا | 17 | `p017.wav` | 45.95 | 48.20 |
@@ -480,11 +479,11 @@ The 56 madd drills of page 22 (بَا … لَا, بُوْ … اُوْ) are cut
 
 - The split found 65 pieces. The 27 fatha items are one piece each (2.5–3.5 s). In the damma row, nine items
   came out as a spelling plus a short reading that touch (pause 0.2 s or less); each pair is one clip (3.0–4.0 s).
-- بَا, بُوْ and جُوْ replace the Qamar Apps lesson 06 cuts (see "Pages 22–24 — madd forms" below).
+- بَا, بُوْ and جُوْ replace the Qamar Apps lesson 06 cuts (see the pages 22–24 history section below).
 
 | audio ID | text | page | take | start (s) | end (s) |
 |---|---|---|---|---|---|
-| ar.drill.52dff1df | بَا | 22 | `p022.wav` | 0.15 | 2.75 |
+| ar.drill.52dff1df | بَا | 22 | `p022.wav` | 0.43 | 2.75 |
 | ar.drill.1bb231a5 | نَا | 22 | `p022.wav` | 2.95 | 5.50 |
 | ar.drill.43f41f7a | يَا | 22 | `p022.wav` | 5.65 | 8.35 |
 | ar.drill.63a1e74a | تَا | 22 | `p022.wav` | 8.95 | 11.45 |
@@ -541,6 +540,278 @@ The 56 madd drills of page 22 (بَا … لَا, بُوْ … اُوْ) are cut
 | ar.drill.e3e3b88c | ئُوْ | 22 | `p022.wav` | 201.35 | 205.05 |
 | ar.drill.c1153df7 | اُوْ | 22 | `p022.wav` | 205.45 | 208.95 |
 
+## Pages 23–24 — new recordings (2026-12-21)
+
+The 29 kasra madd drills of page 23 (بِىْ … اِىْ) are cut from `recordings/p023.wav` (4 min 24 s) and the 14 lin
+drills of page 24's contrast table (بَوْ بَىْ … دَوْ دَىْ) from `recordings/p024.wav` (5 min 11 s), both supplied on
+2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
+
+- Each clip is 2.7–4.0 s. On page 23 قِىْ and كِىْ each came out as two pieces that touch, joined into one clip.
+- They replace the last Qamar Apps cuts on these pages (see the history section below). Page 23's khara
+  harakat are in `../harakat/CREDITS.md`, page 24's lin pairs in `../exercises/CREDITS.md`.
+
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.drill.15c5caa9 | بِىْ | 23 | `p023.wav` | 0.75 | 3.45 |
+| ar.drill.b178fba1 | نِىْ | 23 | `p023.wav` | 3.90 | 6.75 |
+| ar.drill.cc60dc11 | يِىْ | 23 | `p023.wav` | 7.60 | 10.50 |
+| ar.drill.e1e0dc3a | تِىْ | 23 | `p023.wav` | 11.40 | 14.30 |
+| ar.drill.12696f37 | ثِىْ | 23 | `p023.wav` | 15.40 | 18.50 |
+| ar.drill.38092282 | حِىْ | 23 | `p023.wav` | 19.40 | 22.95 |
+| ar.drill.09148223 | خِىْ | 23 | `p023.wav` | 23.90 | 27.20 |
+| ar.drill.662f4188 | جِىْ | 23 | `p023.wav` | 28.25 | 32.20 |
+| ar.drill.c39e94a5 | سِىْ | 23 | `p023.wav` | 33.25 | 37.05 |
+| ar.drill.a317772b | شِىْ | 23 | `p023.wav` | 38.10 | 41.80 |
+| ar.drill.810ab6b6 | صِىْ | 23 | `p023.wav` | 42.55 | 46.55 |
+| ar.drill.09256966 | ضِىْ | 23 | `p023.wav` | 47.95 | 51.40 |
+| ar.drill.2dcdd304 | طِىْ | 23 | `p023.wav` | 52.60 | 55.70 |
+| ar.drill.f4070848 | ظِىْ | 23 | `p023.wav` | 56.60 | 59.85 |
+| ar.drill.f3a4b0b5 | عِىْ | 23 | `p023.wav` | 61.20 | 64.50 |
+| ar.drill.effc3658 | غِىْ | 23 | `p023.wav` | 65.55 | 69.35 |
+| ar.drill.8c664a75 | فِىْ | 23 | `p023.wav` | 70.30 | 73.60 |
+| ar.drill.f54b0bf7 | قِىْ | 23 | `p023.wav` | 74.75 | 78.35 |
+| ar.drill.7be6f071 | كِىْ | 23 | `p023.wav` | 80.00 | 83.65 |
+| ar.drill.3849842c | لِىْ | 23 | `p023.wav` | 84.95 | 88.40 |
+| ar.drill.dbc0f4b5 | مِىْ | 23 | `p023.wav` | 88.80 | 92.25 |
+| ar.drill.1e35e70c | هِىْ | 23 | `p023.wav` | 92.65 | 95.85 |
+| ar.drill.c0a3b4d7 | دِىْ | 23 | `p023.wav` | 96.55 | 100.25 |
+| ar.drill.1da6b4a2 | ذِىْ | 23 | `p023.wav` | 101.15 | 104.60 |
+| ar.drill.6847e44a | رِىْ | 23 | `p023.wav` | 105.15 | 108.55 |
+| ar.drill.56c49e5e | زِىْ | 23 | `p023.wav` | 108.85 | 112.40 |
+| ar.drill.35deb4d2 | وِىْ | 23 | `p023.wav` | 113.05 | 116.55 |
+| ar.drill.193b2d5a | ئِىْ | 23 | `p023.wav` | 117.30 | 120.80 |
+| ar.drill.2f6ef473 | اِىْ | 23 | `p023.wav` | 121.45 | 124.45 |
+| ar.drill.d2507b29 | بَوْ | 24 | `p024.wav` | 254.85 | 257.90 |
+| ar.drill.fd7be708 | بَىْ | 24 | `p024.wav` | 258.65 | 261.60 |
+| ar.drill.8d1d44cd | تَوْ | 24 | `p024.wav` | 262.45 | 265.40 |
+| ar.drill.be0c3107 | تَىْ | 24 | `p024.wav` | 266.25 | 269.25 |
+| ar.drill.3eb4ab7c | ثَوْ | 24 | `p024.wav` | 270.35 | 273.30 |
+| ar.drill.1c73d736 | ثَىْ | 24 | `p024.wav` | 274.55 | 277.40 |
+| ar.drill.a3e94a81 | جَوْ | 24 | `p024.wav` | 278.40 | 281.40 |
+| ar.drill.4f734b41 | جَىْ | 24 | `p024.wav` | 282.65 | 285.80 |
+| ar.drill.ae64cde4 | حَوْ | 24 | `p024.wav` | 286.30 | 289.65 |
+| ar.drill.942c378c | حَىْ | 24 | `p024.wav` | 290.45 | 293.65 |
+| ar.drill.123dd65b | خَوْ | 24 | `p024.wav` | 294.90 | 298.15 |
+| ar.drill.e1a4a819 | خَىْ | 24 | `p024.wav` | 299.00 | 302.30 |
+| ar.drill.3f96f41e | دَوْ | 24 | `p024.wav` | 303.30 | 306.50 |
+| ar.drill.4c3c28e0 | دَىْ | 24 | `p024.wav` | 307.50 | 310.75 |
+
+## Pages 25–29 — drills, new recordings (2026-12-21)
+
+Cut from `recordings/p025.wav` … `p029.wav`, supplied by the app owner on 2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
+
+- Pages 25–27 (sukun drills): each is spelled, ending in the joined reading; 2–5 s.
+- Page 28 (shadda) and page 29's اَنَّ … هُمَّ: two spellings and then the joined reading, so each clip spans about
+  three pieces (5–10 s). From تَبَّتْ on, page 28's words are read whole (1.4–2.0 s).
+- Cut edges were widened wherever the split had left out a short or soft sound: a first syllable before a long
+  closure (e.g. اَفْلَحَ, اُخْرِجَ, سَبَّحَ, حُصِّلَ) or a closing "sss" (اَسْ, اَصْ).
+- Order check: the opening hiss of ث س ص ف falls on the clips listed for those letters.
+- They replace Qamar Apps cuts of اَبْ اِبْ اُبْ اَتَّ اِتَّ اُتَّ ثُمَّ (lessons 11 and 13), used since 2026-12-19.
+
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.drill.5b4b1f91 | اَتْ | 25 | `p025.wav` | 318.70 | 321.05 |
+| ar.drill.a06a58cb | اِتْ | 25 | `p025.wav` | 321.95 | 324.25 |
+| ar.drill.e76eea5a | اُتْ | 25 | `p025.wav` | 325.35 | 327.85 |
+| ar.drill.b5e41b1a | اَثْ | 25 | `p025.wav` | 328.85 | 331.30 |
+| ar.drill.de345def | اِثْ | 25 | `p025.wav` | 332.15 | 335.00 |
+| ar.drill.71cab274 | اُثْ | 25 | `p025.wav` | 336.55 | 339.25 |
+| ar.drill.c384862b | اَحْ | 25 | `p025.wav` | 339.80 | 342.70 |
+| ar.drill.3968050c | اِحْ | 25 | `p025.wav` | 344.65 | 347.40 |
+| ar.drill.c58ae981 | اُحْ | 25 | `p025.wav` | 349.25 | 352.20 |
+| ar.drill.eae9f23a | اَخْ | 25 | `p025.wav` | 354.95 | 357.60 |
+| ar.drill.71175410 | اِخْ | 25 | `p025.wav` | 359.00 | 361.70 |
+| ar.drill.761a9229 | اُخْ | 25 | `p025.wav` | 362.90 | 365.60 |
+| ar.drill.202273e6 | اَذْ | 25 | `p025.wav` | 366.35 | 369.25 |
+| ar.drill.41e68615 | اِذْ | 25 | `p025.wav` | 369.55 | 372.40 |
+| ar.drill.4fdcf2a6 | اُذْ | 25 | `p025.wav` | 372.80 | 375.65 |
+| ar.drill.415e72b6 | اَرْ | 25 | `p025.wav` | 376.10 | 378.90 |
+| ar.drill.6b616075 | اِرْ | 25 | `p025.wav` | 379.70 | 382.45 |
+| ar.drill.04ee34c5 | اُرْ | 25 | `p025.wav` | 383.45 | 386.50 |
+| ar.drill.aade65e5 | اَزْ | 25 | `p025.wav` | 387.25 | 390.50 |
+| ar.drill.cfe03404 | اِزْ | 25 | `p025.wav` | 391.50 | 394.75 |
+| ar.drill.9b163864 | اُزْ | 25 | `p025.wav` | 395.80 | 399.10 |
+| ar.drill.d9222973 | اَسْ | 25 | `p025.wav` | 401.00 | 404.85 |
+| ar.drill.bee36af8 | اِسْ | 25 | `p025.wav` | 405.30 | 408.95 |
+| ar.drill.824fcca9 | اُسْ | 25 | `p025.wav` | 409.95 | 413.40 |
+| ar.drill.f17e4d9a | اَشْ | 25 | `p025.wav` | 414.55 | 418.05 |
+| ar.drill.3a053946 | اِشْ | 25 | `p025.wav` | 419.20 | 422.75 |
+| ar.drill.2a65568b | اُشْ | 25 | `p025.wav` | 424.10 | 427.95 |
+| ar.drill.f42d9350 | اَصْ | 25 | `p025.wav` | 429.65 | 433.20 |
+| ar.drill.4132bba6 | اِصْ | 25 | `p025.wav` | 434.55 | 438.25 |
+| ar.drill.733e78c6 | اُصْ | 25 | `p025.wav` | 439.60 | 443.40 |
+| ar.drill.628e0fac | اَضْ | 25 | `p025.wav` | 444.90 | 448.20 |
+| ar.drill.f78fb962 | اِضْ | 25 | `p025.wav` | 449.05 | 452.55 |
+| ar.drill.5c2929a7 | اُضْ | 25 | `p025.wav` | 453.40 | 456.90 |
+| ar.drill.1be9138a | اَظْ | 25 | `p025.wav` | 458.25 | 461.40 |
+| ar.drill.84a4aaf3 | اِظْ | 25 | `p025.wav` | 462.30 | 465.45 |
+| ar.drill.52718bad | اُظْ | 25 | `p025.wav` | 466.35 | 469.60 |
+| ar.drill.690209fc | اَعْ | 26 | `p026.wav` | 0.85 | 3.80 |
+| ar.drill.a024930d | اِعْ | 26 | `p026.wav` | 4.35 | 7.80 |
+| ar.drill.fc5d834e | اُعْ | 26 | `p026.wav` | 8.15 | 11.40 |
+| ar.drill.6a82ca6f | اَغْ | 26 | `p026.wav` | 12.25 | 15.35 |
+| ar.drill.8e9805fa | اِغْ | 26 | `p026.wav` | 16.65 | 20.15 |
+| ar.drill.9872345d | اُغْ | 26 | `p026.wav` | 21.25 | 24.45 |
+| ar.drill.0fc97ee6 | اَفْ | 26 | `p026.wav` | 25.90 | 28.65 |
+| ar.drill.39e9a2c7 | اِفْ | 26 | `p026.wav` | 29.70 | 32.55 |
+| ar.drill.dd4971ab | اُفْ | 26 | `p026.wav` | 33.50 | 36.45 |
+| ar.drill.7bc8783b | اَكْ | 26 | `p026.wav` | 38.10 | 40.85 |
+| ar.drill.72c3ded3 | اِكْ | 26 | `p026.wav` | 41.85 | 44.75 |
+| ar.drill.acc4ea91 | اُكْ | 26 | `p026.wav` | 45.85 | 48.90 |
+| ar.drill.368e2da5 | اَلْ | 26 | `p026.wav` | 50.45 | 53.65 |
+| ar.drill.15f49d09 | اِلْ | 26 | `p026.wav` | 54.95 | 58.25 |
+| ar.drill.185f85c5 | اُلْ | 26 | `p026.wav` | 58.95 | 62.25 |
+| ar.drill.cf070c0c | اَمْ | 26 | `p026.wav` | 63.75 | 66.80 |
+| ar.drill.56c49180 | اِمْ | 26 | `p026.wav` | 67.60 | 70.70 |
+| ar.drill.653e4204 | اُمْ | 26 | `p026.wav` | 71.60 | 75.05 |
+| ar.drill.72e41377 | اَنْ | 26 | `p026.wav` | 76.10 | 79.20 |
+| ar.drill.4555a114 | اِنْ | 26 | `p026.wav` | 80.40 | 83.70 |
+| ar.drill.4df5d815 | اُنْ | 26 | `p026.wav` | 84.85 | 88.20 |
+| ar.drill.3860b02a | اَهْ | 26 | `p026.wav` | 89.50 | 92.75 |
+| ar.drill.bc58e746 | اِهْ | 26 | `p026.wav` | 94.15 | 97.05 |
+| ar.drill.359f1ebc | اُهْ | 26 | `p026.wav` | 98.10 | 100.95 |
+| ar.drill.86581160 | اَءْ | 26 | `p026.wav` | 102.25 | 105.40 |
+| ar.drill.de3512c2 | اِءْ | 26 | `p026.wav` | 106.55 | 109.90 |
+| ar.drill.6bd0c2ec | اُءْ | 26 | `p026.wav` | 111.25 | 114.55 |
+| ar.drill.31afc796 | مَسْ | 26 | `p026.wav` | 115.25 | 118.30 |
+| ar.drill.27b23878 | بِسْ | 26 | `p026.wav` | 119.40 | 122.80 |
+| ar.drill.f8e17f3e | بِلْ | 26 | `p026.wav` | 123.70 | 127.15 |
+| ar.drill.77933060 | مُسْ | 26 | `p026.wav` | 128.10 | 131.20 |
+| ar.drill.bccf0d2d | عَمْ | 26 | `p026.wav` | 131.45 | 134.55 |
+| ar.drill.da3c7422 | فِرْ | 26 | `p026.wav` | 135.15 | 137.75 |
+| ar.drill.8cb5c107 | كُلْ | 26 | `p026.wav` | 138.80 | 142.05 |
+| ar.drill.e814a91d | تَرْ | 26 | `p026.wav` | 142.90 | 146.05 |
+| ar.drill.de642690 | تَغْ | 26 | `p026.wav` | 146.85 | 150.15 |
+| ar.drill.215c116c | تَضْ | 26 | `p026.wav` | 151.05 | 154.35 |
+| ar.drill.aef94bd3 | مَغْ | 26 | `p026.wav` | 154.85 | 158.25 |
+| ar.drill.74f1115d | بِكْ | 26 | `p026.wav` | 159.25 | 162.30 |
+| ar.drill.c1936d2e | نَخْ | 26 | `p026.wav` | 162.80 | 165.60 |
+| ar.drill.91a5627c | نُشْ | 26 | `p026.wav` | 166.05 | 169.20 |
+| ar.drill.d976f4df | بُكْ | 26 | `p026.wav` | 169.85 | 173.20 |
+| ar.drill.b92ead11 | عَصْ | 26 | `p026.wav` | 174.00 | 177.10 |
+| ar.drill.7ad3db3d | نَفْ | 26 | `p026.wav` | 178.40 | 181.45 |
+| ar.drill.8215202e | لَمْ | 26 | `p026.wav` | 182.95 | 186.10 |
+| ar.drill.252b5777 | عَلْ | 26 | `p026.wav` | 186.90 | 189.95 |
+| ar.drill.82e95cf8 | مَاْ | 26 | `p026.wav` | 190.65 | 193.60 |
+| ar.drill.0cc3c68b | نَعْ | 26 | `p026.wav` | 194.20 | 197.35 |
+| ar.drill.73e7f7a1 | لِلْ | 26 | `p026.wav` | 198.00 | 201.25 |
+| ar.drill.65eeb233 | كُمْ | 26 | `p026.wav` | 201.80 | 205.20 |
+| ar.drill.95dd52a2 | مُعْ | 26 | `p026.wav` | 206.10 | 209.35 |
+| ar.drill.db7911ca | فَلْ | 26 | `p026.wav` | 210.00 | 213.30 |
+| ar.drill.d33a6bf7 | مِثْ | 26 | `p026.wav` | 214.55 | 217.70 |
+| ar.drill.09e21289 | صَلْ | 26 | `p026.wav` | 218.35 | 222.10 |
+| ar.drill.7b7d2c6c | اَدْ | 27 | `p027.wav` | 0.80 | 4.50 |
+| ar.drill.eabd903e | اَجْ | 27 | `p027.wav` | 5.70 | 9.45 |
+| ar.drill.d1ede29f | اَبْ | 27 | `p027.wav` | 10.75 | 14.45 |
+| ar.drill.716c58d2 | اَطْ | 27 | `p027.wav` | 15.95 | 19.50 |
+| ar.drill.c4c61814 | اَقْ | 27 | `p027.wav` | 21.00 | 24.80 |
+| ar.drill.69a3836b | اِدْ | 27 | `p027.wav` | 26.15 | 29.70 |
+| ar.drill.9baa4b81 | اِجْ | 27 | `p027.wav` | 31.25 | 34.90 |
+| ar.drill.b2f1a4aa | اِبْ | 27 | `p027.wav` | 36.60 | 40.15 |
+| ar.drill.86a0cc89 | اِطْ | 27 | `p027.wav` | 41.85 | 45.50 |
+| ar.drill.64e422e5 | اِقْ | 27 | `p027.wav` | 47.20 | 50.95 |
+| ar.drill.ac496e31 | اُدْ | 27 | `p027.wav` | 52.40 | 56.00 |
+| ar.drill.d2d1623c | اُجْ | 27 | `p027.wav` | 57.90 | 61.75 |
+| ar.drill.ae35a855 | اُبْ | 27 | `p027.wav` | 63.40 | 66.60 |
+| ar.drill.a7d10c0a | اُطْ | 27 | `p027.wav` | 68.20 | 72.10 |
+| ar.drill.1926e50a | اُقْ | 27 | `p027.wav` | 73.90 | 77.80 |
+| ar.drill.9ce14c54 | فَلَقْ | 27 | `p027.wav` | 97.55 | 98.95 |
+| ar.drill.71d549d5 | اَتَّ | 28 | `p028.wav` | 1.00 | 7.15 |
+| ar.drill.813d87d3 | اِتَّ | 28 | `p028.wav` | 8.35 | 14.55 |
+| ar.drill.dc020226 | اُتَّ | 28 | `p028.wav` | 15.80 | 22.15 |
+| ar.drill.f167c413 | اَثَّ | 28 | `p028.wav` | 23.30 | 29.70 |
+| ar.drill.e05b2ae5 | اِثَّ | 28 | `p028.wav` | 30.75 | 37.15 |
+| ar.drill.1f166dba | اُثَّ | 28 | `p028.wav` | 37.75 | 44.10 |
+| ar.drill.a0d37ab9 | اَحَّ | 28 | `p028.wav` | 45.00 | 51.55 |
+| ar.drill.40ca9dc4 | اِحَّ | 28 | `p028.wav` | 52.30 | 58.85 |
+| ar.drill.2c75fc44 | اُحَّ | 28 | `p028.wav` | 59.90 | 66.55 |
+| ar.drill.cf7995c8 | اَخَّ | 28 | `p028.wav` | 67.40 | 74.00 |
+| ar.drill.7383463b | اِخِّ | 28 | `p028.wav` | 74.40 | 80.90 |
+| ar.drill.4582b23b | اُخُّ | 28 | `p028.wav` | 81.45 | 88.00 |
+| ar.drill.fc78be9f | اَذَّ | 28 | `p028.wav` | 88.60 | 95.45 |
+| ar.drill.dd3a1cbf | اِذِّ | 28 | `p028.wav` | 96.00 | 103.10 |
+| ar.drill.d7b68a40 | اُذُّ | 28 | `p028.wav` | 104.00 | 111.05 |
+| ar.drill.6f659d2b | اَرَّ | 28 | `p028.wav` | 112.70 | 119.10 |
+| ar.drill.0f40a49a | اِرِّ | 28 | `p028.wav` | 120.05 | 126.90 |
+| ar.drill.81aa4075 | اُرُّ | 28 | `p028.wav` | 127.30 | 133.40 |
+| ar.drill.bec32940 | اَزَّ | 28 | `p028.wav` | 133.55 | 140.70 |
+| ar.drill.0862bebc | اِزَّ | 28 | `p028.wav` | 141.15 | 147.97 |
+| ar.drill.6a4a55ea | اُزَّ | 28 | `p028.wav` | 147.97 | 155.40 |
+| ar.drill.b87594a2 | اَسَّ | 28 | `p028.wav` | 156.70 | 163.70 |
+| ar.drill.164c021b | اِسَّ | 28 | `p028.wav` | 165.05 | 172.50 |
+| ar.drill.31aeecf8 | اُسَّ | 28 | `p028.wav` | 173.70 | 181.30 |
+| ar.drill.2e4e16f2 | اَشَّ | 28 | `p028.wav` | 182.30 | 189.80 |
+| ar.drill.c46c3dcf | اِشَّ | 28 | `p028.wav` | 191.05 | 198.00 |
+| ar.drill.dbdf7881 | اُشَّ | 28 | `p028.wav` | 199.45 | 206.90 |
+| ar.drill.a08db5e7 | اَصِّ | 28 | `p028.wav` | 208.15 | 215.65 |
+| ar.drill.9759ecf6 | اِصِّ | 28 | `p028.wav` | 216.65 | 224.55 |
+| ar.drill.455a15e4 | اُصِّ | 28 | `p028.wav` | 225.45 | 232.95 |
+| ar.drill.660ea063 | اَضِّ | 28 | `p028.wav` | 233.75 | 241.50 |
+| ar.drill.6d1d71c8 | اِضِّ | 28 | `p028.wav` | 242.10 | 249.15 |
+| ar.drill.21498a0f | اُضِّ | 28 | `p028.wav` | 250.30 | 257.85 |
+| ar.drill.de7271e1 | اَظِّ | 28 | `p028.wav` | 259.95 | 266.60 |
+| ar.drill.9513c1f0 | اِظِّ | 28 | `p028.wav` | 267.45 | 274.55 |
+| ar.drill.60a12bda | اُظِّ | 28 | `p028.wav` | 275.30 | 282.20 |
+| ar.drill.e8e3dee5 | اِلَّا | 28 | `p028.wav` | 283.80 | 291.20 |
+| ar.drill.42e784cb | شَرِّ | 28 | `p028.wav` | 291.95 | 297.95 |
+| ar.drill.70a7afe3 | جَدُّ | 28 | `p028.wav` | 299.05 | 306.60 |
+| ar.drill.67826462 | رَبِّ | 28 | `p028.wav` | 307.65 | 313.05 |
+| ar.drill.a93f77ae | جَلَّ | 28 | `p028.wav` | 313.75 | 320.65 |
+| ar.drill.065f8362 | حَيِّ | 28 | `p028.wav` | 321.20 | 326.60 |
+| ar.drill.5f6c32a3 | مَيِّ | 28 | `p028.wav` | 327.15 | 332.65 |
+| ar.drill.027c1443 | كَذَّ | 28 | `p028.wav` | 333.45 | 339.80 |
+| ar.drill.cbffe457 | نَفَّ | 28 | `p028.wav` | 340.90 | 347.20 |
+| ar.drill.1075643e | تَبَّتْ | 28 | `p028.wav` | 351.45 | 352.80 |
+| ar.drill.e5640915 | سَبَّحَ | 28 | `p028.wav` | 353.60 | 355.55 |
+| ar.drill.ed05a5ea | عَجَّلَ | 28 | `p028.wav` | 356.15 | 358.15 |
+| ar.drill.43162ece | بُرِّزَ | 28 | `p028.wav` | 358.90 | 360.80 |
+| ar.drill.df1bc8fe | حُصِّلَ | 28 | `p028.wav` | 361.85 | 363.75 |
+| ar.drill.e4a809b2 | صَدَّقَ | 28 | `p028.wav` | 364.80 | 366.75 |
+| ar.drill.d4a80fff | عَدَّدَ | 28 | `p028.wav` | 367.90 | 369.70 |
+| ar.drill.3adb7d83 | قَدَّرَ | 28 | `p028.wav` | 371.25 | 373.05 |
+| ar.drill.91373ec7 | كَذَّبَ | 28 | `p028.wav` | 374.55 | 376.40 |
+| ar.drill.41c3f051 | نَعَّمَ | 28 | `p028.wav` | 377.30 | 379.20 |
+| ar.drill.799ed9ea | مُدَّتْ | 28 | `p028.wav` | 383.35 | 384.85 |
+| ar.drill.aade71a1 | اَنَّ | 29 | `p029.wav` | 89.50 | 97.10 |
+| ar.drill.0f761bcd | ظَنَّ | 29 | `p029.wav` | 98.50 | 107.45 |
+| ar.drill.ce9da25e | كُنَّ | 29 | `p029.wav` | 108.65 | 117.95 |
+| ar.drill.b497d106 | هُنَّ | 29 | `p029.wav` | 119.40 | 129.55 |
+| ar.drill.7d7aeb1c | ثُمَّ | 29 | `p029.wav` | 130.75 | 140.60 |
+| ar.drill.fe60a93e | لَمَّ | 29 | `p029.wav` | 141.55 | 150.65 |
+| ar.drill.e4caac10 | عَمَّ | 29 | `p029.wav` | 151.85 | 161.25 |
+| ar.drill.2f38db9c | هُمَّ | 29 | `p029.wav` | 162.15 | 170.90 |
+| ar.drill.7c33b5e3 | خُنَّسْ | 29 | `p029.wav` | 172.25 | 175.35 |
+| ar.drill.17dc3d11 | كُنَّسْ | 29 | `p029.wav` | 176.80 | 179.95 |
+
+## Pages 32–35 — drills, new recordings (2026-12-21)
+
+Cut from `recordings/p033.wav`, `recordings/p034.wav`, `recordings/p035.wav`, supplied by the app owner on 2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
+
+- Every item is read whole (page 32: 1.8–8 s, page 33: 1.6–3.7 s, page 34: 2.4–13.1 s, page 35: 3.7–9.4 s). The split
+  found 108 pieces for 103 items; a piece that follows another almost without a pause is part of the same item.
+  On page 32, هٰ هٖ هٗ لٰ لٖ لٗ is two groups of three with a 1 s pause, kept as one clip.
+- Order check: the hiss of س and ص falls inside exactly the items that contain them.
+
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.drill.d4460c58 | اٰمَنَ | 33 | `p033.wav` | 5.67 | 7.33 |
+| ar.drill.a4f81620 | بَيْتِ | 33 | `p033.wav` | 32.52 | 34.10 |
+| ar.drill.1e4c51aa | خَوْفِ | 33 | `p033.wav` | 35.17 | 36.80 |
+| ar.drill.76e1d693 | نَوْمُ | 33 | `p033.wav` | 38.17 | 40.25 |
+| ar.drill.baef5956 | لَيْلِ | 33 | `p033.wav` | 41.17 | 43.52 |
+| ar.drill.2f7f0dfb | صَيْفِ | 33 | `p033.wav` | 48.48 | 50.58 |
+| ar.drill.e838cffe | نَاسِ | 34 | `p034.wav` | 11.90 | 15.85 |
+| ar.drill.6112e1f3 | الٓرٰ | 34 | `p034.wav` | 171.60 | 177.30 |
+| ar.drill.44b234d9 | الٓمّٓ | 34 | `p034.wav` | 192.05 | 200.68 |
+| ar.drill.f4e8e08a | طٰسٓمّٓ | 34 | `p034.wav` | 202.38 | 211.55 |
+| ar.drill.8a989ef9 | طٰهٰ | 34 | `p034.wav` | 212.88 | 215.30 |
+| ar.drill.44c009c4 | حٰمٓ | 34 | `p034.wav` | 232.35 | 239.25 |
+| ar.drill.1bfe96a9 | يٰسٓ | 34 | `p034.wav` | 247.07 | 253.70 |
+| ar.drill.de538e7a | طٰسٓ | 34 | `p034.wav` | 255.60 | 261.70 |
+| ar.drill.e1548f1f | حٰمٓ ۚ | 34 | `p034.wav` | 277.30 | 283.40 |
+| ar.drill.c6590ef6 | عٓسٓقٓ | 34 | `p034.wav` | 286.07 | 296.07 |
+| ar.drill.3cec2819 | آٰلْـٰٔنَ | 35 | `p035.wav` | 1.50 | 6.25 |
+
 ## History: Qamar Apps cuts on pages 17 and 20 (replaced 2026-12-20)
 
 Thirteen joined-form clips (با تا ثا نا يا on page 17; بنن تين يتن ثثن حث خب جت تحت on page 20) were cut on
@@ -548,180 +819,96 @@ Thirteen joined-form clips (با تا ثا نا يا on page 17; بنن تين �
 (`../lectures/lecture__lesson-04.m4a`, credited in `../lectures/CREDITS.md`). All thirteen are now
 replaced by the new recordings above.
 
-## Page 24 — lin contrast table (from lesson 05 lecture)
+## History: Qamar Apps cuts on pages 22–24 (replaced 2026-12-20 and 2026-12-21)
 
-Fourteen clips for the contrast table on printed page 24 (بَوْ بَىْ … دَوْ دَىْ) are cut from
-`../lectures/lecture__lesson-05.m4a`: **Qamar Apps**, *Noorani Qaida – Indian Edition, Lesson 05*
-("تختی نمبر ۵ — حروف لین"). Same permission and caveats as above; `approved_by` stays empty.
+Until then the 14 lin drills of page 24 were cut from `../lectures/lecture__lesson-05.m4a` (**Qamar Apps**,
+*Noorani Qaida – Indian Edition, Lesson 05*), and بَا بُوْ بِىْ جُوْ جِىْ from *Lesson 06*
+(`../lectures/lecture__lesson-05-2.m4a`), whose permission is recorded in `../lectures/CREDITS.md`. All are
+now replaced by the new recordings above. Their cut times are in git history.
 
-- Each clip is the full spelling the reciter gives, e.g. بَوْ → "با واو زبر بَوْ", بَىْ → "با یا زبر بَىْ"
-  (spelled-out form, Q-002 decision of 2026-12-19).
-- Cut points: the Scribe transcript locates each item; the loudness of the source finds its speech. Every
-  clip contains all of it, starts at the quietest point of the pause before (at most 0.30 s early) and ends
-  at the quietest point of the pause after, keeping 0.10–0.45 s of tail. Cut with ffmpeg from
-  `docs/audio/audio-file/audio (5).mp3`, converted with `npm run audio:import`.
-- The 28 paired cells of the lin grid (e.g. بَوْ بَىْ in one cell) are two real cuts from this recording
-  joined with a short pause, because it reads the وْ and ىْ forms in two separate runs; see
-  `../exercises/CREDITS.md`.
+- Cut method, also used by the sections below: the Scribe transcript locates each item; the loudness of the
+  source finds its speech. Every clip contains all of it, starts at the quietest point of the pause before
+  (at most 0.30 s early) and ends at the quietest point of the pause after, keeping 0.10–0.45 s of tail.
+  Clips are the full spelling the reciter gives (spelled-out form, Q-002 decision of 2026-12-19).
 
-| audio ID | text | start (s) | end (s) |
-|---|---|---|---|
-| ar.drill.d2507b29 | بَوْ | 25.94 | 28.16 |
-| ar.drill.8d1d44cd | تَوْ | 28.23 | 30.29 |
-| ar.drill.3eb4ab7c | ثَوْ | 30.29 | 32.73 |
-| ar.drill.a3e94a81 | جَوْ | 32.72 | 34.90 |
-| ar.drill.ae64cde4 | حَوْ | 34.89 | 37.08 |
-| ar.drill.123dd65b | خَوْ | 37.07 | 39.36 |
-| ar.drill.3f96f41e | دَوْ | 39.35 | 41.87 |
-| ar.drill.fd7be708 | بَىْ | 192.72 | 195.43 |
-| ar.drill.be0c3107 | تَىْ | 195.65 | 198.34 |
-| ar.drill.1c73d736 | ثَىْ | 198.36 | 201.26 |
-| ar.drill.4f734b41 | جَىْ | 201.25 | 204.16 |
-| ar.drill.942c378c | حَىْ | 204.15 | 206.86 |
-| ar.drill.e1a4a819 | خَىْ | 206.85 | 209.83 |
-| ar.drill.4c3c28e0 | دَىْ | 209.85 | 212.86 |
+## Pages 36–43 — drills, new recordings (2026-12-21)
 
-## Pages 22–24 — madd forms (from Noorani Qaida lesson 06)
+Cut from `recordings/p036.wav`, `recordings/p037.wav`, `recordings/p039.wav`, `recordings/p040.wav`, supplied by the app owner on 2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
 
-Two clips (بِىْ and جِىْ, page 24) are still cut from `docs/audio/audio-file/audio (6).mp3`: **Qamar Apps**, *Noorani Qaida – Indian
-Edition, Lesson 06* ("تختی نمبر ۶ — مشق حرکات و حروف مدہ و حروف لین"). The full recording is
-lesson 5's second lecture (`../lectures/lecture__lesson-05-2.m4a`). Same permission and caveats as above; `approved_by` stays empty. The sixth clip from it, بٰ, is
-listed in `../harakat/CREDITS.md`.
+- The split found 290 pieces for 273 items. On page 37 each of the six pair cells (e.g. بَنْ - بًا) is two pieces, one per
+  form. The other joins are a piece that follows almost without a pause, or a long line the reciter breathes in
+  (page 36 فَلَآ اُقْسِمُ طٰسٓمّٓ; page 41 lines 4, 6 and 9; page 43 line 5).
+- Order check: the hiss of س and ص falls inside the items that contain them, and on pages 37, 40 and 41 so does the
+  noise of ش.
 
-- Each clip is the full spelling the reciter gives, e.g. بَا → "با الف زبر بَا", بُوْ → "با واو پیش بُوْ"
-  (spelled-out form, Q-002 decision of 2026-12-19). Same cut method as the page 24 clips above; every edge
-  is in the pause, at least 32 dB below the speech.
-- بَا, بُوْ and جُوْ were also cut from it; on 2026-12-20 they were replaced by the new page 22 recording.
-- Not used: the recording's 20 spelled Qur'anic practice words (خلق، وكواعب، يقول …), which this book
-  does not print as separate items, and بٖ بٗ جٖ, which it does not have.
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.drill.62341b1e | جَآءَ | 36 | `p036.wav` | 0.72 | 4.67 |
+| ar.drill.808a408d | شَآءَ | 36 | `p036.wav` | 5.95 | 9.68 |
+| ar.drill.77e620b0 | سُوْٓءُ | 36 | `p036.wav` | 25.48 | 29.45 |
+| ar.drill.06261ca2 | بًا | 37 | `p037.wav` | 41.92 | 44.50 |
+| ar.drill.182b9ced | تًا | 37 | `p037.wav` | 51.40 | 53.80 |
+| ar.drill.b9415deb | ثًا | 37 | `p037.wav` | 59.80 | 62.50 |
+| ar.drill.b642be4a | جًا | 37 | `p037.wav` | 68.42 | 71.20 |
+| ar.drill.f779854e | حًا | 37 | `p037.wav` | 79.08 | 81.90 |
+| ar.drill.2a5c5a0a | خًا | 37 | `p037.wav` | 87.78 | 90.33 |
+| ar.drill.70e99681 | دًا | 37 | `p037.wav` | 97.62 | 100.42 |
+| ar.drill.1492eed7 | ذًا | 37 | `p037.wav` | 108.62 | 111.53 |
+| ar.drill.4d32c5c7 | رًا | 37 | `p037.wav` | 118.90 | 121.72 |
+| ar.drill.dc1fc16b | زًا | 37 | `p037.wav` | 129.03 | 132.25 |
+| ar.drill.6939e2f2 | سًا | 37 | `p037.wav` | 139.85 | 143.05 |
+| ar.drill.cfbcd02a | شًا | 37 | `p037.wav` | 151.22 | 154.45 |
+| ar.drill.05087722 | صًا | 37 | `p037.wav` | 162.20 | 165.47 |
+| ar.drill.dfef2b53 | ضًا | 37 | `p037.wav` | 173.85 | 177.00 |
+| ar.drill.972d4a0d | طًا | 37 | `p037.wav` | 185.75 | 188.47 |
+| ar.drill.fc3af39c | ظًا | 37 | `p037.wav` | 194.53 | 197.28 |
+| ar.drill.56aa9376 | عًا | 37 | `p037.wav` | 203.60 | 206.95 |
+| ar.drill.80589645 | غًا | 37 | `p037.wav` | 213.85 | 216.93 |
+| ar.drill.c9302cdc | فًا | 37 | `p037.wav` | 224.60 | 227.60 |
+| ar.drill.629bf7fb | قًا | 37 | `p037.wav` | 234.85 | 238.15 |
+| ar.drill.5c8b80c3 | كًا | 37 | `p037.wav` | 245.55 | 248.57 |
+| ar.drill.f2d6d630 | لًا | 37 | `p037.wav` | 255.88 | 258.82 |
+| ar.drill.70e6b5c4 | مًا | 37 | `p037.wav` | 267.38 | 270.45 |
+| ar.drill.db1d8394 | نًا | 37 | `p037.wav` | 277.75 | 280.95 |
+| ar.drill.7381469f | وًا | 37 | `p037.wav` | 288.30 | 291.68 |
+| ar.drill.ccb274d5 | هًا | 37 | `p037.wav` | 299.55 | 302.65 |
+| ar.drill.f8ea25c2 | ءًا | 37 | `p037.wav` | 310.55 | 313.77 |
+| ar.drill.86c987e1 | يًا | 37 | `p037.wav` | 321.23 | 324.30 |
+| ar.drill.c24d119b | شَيْءٍ | 37 | `p037.wav` | 336.10 | 337.95 |
+| ar.drill.b07db83c | عَيْنٌ | 37 | `p037.wav` | 338.82 | 340.68 |
+| ar.drill.291e6e85 | سَلٰمٌ | 37 | `p037.wav` | 359.05 | 361.32 |
+| ar.drill.80adcb54 | قَوْلٌ | 37 | `p037.wav` | 369.75 | 371.48 |
+| ar.drill.18f16b13 | يَوْمٍ | 37 | `p037.wav` | 385.55 | 387.20 |
+| ar.drill.cdf9febd | قَاسٍ | 37 | `p037.wav` | 400.43 | 402.20 |
+| ar.drill.3c58047b | عَنْهُ | 39 | `p039.wav` | 49.40 | 51.00 |
+| ar.drill.90550efe | اَنْتَ | 40 | `p040.wav` | 4.95 | 7.55 |
 
-| audio ID | text | start (s) | end (s) |
-|---|---|---|---|
-| ar.drill.15c5caa9 | بِىْ | 23.93 | 26.23 |
-| ar.drill.662f4188 | جِىْ | 61.70 | 64.09 |
+## Pages 44–50 — drills, new recordings (2026-12-21)
 
-## Page 37 — tanween table (from lesson 09 lecture)
+Cut from `recordings/p044.wav`, `recordings/p045.wav`, supplied by the app owner on 2026-12-21. The reciter's name is not recorded yet; `approved_by` is empty.
 
-All 84 cells of the tanween table on printed page 37 (28 letters × بًا / بٍ / بٌ) are cut from
-`../lectures/lecture__lesson-09.m4a`: **Qamar Apps**, *Noorani Qaida – Indian Edition, Lesson 07*
-("تختی نمبر ۷ — تنوین"). The do-zabar clips (`ar.drill.*`) are in this folder; the do-zer and do-pesh
-clips (`ar.harakat.*`) are in `../harakat/`. Same permission and caveats as above; `approved_by` stays
-empty.
+- The split found 141 pieces for 127 items. The joins are pieces that follow almost without a pause, or a long line the
+  reciter breathes in (page 49 lines 18 and 19, page 50 lines 1 and 2).
+- Page 50: the book breaks the opening dua between وَتَبَارَكَ and اسْمُكَ, but the reciter joins the two words. The first
+  clip ends and the second starts at the boundary between them (10.35 s, where the س begins), so neither clip holds a
+  word of the other line.
+- Each take opens with a soft click (about 0.25–0.6 s). The first clips of pages 45, 49 and 50 start after it, and so do
+  the first clips of pages 22, 27, 38, 40 and 41, re-cut the same day. On pages 8 and 13 the voice starts during the
+  click, so it is still in those two clips.
+- Order check: the noise of س ص ش falls inside the items that contain them.
 
-- Each clip is the full spelling the reciter gives, e.g. بًا → "با دو زبر بً", بٍ → "با دو زیر بٍ".
-  The reciter reads ء and ي twice in some runs; the first reading is used.
-- Same cut method as above. The Scribe transcript places ز and ظ late (their buzz starts before the
-  vowel), so رًا, رٌ and طٌ first took in the next item's name; they were re-cut in the pause before
-  it (−37 dB or quieter).
-- مٌ and نٌ: the reciter runs "مٌ" straight into "نون" with only about 0.1 s between them, so they
-  are split at the quietest point (245.62 s, −30 dB). The app owner checked both by ear and approved
-  the import on 2026-12-19.
+| audio ID | text | page | take | start (s) | end (s) |
+|---|---|---|---|---|---|
+| ar.drill.5c4e49a4 | شَهْرٌ | 44 | `p044.wav` | 45.38 | 47.10 |
+| ar.drill.426addbf | خَيْرٌ | 45 | `p045.wav` | 0.60 | 2.60 |
+| ar.drill.ff5fb6f0 | حِجْرٌ | 45 | `p045.wav` | 15.32 | 16.43 |
+| ar.drill.7f975e0c | سِحْرٌ | 45 | `p045.wav` | 17.32 | 18.52 |
+| ar.drill.9b07be90 | بِكْرٌ | 45 | `p045.wav` | 19.48 | 20.52 |
+| ar.drill.b65df284 | ذِكْرٌ | 45 | `p045.wav` | 21.80 | 22.85 |
 
-| audio ID | text | start (s) | end (s) |
-|---|---|---|---|
-| ar.drill.f8ea25c2 | ءًا | 9.54 | 12.39 |
-| ar.drill.06261ca2 | بًا | 12.38 | 14.94 |
-| ar.drill.182b9ced | تًا | 14.93 | 17.61 |
-| ar.drill.b9415deb | ثًا | 17.77 | 20.44 |
-| ar.drill.b642be4a | جًا | 20.73 | 23.48 |
-| ar.drill.f779854e | حًا | 23.51 | 26.45 |
-| ar.drill.2a5c5a0a | خًا | 26.44 | 29.44 |
-| ar.drill.70e99681 | دًا | 29.43 | 32.31 |
-| ar.drill.1492eed7 | ذًا | 32.30 | 35.09 |
-| ar.drill.4d32c5c7 | رًا | 35.40 | 38.40 |
-| ar.drill.dc1fc16b | زًا | 38.39 | 41.32 |
-| ar.drill.6939e2f2 | سًا | 41.33 | 43.90 |
-| ar.drill.cfbcd02a | شًا | 44.14 | 47.10 |
-| ar.drill.05087722 | صًا | 47.09 | 50.00 |
-| ar.drill.dfef2b53 | ضًا | 49.99 | 53.02 |
-| ar.drill.972d4a0d | طًا | 53.02 | 55.57 |
-| ar.drill.fc3af39c | ظًا | 55.56 | 58.41 |
-| ar.drill.56aa9376 | عًا | 58.40 | 61.15 |
-| ar.drill.80589645 | غًا | 61.14 | 63.79 |
-| ar.drill.c9302cdc | فًا | 64.35 | 67.18 |
-| ar.drill.629bf7fb | قًا | 67.17 | 69.99 |
-| ar.drill.5c8b80c3 | كًا | 70.12 | 72.74 |
-| ar.drill.f2d6d630 | لًا | 73.02 | 75.73 |
-| ar.drill.70e6b5c4 | مًا | 75.72 | 78.58 |
-| ar.drill.db1d8394 | نًا | 78.58 | 81.10 |
-| ar.drill.7381469f | وًا | 81.20 | 84.01 |
-| ar.drill.ccb274d5 | هًا | 84.00 | 86.58 |
-| ar.drill.86c987e1 | يًا | 89.32 | 91.84 |
-| ar.harakat.943d809e | ءٍ | 93.52 | 95.99 |
-| ar.harakat.57ad67b2 | بٍ | 96.09 | 98.50 |
-| ar.harakat.cb6f7417 | تٍ | 98.64 | 101.50 |
-| ar.harakat.d8a555eb | ثٍ | 101.49 | 104.40 |
-| ar.harakat.733c221d | جٍ | 104.39 | 107.03 |
-| ar.harakat.c265c9a3 | حٍ | 107.03 | 109.73 |
-| ar.harakat.529d7a3d | خٍ | 109.72 | 112.56 |
-| ar.harakat.313ce3fd | دٍ | 112.57 | 115.13 |
-| ar.harakat.f69a8005 | ذٍ | 115.12 | 117.94 |
-| ar.harakat.292ec216 | رٍ | 117.93 | 120.54 |
-| ar.harakat.2ca84ef4 | زٍ | 121.00 | 124.39 |
-| ar.harakat.f6893bb4 | سٍ | 124.45 | 127.24 |
-| ar.harakat.ae9699c0 | شٍ | 127.27 | 130.34 |
-| ar.harakat.d55191d2 | صٍ | 130.33 | 132.90 |
-| ar.harakat.0c240d56 | ضٍ | 132.89 | 135.65 |
-| ar.harakat.02bb85e9 | طٍ | 135.69 | 138.24 |
-| ar.harakat.e8cecbce | ظٍ | 138.25 | 141.11 |
-| ar.harakat.322727c3 | عٍ | 141.15 | 143.80 |
-| ar.harakat.d77946f2 | غٍ | 143.79 | 146.40 |
-| ar.harakat.bba3627d | فٍ | 146.39 | 149.19 |
-| ar.harakat.c24f2830 | قٍ | 149.74 | 152.04 |
-| ar.harakat.c099855c | كٍ | 152.32 | 154.87 |
-| ar.harakat.d450442b | لٍ | 154.98 | 157.53 |
-| ar.harakat.b258c399 | مٍ | 157.52 | 160.23 |
-| ar.harakat.880e4631 | نٍ | 160.22 | 162.83 |
-| ar.harakat.dac1992e | وٍ | 162.82 | 165.64 |
-| ar.harakat.a9bdbf43 | هٍ | 165.63 | 167.87 |
-| ar.harakat.1654e7c2 | يٍ | 170.70 | 173.11 |
-| ar.harakat.6c9b0506 | ءٌ | 177.53 | 180.21 |
-| ar.harakat.3216d1ef | بٌ | 180.20 | 182.95 |
-| ar.harakat.aa6bdd2c | تٌ | 182.94 | 185.76 |
-| ar.harakat.65aa0cbd | ثٌ | 185.75 | 188.36 |
-| ar.harakat.b1db289c | جٌ | 188.47 | 191.49 |
-| ar.harakat.9f73b182 | حٌ | 191.53 | 194.10 |
-| ar.harakat.91c942f9 | خٌ | 194.09 | 197.20 |
-| ar.harakat.2992554a | دٌ | 197.19 | 199.81 |
-| ar.harakat.5f0d3557 | ذٌ | 199.80 | 202.71 |
-| ar.harakat.e99189e2 | رٌ | 202.70 | 205.48 |
-| ar.harakat.b745a38a | زٌ | 205.76 | 208.87 |
-| ar.harakat.9569d213 | سٌ | 208.86 | 211.75 |
-| ar.harakat.65d9d9e2 | شٌ | 211.80 | 214.51 |
-| ar.harakat.87046fe5 | صٌ | 214.54 | 217.34 |
-| ar.harakat.f0fc7fad | ضٌ | 217.33 | 220.21 |
-| ar.harakat.7b67cf85 | طٌ | 220.23 | 222.89 |
-| ar.harakat.db2d850d | ظٌ | 222.88 | 225.94 |
-| ar.harakat.5e9f0dc8 | عٌ | 225.93 | 228.86 |
-| ar.harakat.e441fef4 | غٌ | 228.85 | 231.80 |
-| ar.harakat.5fdef5f2 | فٌ | 231.79 | 234.56 |
-| ar.harakat.8e41a086 | قٌ | 234.55 | 237.57 |
-| ar.harakat.51122c85 | كٌ | 237.56 | 240.40 |
-| ar.harakat.84460944 | لٌ | 240.40 | 243.30 |
-| ar.harakat.536476d7 | مٌ | 243.29 | 245.63 |
-| ar.harakat.6feeaaea | نٌ | 245.61 | 248.14 |
-| ar.harakat.8dacae6e | وٌ | 248.13 | 250.91 |
-| ar.harakat.65f55d3b | هٌ | 250.90 | 253.50 |
-| ar.harakat.195a109a | يٌ | 256.78 | 259.47 |
+## History: Qamar Apps cuts on pages 37 and 40 (replaced 2026-12-21)
 
-## Pages 26–40 — cut from Noorani Qaida lessons 08–13 (lectures of lessons 6, 7 and 9)
-
-Audio from **Qamar Apps**, *Noorani Qaida – Indian Edition*, lessons 08–13, used with the same permission
-as lesson 01. Each clip is cut from that lesson's full recording, which the app also bundles as a lecture
-(see `../lectures/CREDITS.md`). Every clip holds the reciter's full spelling of the item, ending with the
-whole word, and starts and ends in a pause at least 30 dB quieter than the speech; the vowel's fade is kept.
-Times are seconds in the source file. Not yet approved by the Qari.
-
-اَتَّ and اِتَّ were split at 71.63 s, where the reciter runs one into the next with only a short pause
-(the quietest point, at the noise floor).
-
-| Audio ID | Item | Page | Source | Cut (s) |
-|---|---|---|---|---|
-| ar.drill.d1ede29f | اَبْ | 27 | `audio (11).mp3`, lesson 11 | 33.00–36.00 |
-| ar.drill.b2f1a4aa | اِبْ | 27 | `audio (11).mp3`, lesson 11 | 36.04–38.77 |
-| ar.drill.ae35a855 | اُبْ | 27 | `audio (11).mp3`, lesson 11 | 38.76–41.44 |
-| ar.drill.71d549d5 | اَتَّ | 28 | `audio (13).mp3`, lesson 13 | 65.86–71.63 |
-| ar.drill.813d87d3 | اِتَّ | 28 | `audio (13).mp3`, lesson 13 | 71.63–77.32 |
-| ar.drill.dc020226 | اُتَّ | 28 | `audio (13).mp3`, lesson 13 | 77.31–82.68 |
-| ar.drill.7d7aeb1c | ثُمَّ | 29 | `audio (13).mp3`, lesson 13 | 306.67–312.23 |
-| ar.drill.90550efe | اَنْتَ | 40 | `audio (10).mp3`, lesson 10 | 55.66–61.99 |
+Until then the 84 cells of page 37's tanween table were cut from `../lectures/lecture__lesson-09.m4a` (**Qamar
+Apps**, *Noorani Qaida – Indian Edition, Lesson 07*), and page 40's اَنْتَ from *Lesson 10*, whose permission is
+recorded in `../lectures/CREDITS.md`. The app owner had approved مٌ and نٌ by ear on 2026-12-19; that approval was
+for the old clips. All are now replaced by the new recordings above. Their cut times are in git history.
