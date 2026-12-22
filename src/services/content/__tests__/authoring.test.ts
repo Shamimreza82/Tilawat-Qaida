@@ -33,6 +33,22 @@ describe('verse', () => {
   });
 });
 
+describe('ownClips', () => {
+  const line = 'مَلِكِ النَّاسِ ○ اِلٰهِ النَّاسِ';
+
+  it('gives only the listed item a clip for its page and keeps its element ID', () => {
+    const shared = verse('p000.surah', [line]).lines[0];
+    const own = verse('p000.surah', [line], '○', { ownClips: ['اِلٰهِ النَّاسِ'] }).lines[0];
+    expect(own.map((e) => e.id)).toEqual(shared.map((e) => e.id));
+    expect(own[0].audioId).toBe(shared[0].audioId);
+    expect(own[1].audioId).toBe(`${shared[1].audioId}.p000`);
+  });
+
+  it('rejects text that is not an item of the section', () => {
+    expect(() => verse('p000.surah', [line], '○', { ownClips: ['مَلِكِ'] })).toThrow('ownClips');
+  });
+});
+
 describe('stopTable', () => {
   const t = stopTable('p000.words', 3, ['نَوْمُ ○', 'خَوْفِ ○', 'بَيْتِ ○', 'صَيْفِ ○']);
 

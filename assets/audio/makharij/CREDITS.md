@@ -444,7 +444,7 @@ takes are quieter than earlier ones (room noise about −46 to −50 dB).
 | ar.drill.f5f01b48 | وى | 18 | `p018.wav` | 175.90 | 178.30 |
 | ar.drill.2bbf916a | ءى | 18 | `p018.wav` | 179.15 | 181.75 |
 | ar.drill.e80e0f84 | اى | 18 | `p018.wav` | 182.40 | 184.45 |
-| ar.drill.d1786a88 | بنن | 20 | `p020.wav` | 0.00 | 3.15 |
+| ar.drill.d1786a88 | بنن | 20 | `new-re-record/10j.wav` (re-recorded 2026-12-22) | 0.20 | 5.80 |
 | ar.drill.98ec5b65 | تين | 20 | `p020.wav` | 3.85 | 7.65 |
 | ar.drill.5a873cd7 | يتن | 20 | `p020.wav` | 8.35 | 12.00 |
 | ar.drill.ffdb5a21 | جت | 20 | `p020.wav` | 12.60 | 14.90 |
@@ -627,7 +627,7 @@ Cut from `recordings/p025.wav` … `p029.wav`, supplied by the app owner on 2026
 | ar.drill.4fdcf2a6 | اُذْ | 25 | `p025.wav` | 372.80 | 375.65 |
 | ar.drill.415e72b6 | اَرْ | 25 | `p025.wav` | 376.10 | 378.90 |
 | ar.drill.6b616075 | اِرْ | 25 | `p025.wav` | 379.70 | 382.45 |
-| ar.drill.04ee34c5 | اُرْ | 25 | `p025.wav` | 383.45 | 386.50 |
+| ar.drill.04ee34c5 | اُرْ | 25 | `new-re-record/21j1.wav` (re-recorded 2026-12-22) | 0.75 | 4.10 |
 | ar.drill.aade65e5 | اَزْ | 25 | `p025.wav` | 387.25 | 390.50 |
 | ar.drill.cfe03404 | اِزْ | 25 | `p025.wav` | 391.50 | 394.75 |
 | ar.drill.9b163864 | اُزْ | 25 | `p025.wav` | 395.80 | 399.10 |
@@ -891,7 +891,8 @@ Cut from `recordings/p044.wav`, `recordings/p045.wav`, supplied by the app owner
   reciter breathes in (page 49 lines 18 and 19, page 50 lines 1 and 2).
 - Page 50: the book breaks the opening dua between وَتَبَارَكَ and اسْمُكَ, but the reciter joins the two words. The first
   clip ends and the second starts at the boundary between them (10.35 s, where the س begins), so neither clip holds a
-  word of the other line.
+  word of the other line. Replaced 2026-12-22 by `new-re-record/46j.wav`, and the two lines are now one item with
+  one uncut clip.
 - Each take opens with a soft click (about 0.25–0.6 s). The first clips of pages 45, 49 and 50 start after it, and so do
   the first clips of pages 22, 27, 38, 40 and 41, re-cut the same day. On pages 8 and 13 the voice starts during the
   click, so it is still in those two clips.

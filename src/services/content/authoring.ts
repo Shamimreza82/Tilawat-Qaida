@@ -4,18 +4,24 @@
  */
 import type { ArabicKind, BannerSection, Element, GridSection, Run, Section, TableSection, VerseSection } from '@/types/content';
 
-import { audioIdFor, classifyAr, nfc, splitArabic } from './audioId';
+import { audioIdFor, classifyAr, nfc, ownClipId, splitArabic } from './audioId';
 
-/** Element factory scoped to one section: IDs are `<sectionId>/<audioId>`, repeats get `~2`, `~3`. */
-export function scope(sectionId: string) {
+/**
+ * Element factory scoped to one section: IDs are `<sectionId>/<audioId>`, repeats get `~2`, `~3`.
+ * Items whose text is in `ownClips` play a clip recorded for this page alone. Their element ID keeps the
+ * shared audio ID, so progress and scan hotspots are not affected.
+ */
+export function scope(sectionId: string, ownClips: string[] = []) {
+  const own = new Set(ownClips.map(nfc));
   const seen = new Map<string, number>();
   return function el(text: string, opts: { kind?: ArabicKind; bn?: string } = {}): Element {
     const ar = nfc(text);
     const kind = opts.kind ?? classifyAr(ar);
-    const audioId = audioIdFor(ar, kind);
-    const n = (seen.get(audioId) ?? 0) + 1;
-    seen.set(audioId, n);
-    const id = n === 1 ? `${sectionId}/${audioId}` : `${sectionId}/${audioId}~${n}`;
+    const sharedId = audioIdFor(ar, kind);
+    const n = (seen.get(sharedId) ?? 0) + 1;
+    seen.set(sharedId, n);
+    const id = n === 1 ? `${sectionId}/${sharedId}` : `${sectionId}/${sharedId}~${n}`;
+    const audioId = own.has(ar) ? ownClipId(sharedId, sectionId.split('.')[0]) : sharedId;
     return opts.bn ? { id, ar, kind, audioId, bn: nfc(opts.bn) } : { id, ar, kind, audioId };
   };
 }
@@ -59,9 +65,10 @@ const isMarkPiece = (part: string) => /^\s*(?:[○◆•▪■]|۝[٠-٩]*[ؕۖ�
  * from the plain pattern (`separator` between segments, nothing at the end of a line).
  * With `flow`, the printed lines are one running text: a phrase that continues onto the next printed
  * line stays one segment, and the section is a single wrapped line on screen.
+ * `ownClips` lists segments that have a recording for this page alone (see `scope`).
  */
-export function verse(id: string, lines: string[], separator = '○', opts: { flow?: boolean } = {}): VerseSection {
-  const el = scope(id);
+export function verse(id: string, lines: string[], separator = '○', opts: { flow?: boolean; ownClips?: string[] } = {}): VerseSection {
+  const el = scope(id, opts.ownClips);
   const src = opts.flow ? [lines.map((l) => nfc(l).trim()).join(' ')] : lines.map(nfc);
   const out: Element[][] = [];
   const marks: string[][] = [];
@@ -86,6 +93,9 @@ export function verse(id: string, lines: string[], separator = '○', opts: { fl
     });
     out.push(segs);
     marks.push(after);
+  }
+  for (const t of opts.ownClips ?? []) {
+    if (!out.flat().some((e) => e.ar === nfc(t))) throw new Error(`${id}: ownClips text is not an item: "${t}"`);
   }
   const s: VerseSection = { id, kind: 'verse', lines: out, separator };
   if (!plain) s.marks = marks;

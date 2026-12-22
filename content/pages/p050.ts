@@ -1,8 +1,7 @@
 /**
  * Page ৪৬ (printed page ৫০ on the scan) — সালাতের দু‘আসমূহ: তাকবীরে তাহরীমাহ্, ছানা, রুকু and সিজদার তাসবীহ্ and the duas between, with meanings.
  * Source: DOCX page 46 / PDF page 46. Status: draft.
- * - Each dua is one tappable item; ছানা is two, one per printed line (its meaning box sits between them in the
- * -   source, so the joined text cannot be checked). Its meaning follows as printed.
+ * - Each dua is one tappable item. ছানা is printed on two lines but is one running dua, so it is one item (`flow`).
  */
 import { banner, bn, br, heading, verse } from '@/services/content/authoring';
 import type { BookPage } from '@/types/content';
@@ -37,7 +36,7 @@ const page: BookPage = {
         'سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ',
         'اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ ○',
       ],
-      '○',
+      '○', { flow: true },
     ),
     {
       id: 'p050.thana-meaning',

@@ -1807,8 +1807,6 @@ export const HOTSPOTS: Record<string, [string, number, number, number, number][]
   ],
   p050: [
     ["p050.takbir/ar.word.a90c91dd", 0.4723, 0.2155, 0.4028, 0.0521],
-    ["p050.thana/ar.verse.0ae55dd5", 0.4513, 0.303, 0.4239, 0.0539],
-    ["p050.thana/ar.verse.006a99af", 0.4236, 0.3578, 0.4515, 0.053],
     ["p050.ruku/ar.word.20993d86", 0.4776, 0.449, 0.3975, 0.0539],
     ["p050.rising/ar.verse.7acba0cc", 0.5105, 0.5401, 0.3647, 0.0567],
     ["p050.standing/ar.word.f63dea88", 0.5841, 0.6341, 0.2909, 0.0567],

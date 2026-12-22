@@ -99,6 +99,12 @@ export function splitArabic(text: string): string[] {
   return out;
 }
 
+/**
+ * ID of a clip recorded for one page only, when the same words elsewhere keep the shared clip:
+ * `ar.word.95f3c53a` on page p052 → `ar.word.95f3c53a.p052`.
+ */
+export const ownClipId = (id: AudioId, pageId: string): AudioId => `${id}.${pageId}`;
+
 /** `ar.harakat.ba.fatha` → `ar__harakat__ba__fatha.m4a` */
 export const audioFileName = (id: AudioId) => `${id.replace(/\./g, '__')}.m4a`;
 

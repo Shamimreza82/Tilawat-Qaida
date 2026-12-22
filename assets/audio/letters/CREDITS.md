@@ -54,6 +54,6 @@ not recorded yet; `approved_by` is empty.
 
 | audio ID | text | page | take | start (s) | end (s) |
 |---|---|---|---|---|---|
-| ar.letter.b8ff4bd5 | ؤ | 20 | `p020.wav` | 470.40 | 472.65 |
-| ar.letter.5326c036 | أ | 20 | `p020.wav` | 473.50 | 474.88 |
-| ar.letter.46e5a9a9 | ئ | 20 | `p020.wav` | 475.10 | 477.20 |
+| ar.letter.b8ff4bd5 | ؤ | 20 | `new-re-record/10j2.wav` (re-recorded 2026-12-22) | 1.15 | 2.90 |
+| ar.letter.5326c036 | أ | 20 | `new-re-record/10j2.wav` (re-recorded 2026-12-22) | 3.60 | 5.55 |
+| ar.letter.46e5a9a9 | ئ | 20 | `new-re-record/10j2.wav` (re-recorded 2026-12-22) | 6.45 | 8.30 |

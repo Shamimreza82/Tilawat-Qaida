@@ -4,6 +4,7 @@
  * - Each surah: header (آيات count | name | ركوع count; the name is tappable), بسم الله, then the ayat as
  * -   running text (flow). One tappable item per ayah; the ayah sign with its number and any pause or ruku
  * -   sign (۝٤ؕ, ۝٧ع) is shown after it, never tapped.
+ * - Kawthar ayah 1 has its own clip (ownClips); page 44 prints the same words and keeps the shared clip.
  */
 import { surahHeader, verse } from '@/services/content/authoring';
 import type { BookPage } from '@/types/content';
@@ -29,7 +30,7 @@ const page: BookPage = {
       [
         'اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ ۝١ؕ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝٢ؕ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ۝٣ع',
       ],
-      '۝', { flow: true },
+      '۝', { flow: true, ownClips: ['اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ'] },
     ),
     surahHeader('p054.maun-head', 'اٰيَاتُهَا ٧', 'سُوْرَةُ الْمَاعُوْنِ مَكِّيَّةٌ', 'رُكُوْعُهَا ١'),
     verse(

@@ -92,6 +92,10 @@ entries of `MIGRATIONS` after the stored version. All writes go through `src/dat
   | single letter (29 + ے) | `ar.letter.<name>` | `ar.letter.ba` |
   | letter + one haraka | `ar.harakat.<name>.<fatha\|kasra\|damma\|sukun>` | `ar.harakat.qaf.kasra` |
   | anything else | `ar.<kind>.<first 8 hex of SHA-1(NFC text)>` | `ar.drill.1a2b3c4d` |
+  | recorded for one page only | `<ID from the rows above>.pNNN` | `ar.word.95f3c53a.p052` |
+
+  The same text shares one clip across the book. When a page needs its own reading, list the text in
+  `ownClips` of `verse()`; the element ID keeps the shared audio ID, so progress and scan hotspots stay put.
 
   Letter names: alif ba ta tha jim hha kha dal dhal ra zay sin shin sad dad tta zza ain ghain fa qaf kaf lam
   mim nun waw ha hamza ya ya-barree. The glyph variants ی (U+06CC) and ى (U+0649) map to `ya` for single

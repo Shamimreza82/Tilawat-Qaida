@@ -64,7 +64,7 @@ Cut from `recordings/p017.wav`, `p019.wav` and `p020.wav` (supplied 2026-12-20) 
 | ar.word.e73b69f2 | منين | 20 | `p020.wav` | 219.15 | 224.25 |
 | ar.verse.759126e6 | لنسئلنهم ليجمعنكم يستفتح ططعفقكلبنهيـا | 20 | `p020.wav` | 250.35 | 290.45 |
 | ar.verse.fb2792e6 | قل هو الله احد الله الصمد لم يلد ولم يولد | 20 | `p020.wav` | 291.85 | 330.85 |
-| ar.verse.b5ca760d | ولم يكن له كفوا احد التحيات لله والصلواة والطيبات | 20 | `p020.wav` | 331.70 | 377.80 |
+| ar.verse.b5ca760d | ولم يكن له كفوا احد التحيات لله والصلواة والطيبات | 20 | `new-re-record/10j1.wav` (re-recorded 2026-12-22) | 0.85 | 76.76 |
 | ar.verse.0f330ab9 | السلام عليك ايها النبى ورحمة الله وبركاته السلام | 20 | `p020.wav` | 379.05 | 425.45 |
 | ar.verse.8fc5cecd | علينا و على عباد الله الصا لحين اشهد ان لا اله | 20 | `p020.wav` | 427.35 | 469.05 |
 
@@ -175,7 +175,7 @@ Cut from `recordings/p025.wav` … `p030.wav`, supplied by the app owner on 2026
 | ar.word.ac077a2f | وَهٰذِهٖ | 25 | `p025.wav` | 210.80 | 224.70 |
 | ar.word.7f34a19a | قَوْمَهٗ | 25 | `p025.wav` | 224.90 | 233.90 |
 | ar.word.b62610f9 | كَذٰلِكَ | 25 | `p025.wav` | 234.30 | 245.70 |
-| ar.word.295bbe10 | وَكُتُبِهٖ وَرُسُلِهٖ | 25 | `p025.wav` | 246.30 | 272.00 |
+| ar.word.295bbe10 | وَكُتُبِهٖ وَرُسُلِهٖ | 25 | `new-re-record/21j.wav` (re-recorded 2026-12-22) | 1.00 | 30.04 |
 | ar.word.06981f61 | قَالُوْا يٰشُعَيْبُ | 25 | `p025.wav` | 272.60 | 293.30 |
 | ar.word.44858d0c | عَالِيَهَا سَافِلَهَا | 25 | `p025.wav` | 294.30 | 317.20 |
 | ar.word.48f4923a | اَفْلَحَ | 26 | `p026.wav` | 223.40 | 225.35 |
@@ -619,7 +619,8 @@ Cut from `recordings/p044.wav`, `recordings/p045.wav`, `recordings/p046.wav`, `r
   reciter breathes in (page 49 lines 18 and 19, page 50 lines 1 and 2).
 - Page 50: the book breaks the opening dua between وَتَبَارَكَ and اسْمُكَ, but the reciter joins the two words. The first
   clip ends and the second starts at the boundary between them (10.35 s, where the س begins), so neither clip holds a
-  word of the other line.
+  word of the other line. Replaced 2026-12-22 by `new-re-record/46j.wav`, and the two lines are now one item with
+  one uncut clip.
 - Each take opens with a soft click (about 0.25–0.6 s). The first clips of pages 45, 49 and 50 start after it, and so do
   the first clips of pages 22, 27, 38, 40 and 41, re-cut the same day. On pages 8 and 13 the voice starts during the
   click, so it is still in those two clips.
@@ -669,6 +670,7 @@ Cut from `recordings/p044.wav`, `recordings/p045.wav`, `recordings/p046.wav`, `r
 | ar.word.350eb564 | النَّجْمُ الثَّاقِبُ | 46 | `p046.wav` | 21.10 | 25.43 |
 | ar.verse.2b58bf4a | اَنْ لَّنْ يَّقْدِرَ عَلَيْهِ اَحَدٌ | 46 | `p046.wav` | 27.40 | 32.95 |
 | ar.verse.a4060722 | وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ | 46 | `p046.wav` | 34.42 | 40.05 |
+| ar.verse.a4060722.p053 | وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ (Al-Ikhlas only) | 53 | `new-re-record/49j.wav` (2026-12-22) | 1.05 | 6.70 |
 | ar.word.3c79d611 | مِنْ مَّنِيٍّ يُّمْنٰى | 46 | `p046.wav` | 41.27 | 46.45 |
 | ar.verse.5ef44258 | اِنَّمَآ اَمْرُهٗٓ اِذَآ اَرَادَ شَيْئًا | 46 | `p046.wav` | 48.17 | 59.15 |
 | ar.word.bb23542d | فَمَا رَبِحَتْ تِّجَارَتُهُمْ | 46 | `p046.wav` | 60.70 | 65.75 |
@@ -712,12 +714,14 @@ Cut from `recordings/p044.wav`, `recordings/p045.wav`, `recordings/p046.wav`, `r
 | ar.word.ac64068b | رَبِّ مُوْسٰى وَهٰرُوْنَ | 48 | `p048.wav` | 20.35 | 24.48 |
 | ar.verse.21272b32 | لَهُمْ مَّا يَشَآءُوْنَ فِيْهَا وَلَدَيْنَا مَزِيْدٌ | 48 | `p048.wav` | 25.82 | 38.05 |
 | ar.word.95f3c53a | اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ | 48 | `p048.wav` | 39.80 | 45.25 |
+| ar.word.95f3c53a.p052 | اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ (Al-Fatihah only) | 52 | `new-re-record/48j.wav` (2026-12-22) | 1.00 | 9.40 |
 | ar.verse.caf64e64 | لَقَدْ خَلَقْنَا الْاِنْسَانَ فِيْٓ اَحْسَنِ تَقْوِيْمٍ | 48 | `p048.wav` | 46.42 | 57.35 |
 | ar.verse.d5cd49f8 | يَوْمَ يَكُوْنُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوْثِ | 48 | `p048.wav` | 59.25 | 69.38 |
 | ar.word.1c8aecf5 | ذُو الْعَرْشِ الْمَجِيْدُ | 48 | `p048.wav` | 71.05 | 74.70 |
 | ar.word.7992381e | لَنَسْفَعًا بِالنَّاصِيَةِ | 48 | `p048.wav` | 75.80 | 80.75 |
 | ar.word.6bd1f5c2 | كَطَيِّ السِّجِلِّ لِلْكُتُبِ | 48 | `p048.wav` | 82.03 | 86.58 |
 | ar.word.de1fcfcc | اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ | 48 | `p048.wav` | 88.20 | 95.10 |
+| ar.word.de1fcfcc.p054 | اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ (Al-Kawthar only) | 54 | `new-re-record/50j.wav` (2026-12-22) | 0.93 | 8.25 |
 | ar.word.c49476ff | جَآءَتِ الطَّآمَّةُ الْكُبْرٰى | 48 | `p048.wav` | 96.70 | 104.92 |
 | ar.word.8dfada0d | هُدًى لِّلْمُتَّقِيْنَ | 48 | `p048.wav` | 106.42 | 110.35 |
 | ar.verse.d7349158 | سَيُهْزَمُ الْجَمْعُ وَيُوَلُّوْنَ الدُّبُرَ | 48 | `p048.wav` | 111.55 | 118.17 |
@@ -741,8 +745,7 @@ Cut from `recordings/p044.wav`, `recordings/p045.wav`, `recordings/p046.wav`, `r
 | ar.verse.7acf5ba9 | قَالَ فَمَا بَالُ الْقُرُوْنِ الْاُوْلٰى | 49 | `p049.wav` | 127.95 | 133.97 |
 | ar.verse.1352a384 | وَاِنْ كُنْتُمْ فِيْ رَيْبٍ مِّمَّا نَزَّلْنَا عَلٰى عَبْدِنَا فَاْتُوْا بِسُوْرَةٍ مِّنْ مِّثْلِهٖ ص وَادْعُوْا شُهَدَآءَكُمْ مِّنْ دُوْنِ اللّٰهِ اِنْ كُنْتُمْ صٰدِقِيْنَ | 49 | `p049.wav` | 136.00 | 173.32 |
 | ar.verse.b3af7836 | رَبَّنَآ اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَّفِي الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ | 49 | `p049.wav` | 174.65 | 191.82 |
-| ar.verse.0ae55dd5 | سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ | 50 | `p050.wav` | 0.66 | 10.35 |
-| ar.verse.006a99af | اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ | 50 | `p050.wav` | 10.35 | 21.23 |
+| ar.verse.91c0b701 | سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ | 50 | `new-re-record/46j.wav` (re-recorded 2026-12-22, second take) | 0.58 | 19.55 |
 | ar.word.20993d86 | سُبْحَانَ رَبِّيَ الْعَظِيْمِ | 50 | `p050.wav` | 23.27 | 29.57 |
 | ar.verse.7acba0cc | سَمِعَ اللّٰهُ لِمَنْ حَمِدَهٗ | 50 | `p050.wav` | 32.90 | 37.25 |
 | ar.word.f63dea88 | رَبَّنَا لَكَ الْحَمْدُ | 50 | `p050.wav` | 39.42 | 42.98 |

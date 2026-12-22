@@ -4,16 +4,19 @@
  *
  *  1. Every page in pageOrder appears once, has the right number and has a scan.
  *  2. Lessons: ranges valid, every page owned by a lesson, labels printed on their start page.
- *  3. Curated pages: unique element IDs; each audioId matches its text (same algorithm as build_docs.py).
+ *  3. Curated pages: unique element IDs; each audioId matches its text (same algorithm as build_docs.py),
+ *     optionally with this page's ID added for a clip recorded for this page alone.
  *  4. NO INVENTED TEXT: every Arabic/Bengali string on a curated page occurs in that page's
- *     extracted DOCX text or in content/new-edition-text.json (NFC, whitespace-collapsed).
+ *     extracted DOCX text or in content/new-edition-text.json (NFC, whitespace-collapsed). Arabic may
+ *     also match the page's Arabic boxes alone, in order: a dua printed on two lines can have its
+ *     Bengali meaning box between them in the extraction (page p050).
  *  5. Reports how many clips are recorded vs pending (pending is allowed, never faked).
  *  6. The curated recording list is in book reading order (the recording sheets and audio:import rely on it).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { audioIdFor, nfc } from '../src/services/content/audioId';
+import { audioIdFor, nfc, ownClipId } from '../src/services/content/audioId';
 import {
   LESSONS,
   PAGE_NUMBERS,
@@ -30,7 +33,7 @@ const errors: string[] = [];
 const warn: string[] = [];
 const fail = (m: string) => errors.push(m);
 
-type Box = { text: string };
+type Box = { text: string; script: string };
 const extracted: { id: string; boxes: Box[] }[] = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'content', '_extracted', 'pages.json'), 'utf8'),
 );
@@ -41,6 +44,9 @@ const newEdition: Record<string, string | string[]> = JSON.parse(
 );
 const pageText = new Map(
   extracted.map((p) => [p.id, squash([...p.boxes.map((b) => b.text), ...(newEdition[p.id] ?? [])].join(' \n '))]),
+);
+const pageArabic = new Map(
+  extracted.map((p) => [p.id, squash(p.boxes.filter((b) => b.script === 'ar').map((b) => b.text).join(' \n '))]),
 );
 
 // 1. Pages + scans
@@ -85,16 +91,18 @@ for (const n of curatedPageNumbers()) {
     if (allIds.has(e.id)) fail(`duplicate element id ${e.id}`);
     allIds.add(e.id);
     if (e.ar !== nfc(e.ar)) fail(`${e.id}: text not NFC`);
-    if (audioIdFor(e.ar, e.kind) !== e.audioId) fail(`${e.id}: audioId does not match its text`);
+    const sharedId = audioIdFor(e.ar, e.kind);
+    if (e.audioId !== sharedId && e.audioId !== ownClipId(sharedId, page.id)) fail(`${e.id}: audioId does not match its text`);
     if (!audioIds.has(e.audioId)) readingOrder.push(e.audioId);
     audioIds.add(e.audioId);
   }
 
   const text = pageText.get(page.id) ?? '';
+  const arabic = pageArabic.get(page.id) ?? '';
   for (const t of collectTexts(page)) {
     const s = squash(t.text);
     if (!s || /^[\s\-–—:]+$/.test(s)) continue; // line breaks / printed dashes
-    if (!text.includes(s)) fail(`${page.id} ${t.where}: ${t.script} text not found in source: "${s}"`);
+    if (!text.includes(s) && !(t.script === 'ar' && arabic.includes(s))) fail(`${page.id} ${t.where}: ${t.script} text not found in source: "${s}"`);
   }
 }
 

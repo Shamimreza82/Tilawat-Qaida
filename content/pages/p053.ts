@@ -4,6 +4,7 @@
  * - Each surah: header (آيات count | name | ركوع count; the name is tappable), بسم الله, then the ayat as
  * -   running text (flow). One tappable item per ayah; the ayah sign with its number and any pause or ruku
  * -   sign (۝٤ؕ, ۝٧ع) is shown after it, never tapped.
+ * - Ikhlas ayah 4 has its own clip (ownClips); page 42 prints the same words and keeps the shared clip.
  */
 import { surahHeader, verse } from '@/services/content/authoring';
 import type { BookPage } from '@/types/content';
@@ -30,7 +31,7 @@ const page: BookPage = {
         'قُلْ هُوَ اللّٰهُ اَحَدٌ ۝١ۚ اَللّٰهُ الصَّمَدُ ۝٢ۚ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝٣ۙ',
         'وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ۝٤ع',
       ],
-      '۝', { flow: true },
+      '۝', { flow: true, ownClips: ['وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ'] },
     ),
     surahHeader('p053.lahab-head', 'اٰيَاتُهَا ٥', 'سُوْرَةُ اللَّهَبِ مَكِّيَّةٌ', 'رُكُوْعُهَا ١'),
     verse(

@@ -16,10 +16,10 @@
 | 4 | 25 (21) | وَرُسُلِهٖ | Text matches the scan. The note says the spelling-out (বানান) is wrong. It is inside the 25.7 s clip `ar.word.295bbe10` (وَكُتُبِهٖ وَرُسُلِهٖ). | **Listen**, then re-cut or re-record |
 | 5 | 25 (21) | اُرْ | Text matches the scan. The note says it should be hamza, ra, pesh: "উর". Clip `ar.drill.04ee34c5`, 3.1 s. | **Listen**, then re-cut or re-record |
 | 6 | 27 (23) | عَبْدَهٗ | The scan shows عَبْدُهٗ (pesh); the app has zabar, as in the DOCX. What the recording says is **not confirmed**. | **Listen**, then correct the text (section 3) |
-| 7 | 50 (46) | ছানা | The app has two items, split between وَتَبَارَكَ and اسْمُكَ. The two clips are back to back in `p050.wav` (0.66–10.35 s and 10.35–21.23 s). | Join into one item; re-cut 0.66–21.23 s as one clip. No new recording needed |
-| 8 | 52 (48) | اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ | Text matches the scan. The end of the note is unclear. Clip `ar.word.95f3c53a`, 5.5 s, shared with page 44. | Ask what the note says |
-| 9 | 53 (49) | كُفُوًا اَحَدٌ | Text matches the scan. Clip `ar.verse.a4060722`, 5.6 s, shared with page 42. | **Listen** |
-| 10 | 54 (50) | اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ | Text matches the scan. The note does not say what is wrong. Clip `ar.word.de1fcfcc`, 6.9 s, shared with page 44. | Ask, and **Listen** |
+| 7 | 50 (46) | ছানা | The app has two items, split between وَتَبَارَكَ and اسْمُكَ. The two clips are back to back in `p050.wav` (0.66–10.35 s and 10.35–21.23 s). | Done 2026-12-22: joined into one item, `ar.verse.91c0b701`, with the new recording `new-re-record/46j.wav`. **Listen** |
+| 8 | 52 (48) | اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ | Text matches the scan. The end of the note is unclear. Clip `ar.word.95f3c53a`, 5.5 s, was shared with page 44. | Done 2026-12-22: page 48 has its own clip, `ar.word.95f3c53a.p052`, from `new-re-record/48j.wav`; page 44 keeps the old one. **Listen** |
+| 9 | 53 (49) | كُفُوًا اَحَدٌ | Text matches the scan. Clip `ar.verse.a4060722`, 5.6 s, was shared with page 42. | Done 2026-12-22: page 49 has its own clip, `ar.verse.a4060722.p053`, from `new-re-record/49j.wav`; page 42 keeps the old one. **Listen** |
+| 10 | 54 (50) | اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ | Text matches the scan. The note does not say what is wrong. Clip `ar.word.de1fcfcc`, 6.9 s, was shared with page 44. | Done 2026-12-22: page 50 has its own clip, `ar.word.de1fcfcc.p054`, from `new-re-record/50j.wav`; page 44 keeps the old one. **Listen** |
 
 ## 2. Other differences between the scan and the app
 
@@ -47,7 +47,7 @@ This is not a full proofread of the seven pages.
 
 - **Items 6 and 7 will fail `content:validate` as they stand.** The validator accepts only text found in `content/_extracted/pages.json` or `content/new-edition-text.json`. The extraction has عَبْدَهٗ, and it has the two ছানা lines separately. Check the new edition PDF (`ALL---.pdf`, not in the repository) and add the wording to `new-edition-text.json` only if the PDF prints it.
 - **Changing the text changes the audio ID.** For item 6, the existing recording must be saved under the new ID, and only if it really says عَبْدُهٗ. For item 7, the joined item needs a new clip and the two old clips are retired.
-- **Surah pages cannot simply have their own clips.** The audio ID comes from the text and the validator enforces it, so the same words share one clip. If a shared clip is wrong, replace that one clip and both pages are fixed. Separate clips would need a change to the ID rules.
+- **The same words share one clip by default,** because the audio ID comes from the text. If a shared clip is wrong, replace that one clip and both pages are fixed. Since 2026-12-22 a page can have its own clip through `ownClips` (`docs/CONTENT_SCHEMA.md` §5).
 - `docs/UNRESOLVED_CONTENT.md` is generated. Add new entries in `scripts/extract/build_docs.py`.
 
 ## 4. Steps

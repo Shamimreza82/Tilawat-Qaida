@@ -4,6 +4,7 @@
  * - Each surah: header (آيات count | name | ركوع count; the name is tappable), بسم الله, then the ayat as
  * -   running text (flow). One tappable item per ayah; the ayah sign with its number and any pause or ruku
  * -   sign (۝٤ؕ, ۝٧ع) is shown after it, never tapped.
+ * - Fatiha ayah 6 has its own clip (ownClips); page 44 prints the same words and keeps the shared clip.
  */
 import { banner, bn, heading, surahHeader, verse } from '@/services/content/authoring';
 import type { BookPage } from '@/types/content';
@@ -27,7 +28,7 @@ const page: BookPage = {
         'اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۝٥ؕ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝٦ صِرَاطَ الَّذِيْنَ',
         'اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ ۝٧ع',
       ],
-      '۝', { flow: true },
+      '۝', { flow: true, ownClips: ['اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ'] },
     ),
     surahHeader('p052.nas-head', 'اٰيَاتُهَا ٦', 'سُوْرَةُ النَّاسِ مَكِّيَّةٌ', 'رُكُوْعُهَا ١'),
     verse(
