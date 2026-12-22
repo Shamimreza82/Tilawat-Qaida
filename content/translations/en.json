@@ -635,7 +635,7 @@
     },
     "p017.heads.r5.c2#1": {
       "bn": "ত্ব",
-      "en": "Taa"
+      "en": "Twaa"
     },
     "p017.heads.r6.c2#1": {
       "bn": "{1} এর মাথা",
@@ -835,7 +835,7 @@
     },
     "p019.p13-heads.r5.c2#1": {
       "bn": "ত্বা",
-      "en": "Taa"
+      "en": "Twaa"
     },
     "p019.p9-title#1": {
       "bn": "৯ হরফের নকশা-",
@@ -923,7 +923,7 @@
     },
     "p021.questions#9": {
       "bn": "■  মুরাক্কাব অর্থ কি ও মুরাক্কাব কাকে বলে?",
-      "en": "■  What does Murakkab mean, and what is called Murakkab?"
+      "en": "■  What does Murakkab mean, and what is Murakkab?"
     },
     "p021.questions#10": {
       "bn": "■  ا এর সঙ্গে কয় অবস্থায় কয়টি হরফ মুরাক্কাব হয়?",
@@ -1335,7 +1335,7 @@
     },
     "p025.questions#2": {
       "bn": "◉ মাদ কাকে বলে?",
-      "en": "◉ What is called Madd?"
+      "en": "◉ What is Madd?"
     },
     "p025.questions#3": {
       "bn": "◉ মাদের হরফ কয়টি ও কি কি?",
@@ -1487,7 +1487,7 @@
     },
     "p031.questions#1": {
       "bn": "■ মাদ্দ অর্থ কি? মাদ্দ কাকে বলে?",
-      "en": "■ What does Madd mean? What is called Madd?"
+      "en": "■ What does Madd mean? What is Madd?"
     },
     "p031.questions#2": {
       "bn": "■ মাদ্দের হরফ কয়টি ও কি কি?",
@@ -1515,7 +1515,7 @@
     },
     "p031.questions#8": {
       "bn": "■ জযম কাকে বলে?",
-      "en": "■ What is called Sukoon?"
+      "en": "■ What is Sukoon?"
     },
     "p031.questions#9": {
       "bn": "■ জযম ওয়ালা হরফ কিভাবে পড়তে হয়?",
@@ -1535,7 +1535,7 @@
     },
     "p031.questions#13": {
       "bn": "■ তাশদীদ কাকে বলে?",
-      "en": "■ What is called Shaddah?"
+      "en": "■ What is Shaddah?"
     },
     "p031.questions#14": {
       "bn": "■ তাশদীদ ওয়ালা হরফ কিভাবে পড়তে হয়?",
@@ -1547,7 +1547,7 @@
     },
     "p031.questions#16": {
       "bn": "■ গুন্নাহ কাকে বলে?",
-      "en": "■ What is called Ghunnah?"
+      "en": "■ What is Ghunnah?"
     },
     "p031.questions#17": {
       "bn": "■ ওয়াজিব গুন্নাহর হরফ কয়টি ও কি কি?",
@@ -1555,7 +1555,7 @@
     },
     "p031.questions#18": {
       "bn": "■ ওয়াজিব গুন্নাহ কাকে বলে?",
-      "en": "■ What is called Wajib Ghunnah?"
+      "en": "■ What is Wajib Ghunnah?"
     },
     "p031.questions#19": {
       "bn": "■ আল্লাহ শব্দ কয় প্রকারে পড়তে হয় ও কি কি? উদাহরণসহ বল",
@@ -1891,7 +1891,7 @@
     },
     "p037.questions#4": {
       "bn": "❖ মাদ্দে এওয়াজ কাকে বলে? উদাহরণসহ বল।",
-      "en": "❖ What is called Madd Iwad? Give examples."
+      "en": "❖ What is Madd Iwad? Give examples."
     },
     "p037.questions#5": {
       "bn": "❖ পাঠ অনুশীলনী থেকে ১, ৩ ও ৪ আলিফ মাদগুলো বের কর।",
@@ -2075,7 +2075,7 @@
     },
     "p041.questions#1": {
       "bn": "❖ নুন সাকিন এবং তানভীন কাকে বলে?",
-      "en": "❖ What are called Noon Sakinah and Tanween?"
+      "en": "❖ What are Noon Sakinah and Tanween?"
     },
     "p041.questions#2": {
       "bn": "❖ নুন সাকিন এবং তানভীন কয় প্রকারে পড়া যায়?",
@@ -2083,23 +2083,23 @@
     },
     "p041.questions#3": {
       "bn": "❖ ইক্বলাব কাকে বলে? ইক্বলাবের হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": "❖ What is called Iqlab? How many letters of Iqlab are there, and what are they? Give examples."
+      "en": "❖ What is Iqlab? How many letters of Iqlab are there, and what are they? Give examples."
     },
     "p041.questions#4": {
       "bn": "❖ ইদগামে বা-গুন্নাহ কাকে বলে? ইদগামে বা-গুন্নাহ এর হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": "❖ What is called Idgham Ba-Ghunnah? How many letters of Idgham Ba-Ghunnah are there, and what are they? Give examples."
+      "en": "❖ What is Idgham Ba-Ghunnah? How many letters of Idgham Ba-Ghunnah are there, and what are they? Give examples."
     },
     "p041.questions#5": {
       "bn": "❖ ইদগামে বেলা গুন্নাহ কাকে বলে? ইদগামে বেলা গুন্নাহর হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": "❖ What is called Idgham Bila Ghunnah? How many letters of Idgham Bila Ghunnah are there, and what are they? Give examples."
+      "en": "❖ What is Idgham Bila Ghunnah? How many letters of Idgham Bila Ghunnah are there, and what are they? Give examples."
     },
     "p041.questions#6": {
       "bn": "❖ ইযহার কাকে বলে? ইযহারের হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": "❖ What is called Izhar? How many letters of Izhar are there, and what are they? Give examples."
+      "en": "❖ What is Izhar? How many letters of Izhar are there, and what are they? Give examples."
     },
     "p041.questions#7": {
       "bn": "❖ ইখফা কাকে বলে? ইখফার হরফ কয়টি ও কি কি? উদাহরণসহ বল।",
-      "en": "❖ What is called Ikhfa? How many letters of Ikhfa are there, and what are they? Give examples."
+      "en": "❖ What is Ikhfa? How many letters of Ikhfa are there, and what are they? Give examples."
     },
     "p042.lesson#1": {
       "bn": "দশম পাঠ",
@@ -2203,19 +2203,19 @@
     },
     "p043.questions#1": {
       "bn": "❖ মীম সাকিন কাকে বলে? মীম সাকিন কয় প্রকারে পড়তে হয়?",
-      "en": "❖ What is called Meem Sakinah? In how many ways is Meem Sakinah read?"
+      "en": "❖ What is Meem Sakinah? In how many ways is Meem Sakinah read?"
     },
     "p043.questions#2": {
       "bn": "❖ ইখফায়ে শাফাভী কাকে বলে? ইখফায়ে শাফাভীর হরফ কয়টি ও কি কি?",
-      "en": "❖ What is called Ikhfa Shafawi? How many letters of Ikhfa Shafawi are there, and what are they?"
+      "en": "❖ What is Ikhfa Shafawi? How many letters of Ikhfa Shafawi are there, and what are they?"
     },
     "p043.questions#3": {
       "bn": "❖ ইদগামে শাফাভী কাকে বলে? ইদগামে শাফাভীর হরফ কয়টি ও কি কি?",
-      "en": "❖ What is called Idgham Shafawi? How many letters of Idgham Shafawi are there, and what are they?"
+      "en": "❖ What is Idgham Shafawi? How many letters of Idgham Shafawi are there, and what are they?"
     },
     "p043.questions#4": {
       "bn": "❖ ইযহারে শাফাভী কাকে বলে? ইযহারে শাফাভীর হরফ কয়টি ও কি কি?",
-      "en": "❖ What is called Izhar Shafawi? How many letters of Izhar Shafawi are there, and what are they?"
+      "en": "❖ What is Izhar Shafawi? How many letters of Izhar Shafawi are there, and what are they?"
     },
     "p043.lesson11#1": {
       "bn": "একাদশ পাঠ",
