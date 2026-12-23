@@ -267,8 +267,6 @@ export const en: Dictionary = {
     statusDraft: 'Digital (draft)',
     statusDigital: 'Digital',
     scanOnlyNotice: 'This page is not digital yet, so the printed page is shown for now.',
-    draftNotice: 'Draft: parts of this page are waiting to be checked by a teacher. If in doubt, see the printed page.',
-    translationNotice: 'Draft translation: awaiting review by a teacher.',
     scanLabel: (n) => `Printed page ${num(n)} — tap to enlarge`,
     hotspotHint: 'Tap the Arabic in the picture to hear it • Tap anywhere else to enlarge',
     playAll: 'Play all',

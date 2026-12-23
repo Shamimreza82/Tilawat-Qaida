@@ -13,7 +13,7 @@ import { audio, useAudioState } from '@/services/audio';
 import { hasAudio, scanFor } from '@/services/content/assets';
 import { pendingClipsOnPage } from '@/services/content/items';
 import { hotspotsFor } from '@/services/content/hotspots';
-import { ENGLISH, lessonIn, localizePage } from '@/services/content/translate';
+import { lessonIn, localizePage } from '@/services/content/translate';
 import { collectElements } from '@/services/content/walk';
 import type { BookPage } from '@/types/content';
 
@@ -60,15 +60,6 @@ function PageViewBase({ page, showScan, onOpenScan }: Props) {
 
       {scanOnly ? (
         <Notice icon="progress-clock" text={tr.reader.scanOnlyNotice} />
-      ) : page.status === 'draft' && page.unresolved.length > 0 && !showScan ? (
-        <Notice
-          icon="information-outline"
-          text={tr.reader.draftNotice}
-        />
-      ) : null}
-
-      {lang === 'en' && !ENGLISH.reviewed && !scanOnly && !showScan ? (
-        <Notice icon="translate" text={tr.reader.translationNotice} />
       ) : null}
 
       {scanOnly || showScan ? (

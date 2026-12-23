@@ -178,4 +178,5 @@ scripts/                 registry builder, content validator (TypeScript)
   translation shows its Bengali.
 - The view is for **drawing only**. Audio, progress, bookmarks and scan hotspots use the original pages, so Arabic,
   element IDs and recordings are the same in both languages. Scans of the printed pages stay Bengali.
-- Until the English is approved, English pages show a "draft translation" note.
+- The reader shows no draft notices on the page. The bottom bar still says "Digital (draft)", and Settings and the
+  guide say the pages await checking.
